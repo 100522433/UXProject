@@ -1,344 +1,667 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="shell-type" content="web_dashboard" />
-  <title>Navi Wrocławska – Politechnika Wrocławska</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="discovery-cards.css" rel="stylesheet" />
-  <link href="home.css?v=3" rel="stylesheet" />
-  <link href="assistant-widget.css" rel="stylesheet" />
-</head>
-<body class="home-body antialiased">
-  <div id="home-sidebar-backdrop" class="home-sidebar-backdrop lg:hidden" hidden></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="shell-type" content="web_dashboard" />
+    <title>Navi Wrocławska – Politechnika Wrocławska</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="discovery-cards.css" rel="stylesheet" />
+    <link href="home.css?v=3" rel="stylesheet" />
+    <link href="assistant-widget.css" rel="stylesheet" />
+  </head>
+  <body class="home-body antialiased">
+    <div
+      id="home-sidebar-backdrop"
+      class="home-sidebar-backdrop lg:hidden"
+      hidden></div>
 
-  <!-- Collapsible & Responsive Sidebar -->
-  <aside class="home-sidebar" aria-label="Primary navigation">
-    <div class="p-4">
-      <div class="home-brand-row flex items-center justify-between gap-2 pb-4 mb-2 border-b border-slate-100">
-        <a href="index.html" class="flex items-center gap-2.5 no-underline min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-[#AC002B] text-white flex items-center justify-center shadow-sm shrink-0">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
-          </div>
-          <div class="home-brand-text flex flex-col leading-tight min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-sm font-extrabold text-[#AC002B] tracking-tight truncate">Navi Wrocławska</span>
-              <span class="px-1.5 py-0.5 rounded-full bg-[#FDE8E8] text-[#AC002B] text-[10px] font-bold uppercase tracking-wider">PWr</span>
+    <!-- Collapsible & Responsive Sidebar -->
+    <aside class="home-sidebar" aria-label="Primary navigation">
+      <div class="p-4">
+        <div
+          class="home-brand-row flex items-center justify-between gap-2 pb-4 mb-2 border-b border-slate-100">
+          <a
+            href="index.html"
+            class="flex items-center gap-2.5 no-underline min-w-0">
+            <div
+              class="w-9 h-9 rounded-xl bg-[#AC002B] text-white flex items-center justify-center shadow-sm shrink-0">
+              <span
+                class="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+                >school</span
+              >
             </div>
-            <span class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider truncate">Politechnika Wrocławska</span>
-          </div>
-        </a>
-        <button id="home-sidebar-collapse" type="button" class="hidden lg:inline-flex home-icon-btn !w-8 !h-8 shrink-0" aria-label="Toggle sidebar" aria-expanded="true" title="Collapse sidebar">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
-        </button>
-      </div>
-
-      <nav class="flex flex-col gap-0.5">
-        <div class="home-nav-group-label">Main</div>
-        <a class="home-nav-link is-active" href="index.html" aria-current="page">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
-          <span class="home-sidebar-label">Home</span>
-        </a>
-        <a class="home-nav-link" href="community.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
-          <span class="home-sidebar-label">Community</span>
-        </a>
-
-        <div class="home-nav-group-label">Explore</div>
-        <a class="home-nav-link" href="restaurnt%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
-          <span class="home-sidebar-label">Restaurants</span>
-        </a>
-        <a class="home-nav-link" href="shopping%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
-          <span class="home-sidebar-label">Supermarkets &amp; Shopping</span>
-        </a>
-        <a class="home-nav-link" href="bar%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_bar</span>
-          <span class="home-sidebar-label">Bars &amp; Nightlife</span>
-        </a>
-        <a class="home-nav-link" href="deals%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
-          <span class="home-sidebar-label">Student Deals</span>
-        </a>
-        <a class="home-nav-link" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=Politechnika%20Wroc%C5%82awska%2C%20Wroc%C5%82aw" target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_transit</span>
-          <span class="home-sidebar-label">Transport</span>
-        </a>
-
-        <div class="home-nav-group-label">Student Life</div>
-        <a class="home-nav-link" href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
-          <span class="home-sidebar-label">University Information</span>
-        </a>
-        <a class="home-nav-link" href="bar%20screen.html#nightlife-upcoming-section">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
-          <span class="home-sidebar-label">Events</span>
-        </a>
-        <a class="home-nav-link" href="shopping%20screen.html#shopping-favourites-section">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
-          <span class="home-sidebar-label">Saved Places</span>
-        </a>
-      </nav>
-    </div>
-  </aside>
-
-  <div class="home-shell-main">
-    <!-- 1. Simplified Header -->
-    <header class="home-header">
-      <div class="flex items-center gap-3 min-w-0">
-        <button id="home-mobile-menu-btn" type="button" class="lg:hidden home-icon-btn" aria-label="Open navigation menu" aria-expanded="false">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
-        </button>
-        <div class="min-w-0">
-          <p class="text-sm sm:text-base font-bold text-[#1E2430] leading-tight truncate">Welcome back, Student</p>
-          <p id="home-header-subtitle" class="text-xs text-[#64748B] truncate">Politechnika Wrocławska · Your Wrocław student guide</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="relative">
-          <button id="home-lang-btn" data-navi-lang-toggle type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] hover:border-[#AC002B]/25 text-xs font-bold text-[#1E2430] transition-colors cursor-pointer" aria-label="Select language">
-            <span class="material-symbols-outlined text-[16px] text-[#AC002B]" aria-hidden="true">language</span>
-            <span id="home-lang-label" data-navi-lang-label>EN</span>
-            <span class="material-symbols-outlined text-[15px] text-[#64748B]" aria-hidden="true">expand_more</span>
-          </button>
-        </div>
-
-        <div class="relative">
-          <a href="community.html#messages" id="home-messages-link" class="home-icon-btn relative" aria-label="Messages" title="Messages">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat_bubble</span>
-            <span class="navi-unread-badge" data-community-unread-count hidden>0</span>
+            <div class="home-brand-text flex flex-col leading-tight min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="text-sm font-extrabold text-[#AC002B] tracking-tight truncate"
+                  >Navi Wrocławska</span
+                >
+                <span
+                  class="px-1.5 py-0.5 rounded-full bg-[#FDE8E8] text-[#AC002B] text-[10px] font-bold uppercase tracking-wider"
+                  >PWr</span
+                >
+              </div>
+              <span
+                class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider truncate"
+                >Politechnika Wrocławska</span
+              >
+            </div>
           </a>
-          <button id="home-notif-btn" type="button" class="home-icon-btn relative" aria-label="Student reminders" aria-expanded="false" aria-controls="home-notif-popover">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
-            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#AC002B]"></span>
+          <button
+            id="home-sidebar-collapse"
+            type="button"
+            class="hidden lg:inline-flex home-icon-btn !w-8 !h-8 shrink-0"
+            aria-label="Toggle sidebar"
+            aria-expanded="true"
+            title="Collapse sidebar">
+            <span
+              class="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+              >dock_to_right</span
+            >
           </button>
-          <div id="home-notif-popover" class="home-popover" hidden>
-            <p class="text-xs font-extrabold uppercase tracking-wider text-[#AC002B]">Student Reminders</p>
-            <div class="mt-2.5 space-y-2 text-xs text-[#475569]">
-              <a href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-[#F7F8FA] hover:bg-[#FDE8E8] no-underline text-inherit transition-colors">
-                <p class="font-bold text-[#1E2430]">Official PWr Announcements</p>
-                <p class="mt-0.5 text-[#64748B]">Check academic dates &amp; campus updates on pwr.edu.pl.</p>
-              </a>
-              <a href="shopping%20screen.html" class="block p-2.5 rounded-xl bg-[#F7F8FA] hover:bg-[#FDE8E8] no-underline text-inherit transition-colors">
-                <p class="font-bold text-[#1E2430]">Sunday Trading in Poland</p>
-                <p class="mt-0.5 text-[#64748B]">Most supermarkets close on non-trading Sundays; check live hours before visiting.</p>
-              </a>
-            </div>
+        </div>
+
+        <nav class="flex flex-col gap-0.5">
+          <div class="home-nav-group-label">Main</div>
+          <a
+            class="home-nav-link is-active"
+            href="index.html"
+            aria-current="page">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >home</span
+            >
+            <span class="home-sidebar-label">Home</span>
+          </a>
+          <a class="home-nav-link" href="community.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >groups</span
+            >
+            <span class="home-sidebar-label">Community</span>
+          </a>
+
+          <div class="home-nav-group-label">Explore</div>
+          <a class="home-nav-link" href="restaurnt%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >restaurant</span
+            >
+            <span class="home-sidebar-label">Restaurants</span>
+          </a>
+          <a class="home-nav-link" href="shopping%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >shopping_bag</span
+            >
+            <span class="home-sidebar-label">Supermarkets &amp; Shopping</span>
+          </a>
+          <a class="home-nav-link" href="bar%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >local_bar</span
+            >
+            <span class="home-sidebar-label">Bars &amp; Nightlife</span>
+          </a>
+          <a class="home-nav-link" href="deals%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >local_offer</span
+            >
+            <span class="home-sidebar-label">Student Deals</span>
+          </a>
+
+          <div class="home-nav-group-label">Student Life</div>
+          <a
+            class="home-nav-link"
+            href="bar%20screen.html#nightlife-upcoming-section">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >event</span
+            >
+            <span class="home-sidebar-label">Events</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="home-shell-main">
+      <!-- 1. Simplified Header -->
+      <header class="home-header">
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            id="home-mobile-menu-btn"
+            type="button"
+            class="lg:hidden home-icon-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >menu</span
+            >
+          </button>
+          <div class="min-w-0">
+            <p
+              class="text-sm sm:text-base font-bold text-[#1E2430] leading-tight truncate">
+              Welcome back, Student
+            </p>
+            <p
+              id="home-header-subtitle"
+              class="text-xs text-[#64748B] truncate">
+              Politechnika Wrocławska · Your Wrocław student guide
+            </p>
           </div>
         </div>
 
-        <a href="index.html#assistant" class="flex items-center gap-2 pl-1 no-underline" aria-label="Student profile and support">
-          <div class="w-9 h-9 rounded-full bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center text-sm font-extrabold ring-2 ring-[#AC002B]/15">S</div>
-        </a>
-      </div>
-    </header>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="relative">
+            <button
+              id="home-lang-btn"
+              data-navi-lang-toggle
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] hover:border-[#AC002B]/25 text-xs font-bold text-[#1E2430] transition-colors cursor-pointer"
+              aria-label="Select language">
+              <span
+                class="material-symbols-outlined text-[16px] text-[#AC002B]"
+                aria-hidden="true"
+                >language</span
+              >
+              <span id="home-lang-label" data-navi-lang-label>EN</span>
+              <span
+                class="material-symbols-outlined text-[15px] text-[#64748B]"
+                aria-hidden="true"
+                >expand_more</span
+              >
+            </button>
+          </div>
 
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
-      <!-- 2. Photographic Hero Banner & 3. Universal Search -->
-      <section aria-label="Wrocław campus hero and search">
-        <div class="home-hero">
-          <img id="home-hero-photo" class="home-hero-photo" alt="Wrocław landmark" hidden />
-          <div class="home-hero-overlay"></div>
-          <div class="home-hero-content">
-            <div class="flex items-center justify-between gap-3">
-              <span class="home-hero-badge">
-                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
-                <span id="home-hero-landmark">Politechnika Wrocławska · Wrocław</span>
-              </span>
-              <span id="home-hero-credit" class="home-hero-credit" hidden></span>
-            </div>
-
-            <div class="max-w-2xl my-auto">
-              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                Your city. Your campus.
-              </h1>
-              <p class="mt-2 text-sm sm:text-base text-white/90 font-normal leading-relaxed max-w-xl">
-                Discover everything you need to feel at home in Wrocław.
+          <div class="relative">
+            <a
+              href="community.html#messages"
+              id="home-messages-link"
+              class="home-icon-btn relative"
+              aria-label="Messages"
+              title="Messages">
+              <span
+                class="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+                >chat_bubble</span
+              >
+              <span class="navi-unread-badge" data-community-unread-count hidden
+                >0</span
+              >
+            </a>
+            <button
+              id="home-notif-btn"
+              type="button"
+              class="home-icon-btn relative"
+              aria-label="Student reminders"
+              aria-expanded="false"
+              aria-controls="home-notif-popover">
+              <span
+                class="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+                >notifications</span
+              >
+              <span
+                class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#AC002B]"></span>
+            </button>
+            <div id="home-notif-popover" class="home-popover" hidden>
+              <p
+                class="text-xs font-extrabold uppercase tracking-wider text-[#AC002B]">
+                Student Reminders
               </p>
+              <div class="mt-2.5 space-y-2 text-xs text-[#475569]">
+                <a
+                  href="https://pwr.edu.pl/en/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block p-2.5 rounded-xl bg-[#F7F8FA] hover:bg-[#FDE8E8] no-underline text-inherit transition-colors">
+                  <p class="font-bold text-[#1E2430]">
+                    Official PWr Announcements
+                  </p>
+                  <p class="mt-0.5 text-[#64748B]">
+                    Check academic dates &amp; campus updates on pwr.edu.pl.
+                  </p>
+                </a>
+                <a
+                  href="shopping%20screen.html"
+                  class="block p-2.5 rounded-xl bg-[#F7F8FA] hover:bg-[#FDE8E8] no-underline text-inherit transition-colors">
+                  <p class="font-bold text-[#1E2430]">
+                    Sunday Trading in Poland
+                  </p>
+                  <p class="mt-0.5 text-[#64748B]">
+                    Most supermarkets close on non-trading Sundays; check live
+                    hours before visiting.
+                  </p>
+                </a>
+              </div>
             </div>
+          </div>
 
-            <div class="home-hero-controls">
-              <div class="home-hero-nav">
-                <button id="home-hero-prev" type="button" class="home-hero-ctrl-btn" aria-label="Previous photo" disabled>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          <a
+            href="index.html#assistant"
+            class="flex items-center gap-2 pl-1 no-underline"
+            aria-label="Student profile and support">
+            <div
+              class="w-9 h-9 rounded-full bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center text-sm font-extrabold ring-2 ring-[#AC002B]/15">
+              S
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main
+        class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+        <!-- 2. Photographic Hero Banner & 3. Universal Search -->
+        <section aria-label="Wrocław campus hero and search">
+          <div class="home-hero">
+            <img
+              id="home-hero-photo"
+              class="home-hero-photo"
+              alt="Wrocław landmark"
+              hidden />
+            <div class="home-hero-overlay"></div>
+            <div class="home-hero-content">
+              <div class="flex items-center justify-between gap-3">
+                <span class="home-hero-badge">
+                  <span
+                    class="material-symbols-outlined text-[15px]"
+                    aria-hidden="true"
+                    >location_on</span
+                  >
+                  <span id="home-hero-landmark"
+                    >Politechnika Wrocławska · Wrocław</span
+                  >
+                </span>
+                <span
+                  id="home-hero-credit"
+                  class="home-hero-credit"
+                  hidden></span>
+              </div>
+
+              <div class="max-w-2xl my-auto">
+                <h1
+                  class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                  Your city. Your campus.
+                </h1>
+                <p
+                  class="mt-2 text-sm sm:text-base text-white/90 font-normal leading-relaxed max-w-xl">
+                  Discover everything you need to feel at home in Wrocław.
+                </p>
+              </div>
+
+              <div class="home-hero-controls">
+                <div class="home-hero-nav">
+                  <button
+                    id="home-hero-prev"
+                    type="button"
+                    class="home-hero-ctrl-btn"
+                    aria-label="Previous photo"
+                    disabled>
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >chevron_left</span
+                    >
+                  </button>
+                  <div
+                    id="home-hero-dots"
+                    class="home-hero-dots"
+                    aria-label="Hero slideshow pagination"></div>
+                  <button
+                    id="home-hero-next"
+                    type="button"
+                    class="home-hero-ctrl-btn"
+                    aria-label="Next photo"
+                    disabled>
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >chevron_right</span
+                    >
+                  </button>
+                  <button
+                    id="home-hero-toggle"
+                    type="button"
+                    class="home-hero-ctrl-btn"
+                    aria-label="Pause slideshow"
+                    aria-pressed="false"
+                    disabled>
+                    <span
+                      class="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                      >pause</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Universal Search Bar -->
+          <div class="home-search-dock">
+            <div class="home-search-card">
+              <form
+                id="home-universal-search-form"
+                class="home-search-form"
+                role="search"
+                aria-label="Search Wrocław and campus services">
+                <span
+                  class="material-symbols-outlined text-[#64748B] text-[22px] shrink-0"
+                  aria-hidden="true"
+                  >search</span
+                >
+                <input
+                  id="home-universal-search-input"
+                  class="home-search-input"
+                  type="search"
+                  placeholder="What are you looking for today?"
+                  aria-label="What are you looking for today?" />
+                <button type="submit" class="home-search-btn">
+                  <span>Search</span>
+                  <span
+                    class="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                    >arrow_forward</span
+                  >
                 </button>
-                <div id="home-hero-dots" class="home-hero-dots" aria-label="Hero slideshow pagination"></div>
-                <button id="home-hero-next" type="button" class="home-hero-ctrl-btn" aria-label="Next photo" disabled>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </form>
+
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold text-[#64748B] mr-1"
+                  >Popular:</span
+                >
+                <button
+                  type="button"
+                  class="home-suggestion-chip"
+                  data-search-suggestion="Cheap restaurants">
+                  Cheap restaurants
                 </button>
-                <button id="home-hero-toggle" type="button" class="home-hero-ctrl-btn" aria-label="Pause slideshow" aria-pressed="false" disabled>
-                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+                <button
+                  type="button"
+                  class="home-suggestion-chip"
+                  data-search-suggestion="Supermarkets nearby">
+                  Supermarkets nearby
+                </button>
+                <button
+                  type="button"
+                  class="home-suggestion-chip"
+                  data-search-suggestion="Trams and buses">
+                  Trams and buses
                 </button>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- Universal Search Bar -->
-        <div class="home-search-dock">
-          <div class="home-search-card">
-            <form id="home-universal-search-form" class="home-search-form" role="search" aria-label="Search Wrocław and campus services">
-              <span class="material-symbols-outlined text-[#64748B] text-[22px] shrink-0" aria-hidden="true">search</span>
-              <input
-                id="home-universal-search-input"
-                class="home-search-input"
-                type="search"
-                placeholder="What are you looking for today?"
-                aria-label="What are you looking for today?"
-              />
-              <button type="submit" class="home-search-btn">
-                <span>Search</span>
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-              </button>
-            </form>
-
-            <div class="mt-3 flex flex-wrap items-center gap-2">
-              <span class="text-xs font-semibold text-[#64748B] mr-1">Popular:</span>
-              <button type="button" class="home-suggestion-chip" data-search-suggestion="Cheap restaurants">Cheap restaurants</button>
-              <button type="button" class="home-suggestion-chip" data-search-suggestion="Supermarkets nearby">Supermarkets nearby</button>
-              <button type="button" class="home-suggestion-chip" data-search-suggestion="Trams and buses">Trams and buses</button>
+        <!-- 4. Explore Student Life Quick-Access Cards -->
+        <section aria-labelledby="home-quick-access-heading" class="space-y-4">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <h2
+                id="home-quick-access-heading"
+                class="text-xl font-bold text-[#1E2430] tracking-tight">
+                Explore Student Life
+              </h2>
+              <p class="text-sm text-[#64748B] mt-0.5">
+                Everything around Politechnika Wrocławska in one click.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 4. Explore Student Life Quick-Access Cards -->
-      <section aria-labelledby="home-quick-access-heading" class="space-y-4">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <h2 id="home-quick-access-heading" class="text-xl font-bold text-[#1E2430] tracking-tight">Explore Student Life</h2>
-            <p class="text-sm text-[#64748B] mt-0.5">Everything around Politechnika Wrocławska in one click.</p>
-          </div>
-        </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a
+              href="restaurnt%20screen.html"
+              class="home-card p-5 flex items-start gap-4 no-underline">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#FFF1F2] text-[#AC002B] flex items-center justify-center shrink-0">
+                <span
+                  class="material-symbols-outlined text-[24px]"
+                  aria-hidden="true"
+                  >restaurant</span
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1E2430]">Restaurants</h3>
+                <p class="text-sm text-[#64748B] mt-0.5">
+                  Discover local food, milk bars and cafés.
+                </p>
+              </div>
+            </a>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <a href="restaurnt%20screen.html" class="home-card p-5 flex items-start gap-4 no-underline">
-            <div class="w-12 h-12 rounded-2xl bg-[#FFF1F2] text-[#AC002B] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">restaurant</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#1E2430]">Restaurants</h3>
-              <p class="text-sm text-[#64748B] mt-0.5">Discover local food, milk bars and cafés.</p>
-            </div>
-          </a>
+            <a
+              href="shopping%20screen.html"
+              class="home-card p-5 flex items-start gap-4 no-underline">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#047857] flex items-center justify-center shrink-0">
+                <span
+                  class="material-symbols-outlined text-[24px]"
+                  aria-hidden="true"
+                  >shopping_bag</span
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1E2430]">Shopping</h3>
+                <p class="text-sm text-[#64748B] mt-0.5">
+                  Groceries, international food and malls.
+                </p>
+              </div>
+            </a>
 
-          <a href="shopping%20screen.html" class="home-card p-5 flex items-start gap-4 no-underline">
-            <div class="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#047857] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shopping_bag</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#1E2430]">Shopping</h3>
-              <p class="text-sm text-[#64748B] mt-0.5">Groceries, international food and malls.</p>
-            </div>
-          </a>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=Politechnika%20Wroc%C5%82awska%2C%20Wroc%C5%82aw"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="home-card p-5 flex items-start gap-4 no-underline">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                <span
+                  class="material-symbols-outlined text-[24px]"
+                  aria-hidden="true"
+                  >directions_transit</span
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1E2430]">Transport</h3>
+                <p class="text-sm text-[#64748B] mt-0.5">
+                  Plan your tram and bus journey in Wrocław.
+                </p>
+              </div>
+            </a>
 
-          <a href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=Politechnika%20Wroc%C5%82awska%2C%20Wroc%C5%82aw" target="_blank" rel="noopener noreferrer" class="home-card p-5 flex items-start gap-4 no-underline">
-            <div class="w-12 h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">directions_transit</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#1E2430]">Transport</h3>
-              <p class="text-sm text-[#64748B] mt-0.5">Plan your tram and bus journey in Wrocław.</p>
-            </div>
-          </a>
+            <a
+              href="bar%20screen.html"
+              class="home-card p-5 flex items-start gap-4 no-underline">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center shrink-0">
+                <span
+                  class="material-symbols-outlined text-[24px]"
+                  aria-hidden="true"
+                  >local_bar</span
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1E2430]">Nightlife</h3>
+                <p class="text-sm text-[#64748B] mt-0.5">
+                  Bars, clubs and live events across the city.
+                </p>
+              </div>
+            </a>
 
-          <a href="bar%20screen.html" class="home-card p-5 flex items-start gap-4 no-underline">
-            <div class="w-12 h-12 rounded-2xl bg-[#F5F3FF] text-[#6D28D9] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_bar</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#1E2430]">Nightlife</h3>
-              <p class="text-sm text-[#64748B] mt-0.5">Bars, clubs and live events across the city.</p>
-            </div>
-          </a>
+            <a
+              href="https://pwr.edu.pl/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="home-card p-5 flex items-start gap-4 no-underline">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
+                <span
+                  class="material-symbols-outlined text-[24px]"
+                  aria-hidden="true"
+                  >account_balance</span
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1E2430]">University</h3>
+                <p class="text-sm text-[#64748B] mt-0.5">
+                  Official Politechnika Wrocławska academic services.
+                </p>
+              </div>
+            </a>
 
-          <a href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer" class="home-card p-5 flex items-start gap-4 no-underline">
-            <div class="w-12 h-12 rounded-2xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#1E2430]">University</h3>
-              <p class="text-sm text-[#64748B] mt-0.5">Official Politechnika Wrocławska academic services.</p>
-            </div>
-          </a>
-
-          <a href="#" data-navi-assistant-open class="home-card p-5 flex items-start gap-4 no-underline">
-            <div class="w-12 h-12 rounded-2xl bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">smart_toy</span>
-            </div>
-            <div>
-              <h3 class="text-base font-bold text-[#1E2430]">AI Assistant</h3>
-              <p class="text-sm text-[#64748B] mt-0.5">Get student support for city and campus life.</p>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- 5. Discover Near Campus (Live Google Places API) -->
-      <section aria-labelledby="home-nearby-heading" class="space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="home-nearby-heading" class="text-xl font-bold text-[#1E2430] tracking-tight">Discover Near Campus</h2>
-            <p class="text-sm text-[#64748B] mt-0.5">Live restaurants, cafés, supermarkets and shopping centres around Politechnika Wrocławska.</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <a href="restaurnt%20screen.html" class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#800020] no-underline">
-              <span>View all</span>
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            <a
+              href="#"
+              data-navi-assistant-open
+              class="home-card p-5 flex items-start gap-4 no-underline">
+              <div
+                class="w-12 h-12 rounded-2xl bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center shrink-0">
+                <span
+                  class="material-symbols-outlined text-[24px]"
+                  aria-hidden="true"
+                  >smart_toy</span
+                >
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-[#1E2430]">AI Assistant</h3>
+                <p class="text-sm text-[#64748B] mt-0.5">
+                  Get student support for city and campus life.
+                </p>
+              </div>
             </a>
           </div>
-        </div>
+        </section>
 
-        <div id="home-nearby-grid" class="discovery-grid" aria-live="polite"></div>
-      </section>
-
-      <!-- 6. Verified Upcoming Events (shown only when live authorized data is available) -->
-      <section id="home-events-section" aria-labelledby="home-events-heading" class="space-y-4" hidden>
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="home-events-heading" class="text-xl font-bold text-[#1E2430] tracking-tight">Upcoming Events in Wrocław</h2>
-            <p class="text-sm text-[#64748B] mt-0.5">Verified event listings from Ticketmaster.</p>
+        <!-- 5. Discover Near Campus (Live Google Places API) -->
+        <section aria-labelledby="home-nearby-heading" class="space-y-4">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2
+                id="home-nearby-heading"
+                class="text-xl font-bold text-[#1E2430] tracking-tight">
+                Discover Near Campus
+              </h2>
+              <p class="text-sm text-[#64748B] mt-0.5">
+                Live restaurants, cafés, supermarkets and shopping centres
+                around Politechnika Wrocławska.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <a
+                href="restaurnt%20screen.html"
+                class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#800020] no-underline">
+                <span>View all</span>
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  aria-hidden="true"
+                  >chevron_right</span
+                >
+              </a>
+            </div>
           </div>
-          <a href="bar%20screen.html#nightlife-upcoming-section" class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#800020] no-underline">
-            <span>View all events</span>
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
-          </a>
-        </div>
-        <div id="home-events-grid" class="discovery-grid"></div>
-      </section>
-    </main>
 
-    <!-- 9. Minimal Footer -->
-    <footer class="border-t border-slate-200/80 bg-white/70 mt-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
-        <p class="font-medium">Navi Wrocławska · Student Companion for Politechnika Wrocławska</p>
-        <div class="flex items-center gap-4">
-          <a href="restaurnt%20screen.html" class="hover:text-[#AC002B] no-underline text-inherit">Restaurants</a>
-          <a href="shopping%20screen.html" class="hover:text-[#AC002B] no-underline text-inherit">Shopping</a>
-          <a href="bar%20screen.html" class="hover:text-[#AC002B] no-underline text-inherit">Nightlife</a>
-          <a href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer" class="hover:text-[#AC002B] no-underline text-inherit">pwr.edu.pl</a>
-        </div>
-      </div>
-    </footer>
-  </div>
+          <div
+            id="home-nearby-grid"
+            class="discovery-grid"
+            aria-live="polite"></div>
+        </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maps-config.js"></script>
-  <script src="maps-loader.js"></script>
-  <script src="nightlife-api.js"></script>
-  <script src="i18n.js"></script>
-  <script src="auth.js"></script>
-  <script src="auth-header.js"></script>
-  <script src="community-messages.js"></script>
-  <script src="home.js?v=2"></script>
-  <script src="assistant-widget.js"></script>
-</body>
+        <!-- 6. Verified Upcoming Events (shown only when live authorized data is available) -->
+        <section
+          id="home-events-section"
+          aria-labelledby="home-events-heading"
+          class="space-y-4"
+          hidden>
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2
+                id="home-events-heading"
+                class="text-xl font-bold text-[#1E2430] tracking-tight">
+                Upcoming Events in Wrocław
+              </h2>
+              <p class="text-sm text-[#64748B] mt-0.5">
+                Verified event listings from Ticketmaster.
+              </p>
+            </div>
+            <a
+              href="bar%20screen.html#nightlife-upcoming-section"
+              class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#800020] no-underline">
+              <span>View all events</span>
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >chevron_right</span
+              >
+            </a>
+          </div>
+          <div id="home-events-grid" class="discovery-grid"></div>
+        </section>
+      </main>
+
+      <!-- 9. Minimal Footer -->
+      <footer class="border-t border-slate-200/80 bg-white/70 mt-8">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
+          <p class="font-medium">
+            Navi Wrocławska · Student Companion for Politechnika Wrocławska
+          </p>
+          <div class="flex items-center gap-4">
+            <a
+              href="restaurnt%20screen.html"
+              class="hover:text-[#AC002B] no-underline text-inherit"
+              >Restaurants</a
+            >
+            <a
+              href="shopping%20screen.html"
+              class="hover:text-[#AC002B] no-underline text-inherit"
+              >Shopping</a
+            >
+            <a
+              href="bar%20screen.html"
+              class="hover:text-[#AC002B] no-underline text-inherit"
+              >Nightlife</a
+            >
+            <a
+              href="https://pwr.edu.pl/en/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[#AC002B] no-underline text-inherit"
+              >pwr.edu.pl</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="maps-config.js"></script>
+    <script src="maps-loader.js"></script>
+    <script src="nightlife-api.js"></script>
+    <script src="i18n.js"></script>
+    <script src="auth.js"></script>
+    <script src="auth-header.js"></script>
+    <script src="community-messages.js"></script>
+    <script src="home.js?v=2"></script>
+    <script src="assistant-widget.js"></script>
+  </body>
 </html>

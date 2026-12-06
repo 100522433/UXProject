@@ -1,303 +1,513 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="shell-type" content="web_dashboard" />
+    <title>Navi Wrocławska – Restaurants</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="discovery-cards.css" rel="stylesheet" />
+    <link href="budget-filter.css" rel="stylesheet" />
+    <link href="restaurant.css?v=2" rel="stylesheet" />
+    <link href="assistant-widget.css" rel="stylesheet" />
+  </head>
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="shell-type" content="web_dashboard" />
-  <title>Navi Wrocławska – Restaurants</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-    rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="discovery-cards.css" rel="stylesheet" />
-  <link href="budget-filter.css" rel="stylesheet" />
-  <link href="restaurant.css?v=2" rel="stylesheet" />
-  <link href="assistant-widget.css" rel="stylesheet" />
-</head>
+  <body class="rest-body antialiased">
+    <div
+      id="rest-sidebar-backdrop"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 lg:hidden"
+      hidden></div>
 
-<body class="rest-body antialiased">
-  <div id="rest-sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 lg:hidden" hidden></div>
-
-  <!-- Sidebar Navigation -->
-  <aside id="rest-sidebar"
-    class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 z-50 flex flex-col justify-between overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200"
-    aria-label="Primary navigation">
-    <div class="p-4">
-      <a href="index.html" class="flex items-center gap-2.5 px-1 pb-4 mb-2 border-b border-slate-100 no-underline">
-        <div class="w-9 h-9 rounded-xl bg-[#AC002B] text-white flex items-center justify-center shadow-sm shrink-0">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
-        </div>
-        <div class="flex flex-col leading-tight">
-          <div class="flex items-center gap-1.5">
-            <span class="text-sm font-extrabold text-[#AC002B] tracking-tight">Navi Wrocławska</span>
+    <!-- Sidebar Navigation -->
+    <aside
+      id="rest-sidebar"
+      class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 z-50 flex flex-col justify-between overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200"
+      aria-label="Primary navigation">
+      <div class="p-4">
+        <a
+          href="index.html"
+          class="flex items-center gap-2.5 px-1 pb-4 mb-2 border-b border-slate-100 no-underline">
+          <div
+            class="w-9 h-9 rounded-xl bg-[#AC002B] text-white flex items-center justify-center shadow-sm shrink-0">
             <span
-              class="px-1.5 py-0.5 rounded-full bg-[#FDE8E8] text-[#AC002B] text-[10px] font-bold uppercase tracking-wider">PWr</span>
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >school</span
+            >
           </div>
-          <span class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider">Politechnika Wrocławska</span>
-        </div>
-      </a>
-
-      <nav class="flex flex-col gap-0.5">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-3 pb-1">Main</div>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="index.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
-          <span>Home</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="community.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
-          <span>Community</span>
-        </a>
-
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">Explore</div>
-        <a aria-current="page"
-          class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold bg-[#AC002B] text-white shadow-sm no-underline"
-          href="restaurnt%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
-          <span>Restaurants</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="shopping%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
-          <span>Supermarkets &amp; Shopping</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="bar%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_bar</span>
-          <span>Bars &amp; Nightlife</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="deals%20screen.html">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
-          <span>Student Deals</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=Politechnika%20Wroc%C5%82awska%2C%20Wroc%C5%82aw"
-          target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_transit</span>
-          <span>Transport</span>
-        </a>
-
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">Student Life</div>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
-          <span>University Information</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="bar%20screen.html#nightlife-upcoming-section">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
-          <span>Events</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-          href="shopping%20screen.html#shopping-favourites-section">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
-          <span>Saved Places</span>
-        </a>
-      </nav>
-    </div>
-  </aside>
-
-  <div class="lg:pl-64 min-h-screen flex flex-col">
-    <!-- 1. Clean Header & Aligned Search Bar -->
-    <header
-      class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
-      <div class="flex items-center gap-2.5 flex-1 max-w-2xl min-w-0">
-        <button id="rest-mobile-menu-btn" type="button"
-          class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-[#1F2937] flex items-center justify-center shrink-0"
-          aria-label="Open navigation menu" aria-expanded="false">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
-        </button>
-
-        <div class="rest-search-bar" id="restaurant-search-wrapper">
-          <span class="material-symbols-outlined rest-search-icon" aria-hidden="true">search</span>
-          <div class="rest-search-input-slot" id="restaurant-search-input-slot">
-            <input id="restaurant-search-fallback"
-              class="w-full bg-transparent border-0 p-0 text-sm text-[#1F2937] placeholder-[#64748B] focus:ring-0 focus:outline-none"
-              placeholder="Search restaurants, dishes or locations..." type="text"
-              aria-label="Search restaurants, dishes or locations" />
+          <div class="flex flex-col leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-extrabold text-[#AC002B] tracking-tight"
+                >Navi Wrocławska</span
+              >
+              <span
+                class="px-1.5 py-0.5 rounded-full bg-[#FDE8E8] text-[#AC002B] text-[10px] font-bold uppercase tracking-wider"
+                >PWr</span
+              >
+            </div>
+            <span
+              class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider"
+              >Politechnika Wrocławska</span
+            >
           </div>
-          <button id="restaurant-search-clear" type="button" class="rest-search-clear" hidden>Clear</button>
-          <button id="restaurant-search-submit" type="button" class="rest-search-submit"
-            aria-label="Search restaurants">
-            <span class="hidden sm:inline">Search</span>
-            <span class="material-symbols-outlined text-[18px] sm:hidden" aria-hidden="true">arrow_forward</span>
-          </button>
-        </div>
-      </div>
+        </a>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="relative">
-          <button data-navi-lang-toggle type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] hover:border-[#AC002B]/25 text-xs font-bold text-[#1F2937] transition-colors cursor-pointer"
-            aria-label="Select language">
-            <span class="material-symbols-outlined text-[16px] text-[#AC002B]" aria-hidden="true">language</span>
-            <span data-navi-lang-label>EN</span>
-            <span class="material-symbols-outlined text-[15px] text-[#64748B]" aria-hidden="true">expand_more</span>
-          </button>
-        </div>
-        <a href="index.html#assistant"
-          class="w-9 h-9 rounded-full bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center text-sm font-extrabold ring-2 ring-[#AC002B]/15 no-underline"
-          aria-label="Student support">S</a>
-      </div>
-    </header>
+        <nav class="flex flex-col gap-0.5">
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-3 pb-1">
+            Main
+          </div>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="index.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >home</span
+            >
+            <span>Home</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="community.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >groups</span
+            >
+            <span>Community</span>
+          </a>
 
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-      <!-- 2. Compact Featured Restaurant Slideshow (300-350px on desktop) -->
-      <section class="restaurant-discovery-hero" id="restaurant-hero" aria-label="Featured restaurants around campus">
-        <div class="restaurant-hero-content" aria-live="polite">
-          <span class="restaurant-hero-badge">
-            <span class="material-symbols-outlined" aria-hidden="true">restaurant</span>
-            <span id="restaurant-hero-kicker">FEATURED RESTAURANT</span>
-          </span>
-          <h1 id="restaurant-hero-name">Finding restaurants near campus…</h1>
-          <p id="restaurant-hero-description">Live restaurant information and photos from Google Maps.</p>
-          <div class="restaurant-hero-facts" id="restaurant-hero-facts"></div>
-          <div class="restaurant-hero-actions">
-            <a class="restaurant-hero-cta" id="restaurant-hero-directions" href="#" target="_blank"
-              rel="noopener noreferrer" hidden>
-              <span>Get Directions</span>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">
+            Explore
+          </div>
+          <a
+            aria-current="page"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold bg-[#AC002B] text-white shadow-sm no-underline"
+            href="restaurnt%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >restaurant</span
+            >
+            <span>Restaurants</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="shopping%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >shopping_bag</span
+            >
+            <span>Supermarkets &amp; Shopping</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="bar%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >local_bar</span
+            >
+            <span>Bars &amp; Nightlife</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="deals%20screen.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >local_offer</span
+            >
+            <span>Student Deals</span>
+          </a>
+
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">
+            Student Life
+          </div>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="bar%20screen.html#nightlife-upcoming-section">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >event</span
+            >
+            <span>Events</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+      <!-- 1. Clean Header & Aligned Search Bar -->
+      <header
+        class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
+        <div class="flex items-center gap-2.5 flex-1 max-w-2xl min-w-0">
+          <button
+            id="rest-mobile-menu-btn"
+            type="button"
+            class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-[#1F2937] flex items-center justify-center shrink-0"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >menu</span
+            >
+          </button>
+
+          <div class="rest-search-bar" id="restaurant-search-wrapper">
+            <span
+              class="material-symbols-outlined rest-search-icon"
+              aria-hidden="true"
+              >search</span
+            >
+            <div
+              class="rest-search-input-slot"
+              id="restaurant-search-input-slot">
+              <input
+                id="restaurant-search-fallback"
+                class="w-full bg-transparent border-0 p-0 text-sm text-[#1F2937] placeholder-[#64748B] focus:ring-0 focus:outline-none"
+                placeholder="Search restaurants, dishes or locations..."
+                type="text"
+                aria-label="Search restaurants, dishes or locations" />
+            </div>
+            <button
+              id="restaurant-search-clear"
+              type="button"
+              class="rest-search-clear"
+              hidden>
+              Clear
+            </button>
+            <button
+              id="restaurant-search-submit"
+              type="button"
+              class="rest-search-submit"
+              aria-label="Search restaurants">
+              <span class="hidden sm:inline">Search</span>
+              <span
+                class="material-symbols-outlined text-[18px] sm:hidden"
+                aria-hidden="true"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="relative">
+            <button
+              data-navi-lang-toggle
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] hover:border-[#AC002B]/25 text-xs font-bold text-[#1F2937] transition-colors cursor-pointer"
+              aria-label="Select language">
+              <span
+                class="material-symbols-outlined text-[16px] text-[#AC002B]"
+                aria-hidden="true"
+                >language</span
+              >
+              <span data-navi-lang-label>EN</span>
+              <span
+                class="material-symbols-outlined text-[15px] text-[#64748B]"
+                aria-hidden="true"
+                >expand_more</span
+              >
+            </button>
+          </div>
+          <a
+            href="index.html#assistant"
+            class="w-9 h-9 rounded-full bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center text-sm font-extrabold ring-2 ring-[#AC002B]/15 no-underline"
+            aria-label="Student support"
+            >S</a
+          >
+        </div>
+      </header>
+
+      <main
+        class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        <!-- 2. Compact Featured Restaurant Slideshow (300-350px on desktop) -->
+        <section
+          class="restaurant-discovery-hero"
+          id="restaurant-hero"
+          aria-label="Featured restaurants around campus">
+          <div class="restaurant-hero-content" aria-live="polite">
+            <span class="restaurant-hero-badge">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >restaurant</span
+              >
+              <span id="restaurant-hero-kicker">FEATURED RESTAURANT</span>
+            </span>
+            <h1 id="restaurant-hero-name">Finding restaurants near campus…</h1>
+            <p id="restaurant-hero-description">
+              Live restaurant information and photos from Google Maps.
+            </p>
+            <div class="restaurant-hero-facts" id="restaurant-hero-facts"></div>
+            <div class="restaurant-hero-actions">
+              <a
+                class="restaurant-hero-cta"
+                id="restaurant-hero-directions"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden>
+                <span>Get Directions</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </a>
+              <button
+                class="restaurant-hero-secondary"
+                id="restaurant-hero-view"
+                type="button"
+                disabled>
+                View Restaurant
+              </button>
+              <button
+                class="restaurant-hero-secondary"
+                id="restaurant-hero-retry"
+                type="button"
+                hidden>
+                Retry
+              </button>
+            </div>
+            <div class="restaurant-hero-controls">
+              <button
+                id="restaurant-hero-previous"
+                type="button"
+                aria-label="Previous featured restaurant"
+                disabled>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_back</span
+                >
+              </button>
+              <div
+                id="restaurant-hero-dots"
+                aria-label="Choose a featured restaurant"></div>
+              <button
+                id="restaurant-hero-next"
+                type="button"
+                aria-label="Next featured restaurant"
+                disabled>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </button>
+              <button
+                id="restaurant-hero-toggle"
+                type="button"
+                aria-label="Pause slideshow"
+                disabled>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >pause</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="restaurant-hero-art" id="restaurant-hero-art">
+            <div
+              class="restaurant-hero-placeholder"
+              id="restaurant-hero-placeholder"
+              role="status">
+              Loading real restaurant photos…
+            </div>
+            <a
+              class="restaurant-hero-photo-link"
+              id="restaurant-hero-photo-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open walking directions to featured restaurant"
+              hidden>
+              <img id="restaurant-hero-photo" alt="" fetchpriority="high" />
             </a>
-            <button class="restaurant-hero-secondary" id="restaurant-hero-view" type="button" disabled>View
-              Restaurant</button>
-            <button class="restaurant-hero-secondary" id="restaurant-hero-retry" type="button" hidden>Retry</button>
+            <div class="restaurant-hero-photo-overlay"></div>
+            <div
+              class="restaurant-hero-photo-credit"
+              id="restaurant-hero-attributions"></div>
+            <div class="restaurant-hero-location">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >location_on</span
+              >
+              <span>NEAR PLAC GRUNWALDZKI</span>
+            </div>
           </div>
-          <div class="restaurant-hero-controls">
-            <button id="restaurant-hero-previous" type="button" aria-label="Previous featured restaurant" disabled>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </section>
+
+        <!-- 3. Cuisine Discovery ("What are you craving?") -->
+        <section aria-labelledby="rest-craving-heading" class="space-y-3">
+          <div class="flex items-center justify-between gap-4">
+            <h2
+              id="rest-craving-heading"
+              class="text-lg sm:text-xl font-bold text-[#1F2937] tracking-tight">
+              What are you craving?
+            </h2>
+            <button
+              id="rest-reset-cuisine"
+              type="button"
+              class="text-xs font-bold text-[#AC002B] hover:underline"
+              hidden>
+              Reset cuisine
             </button>
-            <div id="restaurant-hero-dots" aria-label="Choose a featured restaurant"></div>
-            <button id="restaurant-hero-next" type="button" aria-label="Next featured restaurant" disabled>
-              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-            </button>
-            <button id="restaurant-hero-toggle" type="button" aria-label="Pause slideshow" disabled>
-              <span class="material-symbols-outlined" aria-hidden="true">pause</span>
-            </button>
           </div>
-        </div>
-        <div class="restaurant-hero-art" id="restaurant-hero-art">
-          <div class="restaurant-hero-placeholder" id="restaurant-hero-placeholder" role="status">Loading real
-            restaurant photos…</div>
-          <a class="restaurant-hero-photo-link" id="restaurant-hero-photo-link" href="#" target="_blank"
-            rel="noopener noreferrer" aria-label="Open walking directions to featured restaurant" hidden>
-            <img id="restaurant-hero-photo" alt="" fetchpriority="high" />
-          </a>
-          <div class="restaurant-hero-photo-overlay"></div>
-          <div class="restaurant-hero-photo-credit" id="restaurant-hero-attributions"></div>
-          <div class="restaurant-hero-location">
-            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
-            <span>NEAR PLAC GRUNWALDZKI</span>
+          <div
+            id="restaurant-cuisines"
+            class="rest-cuisine-strip"
+            role="group"
+            aria-label="Cuisine categories"></div>
+        </section>
+
+        <!-- 4. Compact Rounded Filter Controls -->
+        <section
+          aria-label="Restaurant filters"
+          class="flex flex-wrap items-center justify-between gap-3">
+          <div
+            id="restaurant-filters"
+            class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+            role="group"
+            aria-label="Filter restaurants"></div>
+          <span
+            class="text-xs font-semibold text-[#64748B]"
+            id="restaurant-results-count"
+            >Loading nearby restaurants…</span
+          >
+        </section>
+
+        <!-- Reusable Budget Filter Bar -->
+        <div id="restaurant-budget-filter"></div>
+
+        <!-- 5. Nearby Restaurant Listings Grid -->
+        <section
+          class="space-y-4"
+          id="popular-spots"
+          aria-labelledby="rest-listings-heading">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2
+                id="rest-listings-heading"
+                class="text-xl font-bold text-[#1F2937] tracking-tight">
+                Restaurants near campus
+              </h2>
+              <p class="text-sm text-[#64748B] mt-0.5">
+                Live restaurants, cafés, and bistros around Politechnika
+                Wrocławska.
+              </p>
+            </div>
+            <a
+              class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#790E24] no-underline"
+              href="https://www.google.com/maps/search/?api=1&amp;query=restaurants%20near%20Plac%20Grunwaldzki%2C%20Wroc%C5%82aw"
+              target="_blank"
+              rel="noopener noreferrer">
+              <span>Open in Google Maps</span>
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >north_east</span
+              >
+            </a>
           </div>
+
+          <div
+            class="discovery-grid"
+            id="restaurant-loading"
+            aria-hidden="true"
+            hidden></div>
+          <div
+            class="discovery-grid"
+            id="restaurant-results-grid"
+            aria-live="polite"></div>
+
+          <p
+            class="pt-2 flex items-center gap-2 text-xs text-[#64748B]"
+            id="restaurant-google-attribution">
+            <img
+              src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
+              alt="Powered by Google"
+              width="120"
+              height="16"
+              loading="lazy" />
+            <span
+              >Restaurant data, ratings, and photos provided via Google Maps
+              Places API.</span
+            >
+          </p>
+        </section>
+
+    <!-- 7. Restaurant Details Drawer (Right Drawer on Desktop, Bottom Sheet on Mobile) -->
+    <div
+      id="restaurant-drawer-backdrop"
+      class="rest-drawer-backdrop"
+      hidden></div>
+    <aside
+      id="restaurant-selected-details"
+      class="rest-details-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="restaurant-drawer-title"
+      hidden>
+      <div class="rest-drawer-header">
+        <div class="min-w-0">
+          <p
+            class="text-[11px] font-bold uppercase tracking-wider text-[#AC002B]">
+            Restaurant details
+          </p>
+          <h3
+            id="restaurant-drawer-title"
+            class="text-lg font-bold text-[#1F2937] truncate">
+            Selected restaurant
+          </h3>
         </div>
-      </section>
-
-      <!-- 3. Cuisine Discovery ("What are you craving?") -->
-      <section aria-labelledby="rest-craving-heading" class="space-y-3">
-        <div class="flex items-center justify-between gap-4">
-          <h2 id="rest-craving-heading" class="text-lg sm:text-xl font-bold text-[#1F2937] tracking-tight">What are you
-            craving?</h2>
-          <button id="rest-reset-cuisine" type="button" class="text-xs font-bold text-[#AC002B] hover:underline"
-            hidden>Reset cuisine</button>
-        </div>
-        <div id="restaurant-cuisines" class="rest-cuisine-strip" role="group" aria-label="Cuisine categories"></div>
-      </section>
-
-      <!-- 4. Compact Rounded Filter Controls -->
-      <section aria-label="Restaurant filters" class="flex flex-wrap items-center justify-between gap-3">
-        <div id="restaurant-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="group"
-          aria-label="Filter restaurants"></div>
-        <span class="text-xs font-semibold text-[#64748B]" id="restaurant-results-count">Loading nearby
-          restaurants…</span>
-      </section>
-
-      <!-- Reusable Budget Filter Bar -->
-      <div id="restaurant-budget-filter"></div>
-
-      <!-- 5. Nearby Restaurant Listings Grid -->
-      <section class="space-y-4" id="popular-spots" aria-labelledby="rest-listings-heading">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 id="rest-listings-heading" class="text-xl font-bold text-[#1F2937] tracking-tight">Restaurants near
-              campus</h2>
-            <p class="text-sm text-[#64748B] mt-0.5">Live restaurants, cafés, and bistros around Politechnika
-              Wrocławska.</p>
-          </div>
-          <a class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#790E24] no-underline"
-            href="https://www.google.com/maps/search/?api=1&amp;query=restaurants%20near%20Plac%20Grunwaldzki%2C%20Wroc%C5%82aw"
-            target="_blank" rel="noopener noreferrer">
-            <span>Open in Google Maps</span>
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
-          </a>
-        </div>
-
-        <div class="discovery-grid" id="restaurant-loading" aria-hidden="true" hidden></div>
-        <div class="discovery-grid" id="restaurant-results-grid" aria-live="polite"></div>
-
-        <p class="pt-2 flex items-center gap-2 text-xs text-[#64748B]" id="restaurant-google-attribution">
-          <img src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
-            alt="Powered by Google" width="120" height="16" loading="lazy" />
-          <span>Restaurant data, ratings, and photos provided via Google Maps Places API.</span>
-        </p>
-      </section>
-
-      <!-- 6. Student-Friendly Discovery Highlights (shown when verified budget/top-rated live matches exist) -->
-      <section id="restaurant-student-highlights" class="space-y-4" aria-labelledby="rest-student-picks-heading" hidden>
-        <div>
-          <h2 id="rest-student-picks-heading" class="text-xl font-bold text-[#1F2937] tracking-tight">Budget-Friendly
-            &amp; Top-Rated Picks</h2>
-          <p class="text-sm text-[#64748B] mt-0.5">Filtered directly from live Google Places price and rating data.</p>
-        </div>
-        <div id="restaurant-student-highlights-grid" class="discovery-grid"></div>
-      </section>
-    </main>
-  </div>
-
-  <!-- 7. Restaurant Details Drawer (Right Drawer on Desktop, Bottom Sheet on Mobile) -->
-  <div id="restaurant-drawer-backdrop" class="rest-drawer-backdrop" hidden></div>
-  <aside id="restaurant-selected-details" class="rest-details-drawer" role="dialog" aria-modal="true"
-    aria-labelledby="restaurant-drawer-title" hidden>
-    <div class="rest-drawer-header">
-      <div class="min-w-0">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-[#AC002B]">Restaurant details</p>
-        <h3 id="restaurant-drawer-title" class="text-lg font-bold text-[#1F2937] truncate">Selected restaurant</h3>
+        <button
+          id="restaurant-details-close"
+          type="button"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#FDE8E8] text-[#1F2937] hover:text-[#AC002B] flex items-center justify-center cursor-pointer transition-colors"
+          aria-label="Close restaurant details">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
+            >close</span
+          >
+        </button>
       </div>
-      <button id="restaurant-details-close" type="button"
-        class="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#FDE8E8] text-[#1F2937] hover:text-[#AC002B] flex items-center justify-center cursor-pointer transition-colors"
-        aria-label="Close restaurant details">
-        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
-      </button>
-    </div>
-    <div class="rest-drawer-body">
-      <div id="restaurant-place-details"></div>
-    </div>
-    <div class="rest-drawer-footer">
-      <a id="restaurant-directions"
-        class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#AC002B] hover:bg-[#790E24] px-5 py-3 text-sm font-bold text-white no-underline transition-colors"
-        href="#" target="_blank" rel="noopener noreferrer" hidden>
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_walk</span>
-        <span>Get Directions</span>
-      </a>
-    </div>
-  </aside>
+      <div class="rest-drawer-body">
+        <div id="restaurant-place-details"></div>
+      </div>
+      <div class="rest-drawer-footer">
+        <a
+          id="restaurant-directions"
+          class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#AC002B] hover:bg-[#790E24] px-5 py-3 text-sm font-bold text-white no-underline transition-colors"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
+            >directions_walk</span
+          >
+          <span>Get Directions</span>
+        </a>
+      </div>
+    </aside>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js"></script>
-  <script src="maps-config.js"></script>
-  <script src="maps-loader.js"></script>
-  <script src="student-data.js"></script>
-  <script src="budget-filter.js"></script>
-  <script src="i18n.js"></script>
-  <script src="auth.js"></script>
-  <script src="auth-header.js"></script>
-  <script src="restaurant-places.js?v=4"></script>
-  <script src="restaurant-hero.js?v=2"></script>
-  <script src="assistant-widget.js"></script>
-</body>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="maps-config.js"></script>
+    <script src="maps-loader.js"></script>
+    <script src="student-data.js"></script>
+    <script src="budget-filter.js"></script>
+    <script src="i18n.js"></script>
+    <script src="auth.js"></script>
+    <script src="auth-header.js"></script>
+    <script src="restaurant-places.js?v=4"></script>
+    <script src="restaurant-hero.js?v=2"></script>
+    <script src="assistant-widget.js"></script>
+  </body>
 </html>

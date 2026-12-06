@@ -14,6 +14,7 @@
 }
 
 /* Search controls in fixed header */
+
 gmp-place-autocomplete.shopping-place-autocomplete {
   display: inline-block;
   min-width: 0;
@@ -78,6 +79,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Hero Banner */
+
 .shopping-hero {
   position: relative;
   display: grid;
@@ -172,7 +174,10 @@ gmp-place-autocomplete.shopping-place-autocomplete {
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease,
+    opacity 150ms ease;
 }
 
 .shopping-btn-accent {
@@ -272,7 +277,9 @@ gmp-place-autocomplete.shopping-place-autocomplete {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 400ms ease, transform 400ms ease;
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
 }
 
 .shopping-hero-photo-link:hover img {
@@ -338,6 +345,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Filter Panel */
+
 .shopping-filter-panel {
   display: flex;
   flex-direction: column;
@@ -478,6 +486,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Sections */
+
 .shopping-section {
   display: flex;
   flex-direction: column;
@@ -533,172 +542,6 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Card Grid */
-.shopping-card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.shopping-store-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--navi-border);
-  border-radius: 16px;
-  background: var(--navi-card);
-  box-shadow: 0 1px 3px rgb(16 24 40 / 8%);
-  transition: box-shadow 150ms ease, border-color 150ms ease;
-}
-
-.shopping-store-card:hover {
-  border-color: #d9a1ab;
-  box-shadow: 0 8px 20px rgb(16 24 40 / 8%);
-}
-
-.shopping-card-photo-wrap {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 185px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #f8eaec, #eef0f4);
-  text-decoration: none;
-}
-
-.shopping-card-photo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 250ms ease;
-}
-
-.shopping-card-photo-wrap:hover img {
-  transform: scale(1.03);
-}
-
-.shopping-card-photo-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  width: 100%;
-  height: 100%;
-  color: var(--navi-muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.shopping-card-photo-badge {
-  position: absolute;
-  top: 0.65rem;
-  left: 0.65rem;
-  padding: 0.22rem 0.6rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 92%);
-  color: var(--navi-text);
-  font-size: 0.72rem;
-  font-weight: 800;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
-}
-
-.shopping-card-photo-badge.open {
-  color: #047857;
-}
-
-.shopping-card-photo-badge.closed {
-  color: #9e001f;
-}
-
-.shopping-card-photo-credit {
-  position: absolute;
-  left: 0.55rem;
-  right: 0.55rem;
-  bottom: 0.45rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  padding: 0.22rem 0.5rem;
-  border-radius: 8px;
-  background: rgb(16 24 40 / 68%);
-  color: #ffffff;
-  font-size: 0.65rem;
-}
-
-.shopping-card-body {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 1rem;
-}
-
-.shopping-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.shopping-card-category {
-  color: var(--navi-burgundy);
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.shopping-card-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2rem;
-  color: #b45309;
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-
-.shopping-card-title {
-  margin: 0;
-  color: var(--navi-text);
-  font-size: 1.03rem;
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.shopping-card-address,
-.shopping-card-hours,
-.shopping-card-distance {
-  margin: 0;
-  color: var(--navi-muted);
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-.shopping-card-hours strong {
-  color: var(--navi-text);
-  font-weight: 700;
-}
-
-.shopping-card-meta-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  font-size: 0.78rem;
-}
-
-.shopping-card-meta-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--navi-burgundy);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.shopping-card-meta-links a:hover {
-  text-decoration: underline;
-}
 
 .shopping-card-actions {
   display: flex;
@@ -709,8 +552,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 .shopping-btn-primary,
-.shopping-btn-outline,
-.shopping-btn-fav {
+.shopping-btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -746,37 +588,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
   background: var(--navi-soft-pink);
 }
 
-.shopping-btn-fav {
-  border: 1px solid var(--navi-border);
-  background: #ffffff;
-  color: var(--navi-text);
-}
-
-.shopping-btn-fav[aria-pressed="true"] {
-  border-color: var(--navi-burgundy);
-  background: var(--navi-soft-pink);
-  color: var(--navi-burgundy-dark);
-}
-
 /* Skeletons, Empty & Error States */
-.shopping-skeleton-card {
-  padding: 1rem;
-  border: 1px solid var(--navi-border);
-  border-radius: 16px;
-  background: #ffffff;
-}
-
-.shopping-skeleton-box {
-  border-radius: 10px;
-  background: linear-gradient(90deg, #f1f3f5 25%, #e6e8ec 50%, #f1f3f5 75%);
-  background-size: 200% 100%;
-  animation: shoppingPulse 1.4s ease infinite;
-}
-
-@keyframes shoppingPulse {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
-}
 
 .shopping-empty-state,
 .shopping-error-state {
@@ -799,6 +611,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Student Savings Section */
+
 .shopping-savings-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -842,6 +655,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Favourites */
+
 .shopping-favourites-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -874,6 +688,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Details Panel */
+
 .shopping-details-panel {
   display: flex;
   flex-direction: column;
@@ -1027,6 +842,7 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 /* Mobile drawer */
+
 .shopping-mobile-drawer {
   position: fixed;
   inset: 0;
@@ -1051,7 +867,6 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 @media (max-width: 1024px) {
-  .shopping-card-grid,
   .shopping-savings-grid,
   .shopping-favourites-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1073,7 +888,6 @@ gmp-place-autocomplete.shopping-place-autocomplete {
     min-height: 220px;
   }
 
-  .shopping-card-grid,
   .shopping-savings-grid,
   .shopping-favourites-grid,
   .shopping-details-grid,
@@ -1093,11 +907,72 @@ gmp-place-autocomplete.shopping-place-autocomplete {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shopping-hero *,
-  .shopping-store-card *,
-  .shopping-skeleton-box {
+  .shopping-hero * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Sidebar navigation */
+.shopping-nav-label {
+  padding: 0.75rem 0.75rem 0.25rem;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.shopping-nav-label:not(:first-child) {
+  padding-top: 1rem;
+}
+
+.shopping-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.shopping-nav-link:hover {
+  background: var(--navi-soft-pink);
+  color: #790e24;
+}
+
+.shopping-nav-link.is-active,
+.shopping-nav-link.is-active:hover {
+  background: var(--navi-burgundy);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Price tier chips and hints */
+.shopping-price-chip.is-low {
+  background: #e6f4ea;
+  color: #137333;
+}
+
+.shopping-price-chip.is-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.shopping-price-chip.is-high {
+  background: #fde8e8;
+  color: #9e001f;
+}
+
+.shopping-hint {
+  margin: 0;
+  color: var(--navi-muted);
+  font-size: 0.75rem;
 }
