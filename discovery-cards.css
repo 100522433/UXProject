@@ -1,0 +1,386 @@
+/* Reusable Photographic-Top + Clean-Info Card System */
+.discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1023px) {
+  .discovery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .discovery-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.discovery-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.discovery-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+  border-color: rgba(172, 0, 43, 0.25);
+}
+
+.discovery-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(145deg, #24121B 0%, #421C32 52%, #800020 100%);
+  flex-shrink: 0;
+}
+
+.discovery-card-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+}
+
+.discovery-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.32s ease;
+}
+
+.discovery-card:hover .discovery-card-image {
+  transform: scale(1.04);
+}
+
+.discovery-card-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: rgba(253, 232, 232, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.discovery-card-top-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.discovery-card-category {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discovery-card-favourite {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.discovery-card-favourite:hover {
+  transform: scale(1.08);
+  color: #AC002B;
+}
+
+.discovery-card-favourite[aria-pressed="true"] {
+  background: #AC002B;
+  color: #FFFFFF;
+}
+
+.discovery-card-favourite[aria-pressed="true"] .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1;
+}
+
+.discovery-card-credit {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  z-index: 3;
+  max-width: calc(100% - 20px);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #FFFFFF;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discovery-card-credit a {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Clean White Info Section Below Photograph */
+.discovery-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFFFF;
+}
+
+.discovery-card-title {
+  margin: 0;
+  color: #1F2937;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.discovery-card-title:hover {
+  color: #AC002B;
+}
+
+.discovery-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.discovery-card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.discovery-card-rating .material-symbols-outlined {
+  font-size: 16px;
+  color: #F59E0B;
+  font-variation-settings: 'FILL' 1;
+}
+
+.discovery-card-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.discovery-card-status.is-open {
+  background: #ECFDF3;
+  color: #047857;
+}
+
+.discovery-card-status.is-closed {
+  background: #FEF2F2;
+  color: #B91C1C;
+}
+
+.discovery-card-status.is-neutral {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+.discovery-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.discovery-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.discovery-badge.is-student {
+  background: #FDE8E8;
+  color: #AC002B;
+}
+
+.discovery-badge.is-discount {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.discovery-badge.is-dietary {
+  background: #ECFDF5;
+  color: #047857;
+}
+
+.discovery-card-address {
+  margin: 0;
+  font-size: 13px;
+  color: #64748B;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.discovery-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.discovery-card-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  background: #AC002B;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.discovery-card-btn-primary:hover {
+  background: #800020;
+}
+
+.discovery-card-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 12px;
+  border-radius: 9999px;
+  background: #F8FAFC;
+  color: #1F2937;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.discovery-card-btn-secondary:hover {
+  background: #FDE8E8;
+  border-color: rgba(172, 0, 43, 0.28);
+  color: #AC002B;
+}
+
+/* Loading Skeletons matching 2-part card */
+.discovery-card-skeleton {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.discovery-card-skeleton::before {
+  content: '';
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #E2E8F0;
+  animation: discoveryPulse 1.5s ease-in-out infinite;
+}
+
+.discovery-card-skeleton::after {
+  content: '';
+  display: block;
+  height: 120px;
+  margin: 16px;
+  border-radius: 12px;
+  background: #F1F5F9;
+  animation: discoveryPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes discoveryPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discovery-card,
+  .discovery-card-image,
+  .discovery-card-favourite,
+  .discovery-card-skeleton::before,
+  .discovery-card-skeleton::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

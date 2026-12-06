@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personalize Your Experience – Navi Wrocławska</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="auth.css" rel="stylesheet" />
+</head>
+<body class="auth-body flex items-center justify-center p-4 sm:p-8">
+  <main id="onboarding-wizard" class="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-10 space-y-6">
+    <div class="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#B60035] text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold text-[#192333]">Personalize Navi Wrocławska</h1>
+          <p id="onb-step-indicator" class="text-xs font-bold text-[#B60035]">Step 1 of 3</p>
+        </div>
+      </div>
+      <a href="index.html" class="text-xs font-bold text-[#64748B] hover:text-[#B60035] no-underline">Skip for now</a>
+    </div>
+
+    <div id="auth-alert" role="alert" hidden></div>
+
+    <!-- Step 1: Personal Preferences -->
+    <section data-onb-step="1" class="space-y-4">
+      <h2 class="text-xl font-bold text-[#192333]">Personal preferences</h2>
+      <p class="text-sm text-[#64748B]">Help us tailor campus services and language settings for you.</p>
+
+      <div class="auth-input-group">
+        <label for="onb-language" class="auth-label">Preferred language</label>
+        <div class="auth-input-wrap">
+          <select id="onb-language" class="auth-input">
+            <option value="en">English (EN)</option>
+            <option value="pl">Polski (PL)</option>
+            <option value="uk">Українська (UK)</option>
+            <option value="es">Español (ES)</option>
+            <option value="de">Deutsch (DE)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auth-input-group">
+        <label for="onb-university" class="auth-label">University</label>
+        <div class="auth-input-wrap">
+          <select id="onb-university" class="auth-input">
+            <option value="Politechnika Wrocławska (PWr)">Politechnika Wrocławska (PWr)</option>
+            <option value="University of Wrocław (UWr)">University of Wrocław (UWr)</option>
+            <option value="Wrocław Medical University">Wrocław Medical University</option>
+            <option value="Wrocław University of Economics">Wrocław University of Economics</option>
+            <option value="Other / Exchange Student">Other / Exchange Student</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auth-input-group">
+        <label for="onb-nationality" class="auth-label">Nationality <span class="text-[#64748B] font-normal">(optional)</span></label>
+        <div class="auth-input-wrap">
+          <input id="onb-nationality" class="auth-input" type="text" placeholder="e.g., Poland, India, Ukraine, Spain..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: Interests -->
+    <section data-onb-step="2" class="space-y-4" hidden>
+      <h2 class="text-xl font-bold text-[#192333]">What are you most interested in?</h2>
+      <p class="text-sm text-[#64748B]">Select the categories you want prioritized on your dashboard.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="restaurants" checked class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">Restaurants</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="shopping" checked class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">Shopping</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="nightlife" class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">Nightlife</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="sports" class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">Sports</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="student-events" class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">Student events</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="international-food" class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">International food</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="university-services" class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">University services</span>
+        </label>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-[#B60035]/40 cursor-pointer">
+          <input type="checkbox" name="onb-interest" value="social-activities" class="rounded text-[#B60035] focus:ring-[#B60035]" />
+          <span class="text-sm font-semibold text-[#192333]">Social activities</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Step 3: Budget & Dietary Preferences -->
+    <section data-onb-step="3" class="space-y-5" hidden>
+      <h2 class="text-xl font-bold text-[#192333]">Budget &amp; dietary preferences</h2>
+      <p class="text-sm text-[#64748B]">Set your typical meal and grocery budgets (modifiable anytime in your profile).</p>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-sm font-bold text-[#192333]">
+          <label for="onb-meal-budget">Preferred meal budget</label>
+          <span id="onb-meal-budget-val" class="text-[#B60035]">30 PLN</span>
+        </div>
+        <input id="onb-meal-budget" class="auth-range" type="range" min="15" max="100" step="5" value="30" />
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-sm font-bold text-[#192333]">
+          <label for="onb-shop-budget">Weekly shopping budget</label>
+          <span id="onb-shop-budget-val" class="text-[#B60035]">200 PLN</span>
+        </div>
+        <input id="onb-shop-budget" class="auth-range" type="range" min="50" max="500" step="25" value="200" />
+      </div>
+
+      <div class="space-y-2">
+        <p class="auth-label">Dietary preferences</p>
+        <div class="flex flex-wrap gap-2">
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" name="onb-dietary" value="vegetarian" class="rounded text-[#B60035]" /> Vegetarian
+          </label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" name="onb-dietary" value="vegan" class="rounded text-[#B60035]" /> Vegan
+          </label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" name="onb-dietary" value="halal" class="rounded text-[#B60035]" /> Halal
+          </label>
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" name="onb-dietary" value="gluten-free" class="rounded text-[#B60035]" /> Gluten-free
+          </label>
+        </div>
+      </div>
+
+      <label class="flex items-center gap-2.5 text-sm font-semibold text-[#192333] cursor-pointer">
+        <input id="onb-notifications" type="checkbox" checked class="rounded text-[#B60035] focus:ring-[#B60035]" />
+        <span>Receive updates about verified student deals and campus events</span>
+      </label>
+    </section>
+
+    <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+      <button id="onb-prev" type="button" class="px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold text-[#192333] hover:bg-slate-50 cursor-pointer" hidden>Back</button>
+      <div class="ml-auto flex items-center gap-3">
+        <button id="onb-next" type="button" class="auth-btn-primary !w-auto px-6">Continue</button>
+        <button id="onb-finish" type="button" class="auth-btn-primary !w-auto px-6" hidden>Save &amp; Go to Dashboard</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

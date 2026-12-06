@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Navi Wrocławska - AI Campus Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="platform-cleanup.css" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "pwr-red": "#c8102e",
+            "pwr-dark": "#9e001f",
+            "canvas-bg": "#dfded9",
+            "app-bg": "#f9f8f5",
+            "card-bg": "#ffffff",
+            "border-subtle": "#eceae5",
+            "border-card": "#f0ede8",
+            "text-primary": "#1f1d1d",
+            "text-secondary": "#7a7771",
+            "text-muted": "#a6a29a",
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    /* Delicate pulsing star gradient */
+    .star-glow {
+      filter: drop-shadow(0px 8px 24px rgba(200, 16, 46, 0.18)) drop-shadow(0px 0px 40px rgba(255, 179, 177, 0.4));
+    }
+  </style>
+</head>
+<body class="bg-[#dcdbd6] min-h-screen font-sans text-text-primary flex items-center justify-center p-3 lg:p-6 antialiased selection:bg-pwr-red/10 selection:text-pwr-red">
+<!-- Main Floating App Window (matching the exact aesthetic frame of IMAGE_2) -->
+<div class="w-full max-w-[1400px] h-[92vh] min-h-[720px] bg-[#f8f7f4] rounded-[36px] shadow-[0_24px_70px_rgba(0,0,0,0.12)] border border-[#e8e6e0] flex overflow-hidden relative">
+<!-- ========================================================================= -->
+<!-- 1. LEFT SIDEBAR: Navigation & User Profile (Exact Reference Architecture) -->
+<!-- ========================================================================= -->
+<aside class="w-64 bg-[#f8f7f4] flex flex-col justify-between p-6 shrink-0 border-r border-[#eeece6]">
+<div>
+<!-- Brand Logo & Header -->
+<div class="flex items-center gap-3 px-2 py-1 mb-8">
+<div class="w-7 h-7 rounded-xl bg-pwr-red flex items-center justify-center text-white shadow-sm shadow-pwr-red/30">
+<span class="material-symbols-outlined text-[17px]">hub</span>
+</div>
+<div class="flex flex-col">
+<span class="text-base font-extrabold tracking-tight text-[#161514] flex items-center gap-1">
+              NAVI <span class="text-pwr-red">WROCŁAWSKA</span>
+</span>
+<span class="text-[10px] font-semibold text-text-muted tracking-wider uppercase">Politechnika Wrocławska</span>
+</div>
+</div>
+<!-- Main Nav Links -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-[13.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/60 transition-all" href="index.html">
+<span class="material-symbols-outlined text-[19px]">home</span>
+<span>Home</span>
+</a>
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-[13.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/60 transition-all" href="community.html">
+<span class="material-symbols-outlined text-[19px]">groups</span>
+<span>Community</span>
+</a>
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-[13.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/60 transition-all" href="#">
+<span class="material-symbols-outlined text-[19px]">calendar_today</span>
+<span>Events</span>
+</a>
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-[13.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/60 transition-all" href="#">
+<span class="material-symbols-outlined text-[19px]">group</span>
+<span>Meet people</span>
+</a>
+<a class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/60 transition-all" href="#">
+<div class="flex items-center gap-3.5">
+<span class="material-symbols-outlined text-[19px]">notifications</span>
+<span>Notifications</span>
+</div>
+<span class="w-5 h-5 rounded-full bg-text-primary text-white text-[10px] font-bold flex items-center justify-center">8</span>
+</a>
+<a class="flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-[13.5px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/60 transition-all" href="#">
+<span class="material-symbols-outlined text-[19px]">account_balance</span>
+<span>PWr Info</span>
+</a>
+</nav>
+<!-- AI Tools Sub-section (collapsible style from reference) -->
+<div class="mt-8 pt-4">
+<div class="flex items-center justify-between px-4 mb-2">
+<span class="text-[11px] font-bold text-text-secondary uppercase tracking-wider">Campus tools</span>
+<span class="material-symbols-outlined text-[16px] text-text-muted cursor-pointer">expand_less</span>
+</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-[13px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/40 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-text-muted">timelapse</span>
+<span>Buffer calculator</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-[13px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/40 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-text-muted">cable_car</span>
+<span>Polinka live radar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl text-[13px] font-medium text-text-secondary hover:text-text-primary hover:bg-[#eeece6]/40 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-text-muted">print</span>
+<span>C-13 cloud printing</span>
+</a>
+</div>
+</div>
+</div>
+<!-- User Profile Badge (Bottom Left, styled exactly as reference) -->
+<div class="bg-[#f0ede7] rounded-3xl p-3.5 flex flex-col gap-3 border border-[#e4e1d9]">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Student" class="w-10 h-10 rounded-2xl object-cover ring-2 ring-white shadow-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5sS5ts0r6NdedS0-HmlaIfYHZXIETYpFNPvbjolcQjEAXMOEHrvJ7XF04e7OlQC4cUm8GaBcPjK7Y-4CDpK9jkA3ePApW0tYaojDeSiWaKi8yIXq_oEj-ag7yJV0tYvMYhTtogs_A7nsh2lybxwI23nOkZAKHSjHEHGvQiDzqQyPloZyXsuuQhOEBrBsgWvZGhEtgHQqXUZvzdcoxvY2l_YB5gyukG4oI__ZE2m6O">
+<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 rounded-full ring-2 ring-[#f0ede7]"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-[13px] font-bold text-text-primary leading-tight truncate">Student</span>
+<span class="text-[11px] text-text-secondary truncate">Campus assistant</span>
+</div>
+</div>
+
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- 2. CENTER: Main Assistant Canvas (Delicate Star, Greeting, 3 Cards, Capsule) -->
+<!-- ========================================================================= -->
+<main class="flex-1 flex flex-col justify-between items-center px-8 lg:px-12 py-10 relative overflow-hidden bg-[#faf9f7]">
+<!-- Top Subtle Status Pill -->
+
+<!-- Center Hero Area with Reference Glowing Star & Greeting -->
+<div class="w-full max-w-2xl flex flex-col items-center text-center my-auto z-10 pt-2 pb-6">
+<!-- Glowing 4-Point Emblem Motif (matched from reference) -->
+<div class="mb-7 relative flex items-center justify-center">
+<div class="w-24 h-24 rounded-full bg-gradient-to-tr from-pwr-red/15 via-rose-300/30 to-amber-200/20 blur-xl absolute"></div>
+<svg class="w-20 h-20 text-pwr-red star-glow relative z-10" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="starGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#c8102e" stop-opacity="0.9"></stop>
+<stop offset="50%" stop-color="#e87989" stop-opacity="0.75"></stop>
+<stop offset="100%" stop-color="#f8b4be" stop-opacity="0.9"></stop>
+</linearGradient>
+</defs>
+<!-- 4-point curved aesthetic star matching IMAGE_2 -->
+<path d="M50 0 C50 30, 70 50, 100 50 C70 50, 50 70, 50 100 C50 70, 30 50, 0 50 C30 50, 50 30, 50 0 Z" fill="url(#starGrad)"></path>
+<circle cx="50" cy="50" fill="#ffffff" r="4.5"></circle>
+</svg>
+</div>
+<!-- Prominent Greeting -->
+<h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-[#161514] mb-2">
+          What can I help you with?
+        </h1>
+<p class="text-sm lg:text-[15px] text-text-secondary font-normal tracking-normal max-w-md">
+          How can I help you navigate your campus day?
+        </p>
+<!-- 3 Floating Prompt Action Cards (Exact layout from IMAGE_2) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 w-full mt-10">
+<!-- Card 1 -->
+<div class="group bg-white hover:bg-[#ffffff] p-5 rounded-3xl border border-[#edebe4] hover:border-[#e0ddd4] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all cursor-pointer text-left flex flex-col justify-between h-44" onclick="injectPrompt('Can I grab lunch at Milk Bar Student before my 13:00 lab in Building A-1?')">
+<div class="w-9 h-9 rounded-2xl bg-[#faf0f2] flex items-center justify-center text-pwr-red mb-3">
+<span class="material-symbols-outlined text-[19px]">schedule</span>
+</div>
+<div>
+<h3 class="text-[13.5px] font-bold text-[#1f1d1d] group-hover:text-pwr-red transition-colors mb-1">
+                Schedule &amp; buffer
+              </h3>
+<p class="text-[11.5px] text-text-secondary leading-relaxed line-clamp-3">
+                Compare nearby food options with your campus schedule.
+              </p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-white hover:bg-[#ffffff] p-5 rounded-3xl border border-[#edebe4] hover:border-[#e0ddd4] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all cursor-pointer text-left flex flex-col justify-between h-44" onclick="injectPrompt('What is the current Polinka cable car queue and wait time to Geocentrum?')">
+<div class="w-9 h-9 rounded-2xl bg-[#eef5fc] flex items-center justify-center text-[#2563eb] mb-3">
+<span class="material-symbols-outlined text-[19px]">cable_car</span>
+</div>
+<div>
+<h3 class="text-[13.5px] font-bold text-[#1f1d1d] group-hover:text-[#2563eb] transition-colors mb-1">
+                Feasibility &amp; transit
+              </h3>
+<p class="text-[11.5px] text-text-secondary leading-relaxed line-clamp-3">
+                Find route information for Polinka and nearby tram stops.
+              </p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-white hover:bg-[#ffffff] p-5 rounded-3xl border border-[#edebe4] hover:border-[#e0ddd4] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all cursor-pointer text-left flex flex-col justify-between h-44" onclick="injectPrompt('Find the nearest quiet printer available right now with zero wait time near C-13')">
+<div class="w-9 h-9 rounded-2xl bg-[#f4effa] flex items-center justify-center text-[#7c3aed] mb-3">
+<span class="material-symbols-outlined text-[19px]">local_library</span>
+</div>
+<div>
+<h3 class="text-[13.5px] font-bold text-[#1f1d1d] group-hover:text-[#7c3aed] transition-colors mb-1">
+                Campus dining &amp; study
+              </h3>
+<p class="text-[11.5px] text-text-secondary leading-relaxed line-clamp-3">
+                Find study spaces or cafés near the campus.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Capsule Input (Exact Style & Micro-actions from IMAGE_2) -->
+<div class="w-full max-w-2xl bg-white rounded-3xl p-3 border border-[#eae8e1] shadow-[0_8px_32px_rgba(0,0,0,0.04)] z-20">
+<!-- Input Text Row -->
+<div class="px-2 pt-1 pb-2 flex items-center gap-2">
+<span class="text-pwr-red text-sm">✦</span>
+<input class="w-full bg-transparent border-0 p-0 text-[13.5px] text-text-primary placeholder:text-text-muted focus:ring-0 focus:outline-none" id="chat-input" onkeydown="if(event.key==='Enter'){handleSend();}" placeholder="Ask a campus question..." type="text">
+</div>
+<!-- Send action -->
+<div class="flex items-center justify-between pt-1 border-t border-[#f4f2ec]">
+<div class="ml-auto flex items-center gap-2">
+<button class="w-8 h-8 rounded-full bg-[#181716] hover:bg-black text-white flex items-center justify-center shadow-sm transition-transform active:scale-95" onclick="handleSend()" title="Send command">
+<span class="material-symbols-outlined text-[17px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- ========================================================================= -->
+<!-- 3. RIGHT SIDEBAR: Chat History & Campus Threads (Exact Layout of IMAGE_2) -->
+<!-- ========================================================================= -->
+<aside class="w-80 bg-white border-l border-[#eeece6] flex flex-col justify-between p-6 shrink-0 shadow-[-6px_0_24px_rgba(0,0,0,0.015)]">
+<!-- Top Section: Header & Search -->
+<div class="flex flex-col h-full overflow-hidden">
+<!-- Title & Options -->
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-base font-bold text-text-primary">Chat history</h2>
+<button class="w-7 h-7 rounded-xl bg-[#f6f5f1] hover:bg-[#eeebe4] flex items-center justify-center text-text-muted hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative mb-5">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[16px] text-text-muted">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-[#f8f7f4] border border-[#ece9e2] rounded-2xl text-[12.5px] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-pwr-red/40 transition-colors" placeholder="Search..." type="text">
+</div>
+<!-- History Items List -->
+<div class="flex-1 overflow-y-auto space-y-4 pr-1">
+<!-- History Item 1 -->
+<div class="group cursor-pointer">
+<div class="flex items-start gap-2.5">
+<input class="mt-1 rounded-md border-[#d8d5cb] text-text-primary focus:ring-0 w-3.5 h-3.5 cursor-pointer" type="checkbox">
+<div class="flex-1 min-w-0">
+<h4 class="text-[12.5px] font-bold text-text-primary group-hover:text-pwr-red transition-colors truncate">Visual campus exploration</h4>
+<p class="text-[11px] text-text-secondary truncate">Exploring visual maps, buildings, aud...</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex -space-x-1.5 overflow-hidden">
+<img alt="" class="inline-block h-4 w-4 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSYPPPwYXpsMJEMlSpg-qQmeRmgtJ6AsoYPpOzmMywxTZ6JHH-VkLXFF6K8SEEVIvEo_leeCzhblWJWFXbSjxRg2fBWJwwWML4Qf1rS7tcTWRbUmYlscXtCI60LkNdpNekiO4GLLOsxxTBFSZ81b5R0YRma66yEhKUeosclEWMGG6C6Vngyo5lHRxemNJfchDDf8l8lWISkHKNdy6-vUB5bWY7YSpJB8jJeoJxLqDs">
+<img alt="" class="inline-block h-4 w-4 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACZgfl06JxhGr_xmIIUbrpMAkczOiY4Ht-a9_YXY9w-4mjAurubM9QK2utp4EJZeZepGXSA0tWe7KlvL7-THZEpADKuydIrCmGq2DbfNl2EajG6zKn2XbhOrplCzT4ZAADfdUjneTh07kC7oNlEhH3_gEmV0W8YYJIUtVpzyiIYKlcdorxeHReLj4FdVaxt-1UPeLwQlzEw2QZUEkTvQFCxGX1ovaNl9o9jDsZDBUz">
+</div>
+<span class="text-[10px] text-text-muted font-medium">2h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- History Item 2 (With Rich Thumbnail Card matching reference image) -->
+<div class="group cursor-pointer pt-1">
+<div class="flex items-start gap-2.5">
+<input checked="" class="mt-1 rounded-md border-[#d8d5cb] text-text-primary focus:ring-0 w-3.5 h-3.5 cursor-pointer" type="checkbox">
+<div class="flex-1 min-w-0">
+<h4 class="text-[12.5px] font-bold text-text-primary group-hover:text-pwr-red transition-colors truncate">Lunch feasibility audit</h4>
+<p class="text-[11px] text-text-secondary truncate">Milk Bar Student &amp; walk buffer to A-1...</p>
+<!-- Visual Route Thumbnail Card (styled exactly like image card in reference) -->
+
+<div class="flex items-center justify-between mt-2">
+<div class="flex -space-x-1.5 overflow-hidden">
+<img alt="" class="inline-block h-4 w-4 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaOTa1G0BsID8rFawLjNzHqJ8grwMr5-pl7ck7UvhGMUdNayENW01mcaK3VVpOQaKXuz2HlSicZc6LvrBbi1AssuoixXSI99K9T-L89xowDl2JYENvW4f7FEnUGxi5LW3qLG-3l1Uxkz0It5cVlNUbAlCPHh2CDZlKn78hXrc9gyHHHrpjbc7LMVaPYsKEYbRrD7wcVnKee1TO9csAxtfZLOZc6UcorUGMR7Jilh0w">
+</div>
+<span class="text-[10px] text-text-muted font-medium">3h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- History Item 3 -->
+<div class="group cursor-pointer pt-1">
+<div class="flex items-start gap-2.5">
+<input class="mt-1 rounded-md border-[#d8d5cb] text-text-primary focus:ring-0 w-3.5 h-3.5 cursor-pointer" type="checkbox">
+<div class="flex-1 min-w-0">
+<h4 class="text-[12.5px] font-bold text-text-primary group-hover:text-pwr-red transition-colors truncate">Polinka cable car wait time</h4>
+<p class="text-[11px] text-text-secondary truncate">Station Wybrzeże Wyspiańskiego to Geo...</p>
+<div class="flex items-center justify-between mt-2">
+<div class="flex -space-x-1.5 overflow-hidden">
+<img alt="" class="inline-block h-4 w-4 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKCPFh39FmFfPqssg72CelL_olF-_9SzGNq8ovvmGBXJ4W9Qv62x2BzEjr_40nR1M5LtMI8md2XvwH-JkZPYAOyYumOROakD-tuvg1VX8fXxpPk9WZwnYhKOdQANflre5thKfbBKrg35j-dSpXpsnXkr1FfxD2Tmzk1e3aNGcrYP5ww8PP4Lj9Ck0Q4cPN-XFvGjZxX_XvX1bUToXy776_PfnPQAeYqN12h6GhGHSz">
+<img alt="" class="inline-block h-4 w-4 rounded-full ring-2 ring-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA7xBu4t_WPXZSQYwhO-2Mx_5QLMxREHEqWjEW4pUZLzuHrAWZFGqP7qJIhlz8-Q5wPtYp4aioXsC-vafaWojDfm2rV-8zX9bnyR-4O_R6GeW3dYhmQVGS5smqmMZfRR5MxXxTzncO3GkxV5yVSS9olmkdfUs4hU3Vhz2Yl-KKhyQrTvpErw9WCdc9CY0b6IdLGeIOpJ3K6CgeLneERgeSRqAXxioeDJs7YTX7Suzb">
+</div>
+<span class="text-[10px] text-text-muted font-medium">3h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- History Item 4 -->
+<div class="group cursor-pointer pt-1">
+<div class="flex items-start gap-2.5">
+<input class="mt-1 rounded-md border-[#d8d5cb] text-text-primary focus:ring-0 w-3.5 h-3.5 cursor-pointer" type="checkbox">
+<div class="flex-1 min-w-0">
+<h4 class="text-[12.5px] font-bold text-text-primary group-hover:text-pwr-red transition-colors truncate">Sesja study pod booking</h4>
+<p class="text-[11px] text-text-secondary truncate">Creating reservation for Bibliotech room...</p>
+<div class="flex items-center justify-between mt-2">
+<span class="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded">Confirmed</span>
+<span class="text-[10px] text-text-muted font-medium">Yesterday</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Button: Create New Chat (Dark pill matching reference IMAGE_2) -->
+<div class="pt-4 border-t border-[#f0ede6]">
+<button class="w-full py-3 px-4 rounded-2xl bg-[#181716] hover:bg-black text-white text-[12.5px] font-bold flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="injectPrompt('')">
+<span>Create new chat</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- Interactive script to inject prompts into capsule input -->
+<script>
+    function injectPrompt(promptText) {
+      const input = document.getElementById('chat-input');
+      if (input) {
+        input.value = promptText;
+        input.focus();
+      }
+    }
+
+    function handleSend() {
+      const input = document.getElementById('chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      alert('This demo does not have an assistant service connected yet.');
+      input.value = '';
+    }
+
+    (function applyInitialQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim();
+      if (q) injectPrompt(q);
+    })();
+  </script>
+
+
+</body></html>

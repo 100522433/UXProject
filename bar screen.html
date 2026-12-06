@@ -1,1268 +1,276 @@
-<!doctype html>
-
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Navi pWr</title>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="web_dashboard" name="shell-type" />
-    <link href="styles.css" rel="stylesheet" />
-  </head>
-  <body class="bg-surface font-body-md text-on-surface antialiased">
-    <aside
-      class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto">
-      <div class="p-space-md">
-        <div
-          class="flex items-center gap-space-sm px-space-xs py-space-sm mb-space-md">
-          <img
-            alt="Navi pWr Logo"
-            class="h-8 w-auto object-contain"
-            src="https://lh3.googleusercontent.com/aida/ALJJyrDYyOxo_E-GTQ1O6i-xuX6-dWu3zfpexjCUT_emDf3Y_8_OkxYPtNmiQrDxirCEqzASdRoT8QCrlnvhF9oyLDiIruYaGrwDvLyD_AZTp9xWfaHMrG5f9EfOnYwHoX8akBD_Nv-I6f51gtUQZ7NhNIo9-j3_MNN1xXaGLCx0K_o4sqkMq27Qyzepu7uiza9kHKVBWZgPsIy8aH-9Q8xd3yC7Nltxp3N3bE6MRebaLiCBmQ" />
-          <div class="flex flex-col">
-            <span
-              class="font-headline-sm text-headline-sm text-primary leading-tight tracking-tight"
-              >Navi pWr</span
-            ><span class="font-label-sm text-label-sm text-secondary uppercase"
-              >Politechnika Wrocławska</span
-            >
-          </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="shell-type" content="web_dashboard" />
+  <title>Navi Wrocławska – Bars &amp; Nightlife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="discovery-cards.css" rel="stylesheet" />
+  <link href="budget-filter.css" rel="stylesheet" />
+  <link href="nightlife.css?v=2" rel="stylesheet" />
+  <link href="assistant-widget.css" rel="stylesheet" />
+</head>
+<body class="nl-body antialiased">
+  <div id="nl-sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 lg:hidden" hidden></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="nl-sidebar" class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 z-50 flex flex-col justify-between overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200" aria-label="Primary navigation">
+    <div class="p-4">
+      <a href="index.html" class="flex items-center gap-2.5 px-1 pb-4 mb-2 border-b border-slate-100 no-underline">
+        <div class="w-9 h-9 rounded-xl bg-[#AC002B] text-white flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
         </div>
-        <nav
-          class="flex flex-col gap-1"
-          data-active-classes="bg-primary text-on-primary font-bold shadow-sm">
-          <a
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="home"
-            href="index.html"
-            ><span class="material-symbols-outlined text-[20px]">home</span
-            ><span>Home</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="assistant"
-            href="Assistance%20screen.html"
-            ><span class="material-symbols-outlined text-[20px]">smart_toy</span
-            ><span>Assistant</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="events"
-            href="#"
-            ><span class="material-symbols-outlined text-[20px]"
-              >calendar_today</span
-            ><span>Events</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="meet-people"
-            href="#"
-            ><span class="material-symbols-outlined text-[20px]">group</span
-            ><span>Meet people</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2.5 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="pwr-information"
-            href="#"
-            ><span class="material-symbols-outlined text-[20px]"
-              >account_balance</span
-            ><span>PWr information</span></a
-          >
-          <div class="pt-space-md pb-space-xs px-space-md">
-            <span
-              class="font-label-sm text-label-sm text-secondary uppercase tracking-wider"
-              >Explore places</span
-            >
+        <div class="flex flex-col leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-extrabold text-[#AC002B] tracking-tight">Navi Wrocławska</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-[#FDE8E8] text-[#AC002B] text-[10px] font-bold uppercase tracking-wider">PWr</span>
           </div>
-          <a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="supermarkets"
-            href="#"
-            ><span class="material-symbols-outlined text-[18px]"
-              >shopping_basket</span
-            ><span>Supermarkets</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="pharmacies"
-            href="#"
-            ><span class="material-symbols-outlined text-[18px]"
-              >local_pharmacy</span
-            ><span>Pharmacies</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="restaurants"
-            href="restaurnt%20screen.html"
-            ><span class="material-symbols-outlined text-[18px]"
-              >restaurant</span
-            ><span>Restaurants</span></a
-          ><a
-            aria-current="page"
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full transition-all bg-primary text-on-primary font-bold shadow-sm"
-            data-path="bars"
-            href="bar%20screen.html"
-            ><span class="material-symbols-outlined text-[18px]">local_bar</span
-            ><span>Bars</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="clubs"
-            href="#"
-            ><span class="material-symbols-outlined text-[18px]">nightlife</span
-            ><span>Clubs</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="libraries"
-            href="#"
-            ><span class="material-symbols-outlined text-[18px]"
-              >local_library</span
-            ><span>Libraries</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="dormitory-and-housing"
-            href="#"
-            ><span class="material-symbols-outlined text-[18px]">apartment</span
-            ><span>Dormitory and housing</span></a
-          ><a
-            class="flex items-center gap-space-sm px-space-md py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all"
-            data-path="transport"
-            href="Transport%20screen.html"
-            ><span class="material-symbols-outlined text-[18px]"
-              >directions_transit</span
-            ><span>Transport</span></a
-          >
-        </nav>
-      </div>
-      <div
-        class="p-space-md bg-surface-container-low mx-space-sm mb-space-sm rounded-xl">
-        <div class="flex items-center gap-space-sm">
-          <span class="material-symbols-outlined text-primary text-[20px]"
-            >hub</span
-          >
-          <div>
-            <p class="font-label-sm text-label-sm text-on-surface font-bold">
-              PWr Campus Wifi
-            </p>
-            <p class="font-body-sm text-body-sm text-secondary">
-              Eduroam Connected
-            </p>
-          </div>
+          <span class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider">Politechnika Wrocławska</span>
         </div>
-      </div>
-    </aside>
-    <div class="pl-64">
-      <header
-        class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl">
-        <div class="flex items-center flex-1 max-w-lg mr-space-lg">
-          <div class="relative w-full">
-            <span
-              class="material-symbols-outlined absolute left-space-md top-1/2 -translate-y-1/2 text-outline text-[20px]"
-              >search</span
-            ><input
-              class="w-full pl-11 pr-space-md py-2 bg-surface-container rounded-full font-body-md text-body-md text-on-surface placeholder-outline focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-              placeholder="Ask anything or search places..."
-              type="text" />
-          </div>
-        </div>
-        <div class="flex items-center gap-space-md">
-          <div
-            class="flex items-center gap-1.5 px-space-md py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer text-on-surface-variant">
-            <span class="material-symbols-outlined text-[18px]">language</span
-            ><span
-              class="font-label-md text-label-md font-semibold text-on-surface"
-              >EN</span
-            ><span class="material-symbols-outlined text-[16px]"
-              >expand_more</span
-            >
-          </div>
-          <button
-            class="relative p-2 rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
-            <span class="material-symbols-outlined text-[22px]"
-              >notifications</span
-            ><span
-              class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full ring-2 ring-surface-container-lowest"></span>
-          </button>
-          <div class="flex items-center gap-space-sm pl-space-xs">
-            <div class="text-right hidden sm:block">
-              <p
-                class="font-label-md text-label-md font-bold text-on-surface leading-tight">
-                Jan Kowalski
-              </p>
-              <p class="font-label-sm text-label-sm text-secondary">
-                Faculty of W-4
-              </p>
-            </div>
-            <img
-              alt="Profile"
-              class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-fixed"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5sS5ts0r6NdedS0-HmlaIfYHZXIETYpFNPvbjolcQjEAXMOEHrvJ7XF04e7OlQC4cUm8GaBcPjK7Y-4CDpK9jkA3ePApW0tYaojDeSiWaKi8yIXq_oEj-ag7yJV0tYvMYhTtogs_A7nsh2lybxwI23nOkZAKHSjHEHGvQiDzqQyPloZyXsuuQhOEBrBsgWvZGhEtgHQqXUZvzdcoxvY2l_YB5gyukG4oI__ZE2m6O" />
-          </div>
-        </div>
-      </header>
-      <main
-        class="w-full pt-16 bg-surface min-h-screen px-space-xl py-space-xl">
-        <div class="flex flex-col w-full">
-          <!-- Interactive Explorer & Directory View -->
-          <div class="flex flex-col gap-space-lg">
-            <!-- Top Headline & Category Selector Strip -->
-            <div
-              class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-              <div>
-                <div class="flex items-center gap-2 mb-1">
-                  <span
-                    class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-primary/10 text-primary uppercase font-bold tracking-wider">
-                    Campus Radar • Plac Grunwaldzki
-                  </span>
-                  <span
-                    class="inline-flex items-center gap-1 text-label-sm font-label-sm text-secondary">
-                    <span
-                      class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    84 friends online
-                  </span>
-                </div>
-                <h1
-                  class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-                  Explore Places &amp; Student Spots
-                </h1>
-                <p
-                  class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-0.5">
-                  Curated campus hangout hubs, cheap student lunch canteens,
-                  craft bars, and 24/7 study shelters cross-checked with your
-                  live PWr class timetable.
-                </p>
-              </div>
-              <!-- Quick Action: Propose Spot -->
-              <button
-                class="self-start md:self-auto inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:bg-primary-container transition-all">
-                <span class="material-symbols-outlined text-[18px]"
-                  >add_location_alt</span
-                >
-                <span>+ Add custom spot</span>
-              </button>
-            </div>
-            <!-- Category Pill Rail -->
-            <div
-              class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-              <button
-                class="spot-filter-tab px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm whitespace-nowrap transition-all"
-                data-category="all">
-                All Spots (34)
-              </button>
-              <button
-                class="spot-filter-tab px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5"
-                data-category="bars">
-                <span class="material-symbols-outlined text-[18px] text-primary"
-                  >local_bar</span
-                >
-                Bars &amp; Pubs (12)
-              </button>
-              <button
-                class="spot-filter-tab px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5"
-                data-category="food">
-                <span class="material-symbols-outlined text-[18px] text-primary"
-                  >restaurant</span
-                >
-                Bistros &amp; Milk Bars (8)
-              </button>
-              <button
-                class="spot-filter-tab px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5"
-                data-category="cafes">
-                <span class="material-symbols-outlined text-[18px] text-primary"
-                  >coffee</span
-                >
-                Cafés &amp; Quick Bites (5)
-              </button>
-              <button
-                class="spot-filter-tab px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5"
-                data-category="study">
-                <span class="material-symbols-outlined text-[18px] text-primary"
-                  >menu_book</span
-                >
-                Quiet Study Hubs (4)
-              </button>
-              <button
-                class="spot-filter-tab px-4 py-2 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md whitespace-nowrap transition-all flex items-center gap-1.5"
-                data-category="shops">
-                <span class="material-symbols-outlined text-[18px] text-primary"
-                  >shopping_basket</span
-                >
-                Supermarkets (5)
-              </button>
-            </div>
-            <!-- Main Two-Column Layout (Wireframe right: Filter sidebar + Result cards) -->
-            <div
-              class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-              <!-- Sticky Filter Sidebar (Wireframe Left: Show Everything, Checkboxes, Budget Slider, Schedule cross-reference) -->
-              <aside
-                class="lg:col-span-4 xl:col-span-3 flex flex-col gap-space-md">
-                <!-- Filter Card -->
-                <div
-                  class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
-                  <div class="flex items-center justify-between">
-                    <span
-                      class="font-headline-sm text-headline-sm text-on-surface"
-                      >Filters</span
-                    >
-                    <button
-                      class="font-label-sm text-label-sm text-primary hover:underline"
-                      id="reset-filters">
-                      Reset all
-                    </button>
-                  </div>
-                  <!-- Master Show Everything Checkbox (from wireframe "SHOW EVERYTHINGS [x]") -->
-                  <label
-                    class="flex items-center gap-space-sm p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
-                    <input
-                      checked=""
-                      class="w-4 h-4 text-primary rounded accent-primary cursor-pointer"
-                      id="show-all-toggle"
-                      type="checkbox" />
-                    <span
-                      class="font-label-md text-label-md text-on-surface font-bold"
-                      >Show everything</span
-                    >
-                  </label>
-                  <!-- Type Checklists -->
-                  <div class="flex flex-col gap-2 pt-1">
-                    <span
-                      class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold"
-                      >Place Type</span
-                    >
-                    <label
-                      class="flex items-center justify-between cursor-pointer group py-1">
-                      <span
-                        class="flex items-center gap-2 font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
-                        <input
-                          checked=""
-                          class="category-checkbox accent-primary rounded w-4 h-4"
-                          data-type="bar"
-                          type="checkbox" />
-                        <span>Bar &amp; Pubs</span>
-                      </span>
-                      <span
-                        class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full"
-                        >12</span
-                      >
-                    </label>
-                    <label
-                      class="flex items-center justify-between cursor-pointer group py-1">
-                      <span
-                        class="flex items-center gap-2 font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
-                        <input
-                          checked=""
-                          class="category-checkbox accent-primary rounded w-4 h-4"
-                          data-type="restaurants"
-                          type="checkbox" />
-                        <span>Restaurants &amp; Canteens</span>
-                      </span>
-                      <span
-                        class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full"
-                        >9</span
-                      >
-                    </label>
-                    <label
-                      class="flex items-center justify-between cursor-pointer group py-1">
-                      <span
-                        class="flex items-center gap-2 font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
-                        <input
-                          checked=""
-                          class="category-checkbox accent-primary rounded w-4 h-4"
-                          data-type="shops"
-                          type="checkbox" />
-                        <span>Shops &amp; 24h Markets</span>
-                      </span>
-                      <span
-                        class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full"
-                        >6</span
-                      >
-                    </label>
-                    <label
-                      class="flex items-center justify-between cursor-pointer group py-1">
-                      <span
-                        class="flex items-center gap-2 font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
-                        <input
-                          checked=""
-                          class="category-checkbox accent-primary rounded w-4 h-4"
-                          data-type="events"
-                          type="checkbox" />
-                        <span>Events &amp; Open Stages</span>
-                      </span>
-                      <span
-                        class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full"
-                        >4</span
-                      >
-                    </label>
-                    <label
-                      class="flex items-center justify-between cursor-pointer group py-1">
-                      <span
-                        class="flex items-center gap-2 font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">
-                        <input
-                          checked=""
-                          class="category-checkbox accent-primary rounded w-4 h-4"
-                          data-type="study"
-                          type="checkbox" />
-                        <span>Quiet Study &amp; Libraries</span>
-                      </span>
-                      <span
-                        class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded-full"
-                        >3</span
-                      >
-                    </label>
-                  </div>
-                  <!-- Budget Range Slider (Wireframe: 'budget filter') -->
-                  <div class="flex flex-col gap-2 pt-2">
-                    <div class="flex items-center justify-between">
-                      <span
-                        class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold"
-                        >Max Budget</span
-                      >
-                      <span
-                        class="font-label-md text-label-md text-primary font-bold"
-                        id="budget-value"
-                        >50 PLN (~11 €)</span
-                      >
-                    </div>
-                    <input
-                      class="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary"
-                      id="budget-slider"
-                      max="100"
-                      min="10"
-                      step="5"
-                      type="range"
-                      value="50" />
-                    <div
-                      class="flex justify-between font-label-sm text-label-sm text-secondary">
-                      <span>Cheap (10 PLN)</span>
-                      <span>Average</span>
-                      <span>Splurge (100 PLN)</span>
-                    </div>
-                  </div>
-                  <!-- Rating Filter (Wireframe: 'stars' / 'student valutazioni') -->
-                  <div class="flex flex-col gap-2 pt-2">
-                    <span
-                      class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-bold"
-                      >Student Rating</span
-                    >
-                    <div class="flex items-center gap-1">
-                      <button
-                        class="star-filter flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-colors text-center"
-                        data-stars="all">
-                        Any
-                      </button>
-                      <button
-                        class="star-filter flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-colors text-center"
-                        data-stars="3">
-                        3.5★
-                      </button>
-                      <button
-                        class="star-filter flex-1 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm transition-colors text-center"
-                        data-stars="4">
-                        4.0★
-                      </button>
-                      <button
-                        class="star-filter flex-1 py-1.5 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary font-label-sm text-label-sm transition-colors text-center"
-                        data-stars="4.5">
-                        4.5★+
-                      </button>
-                    </div>
-                  </div>
-                  <!-- Live Friend Activity Filter (Wireframe: 'friends -> red, other user -> blue') -->
-                  <div
-                    class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs">
-                    <div class="flex items-center justify-between">
-                      <div class="flex items-center gap-1.5">
-                        <span
-                          class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
-                        <span
-                          class="font-label-md text-label-md font-bold text-on-surface"
-                          >Friend Radar</span
-                        >
-                      </div>
-                      <input
-                        class="accent-primary rounded w-4 h-4 cursor-pointer"
-                        id="friends-only-toggle"
-                        type="checkbox" />
-                    </div>
-                    <p class="font-body-sm text-body-sm text-secondary">
-                      Show only spots where your PWr friends or coursemates are
-                      currently checked in.
-                    </p>
-                  </div>
-                  <!-- Timetable Cross-Reference Feature (From wireframe bottom note: "incrocio con il calendario per capire se e fattibile prima delle lezioni...") -->
-                  <div
-                    class="p-space-md rounded-xl bg-surface-container flex flex-col gap-space-xs">
-                    <div class="flex items-center gap-2">
-                      <span
-                        class="material-symbols-outlined text-primary text-[20px]"
-                        >schedule</span
-                      >
-                      <span
-                        class="font-label-md text-label-md font-bold text-on-surface"
-                        >Live Schedule Feasibility</span
-                      >
-                    </div>
-                    <p class="font-body-sm text-body-sm text-secondary">
-                      Next up:
-                      <span class="font-bold text-on-surface"
-                        >Algorithms &amp; Complexity</span
-                      >
-                      at 15:15 in Building C-3.
-                    </p>
-                    <div
-                      class="flex items-center gap-1.5 mt-1 text-label-sm font-label-sm text-primary font-semibold">
-                      <span class="material-symbols-outlined text-[16px]"
-                        >check_circle</span
-                      >
-                      <span>Spots tagged safe for quick return</span>
-                    </div>
-                  </div>
-                </div>
-                <!-- Campus Interactive Mini-Map Preview (From wireframe bottom 'MAP' sketch) -->
-                <div
-                  class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
-                  <div
-                    class="p-space-md flex items-center justify-between pb-2">
-                    <span
-                      class="font-label-md text-label-md font-bold text-on-surface"
-                      >Campus Heatmap</span
-                    >
-                    <span class="font-label-sm text-label-sm text-secondary"
-                      >Plac Grunwaldzki</span
-                    >
-                  </div>
-                  <!-- Mock Map Container with Pins matching wireframe notes -->
-                  <div
-                    class="relative w-full h-44 bg-surface-container-high overflow-hidden"
-                    data-location="Politechnika Wrocławska Campus, Wroclaw">
-                    <div
-                      class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#9e001f_1px,transparent_1px)] [background-size:12px_12px]"></div>
-                    <!-- Campus Building Outlines -->
-                    <div
-                      class="absolute top-4 left-6 w-20 h-14 bg-surface-container-lowest rounded shadow-sm flex items-center justify-center text-label-sm font-label-sm font-bold text-secondary">
-                      Bud. C-13
-                    </div>
-                    <div
-                      class="absolute bottom-4 left-10 w-24 h-16 bg-surface-container-lowest rounded shadow-sm flex items-center justify-center text-label-sm font-label-sm font-bold text-secondary">
-                      Bud. A-1 (Main)
-                    </div>
-                    <div
-                      class="absolute top-8 right-6 w-16 h-20 bg-surface-container-lowest rounded shadow-sm flex items-center justify-center text-label-sm font-label-sm font-bold text-secondary">
-                      Dorm T-16
-                    </div>
-                    <!-- Friend Pins (Red) and Other Users (Blue) according to wireframe annotation -->
-                    <div
-                      class="absolute top-10 left-16 flex items-center justify-center"
-                      title="Friend: Kasia &amp; Marek at C-13 Bistro">
-                      <span class="relative flex h-3.5 w-3.5">
-                        <span
-                          class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                        <span
-                          class="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary ring-2 ring-surface-container-lowest"></span>
-                      </span>
-                    </div>
-                    <div
-                      class="absolute top-14 right-10 flex items-center justify-center"
-                      title="Friend: Mateusz at Dormitory Bar">
-                      <span class="relative flex h-3.5 w-3.5">
-                        <span
-                          class="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary ring-2 ring-surface-container-lowest"></span>
-                      </span>
-                    </div>
-                    <div
-                      class="absolute bottom-8 right-16 flex items-center justify-center"
-                      title="Other students studying">
-                      <span
-                        class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary ring-2 ring-surface-container-lowest"></span>
-                    </div>
-                    <div
-                      class="absolute bottom-10 left-28 flex items-center justify-center"
-                      title="Other students coffee run">
-                      <span
-                        class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tertiary ring-2 ring-surface-container-lowest"></span>
-                    </div>
-                    <!-- River Odra ribbon graphic -->
-                    <div
-                      class="absolute -bottom-2 -left-4 w-full h-6 bg-secondary-container/60 -rotate-3 blur-[1px]"></div>
-                  </div>
-                  <div
-                    class="p-space-md flex items-center justify-between text-label-sm font-label-sm">
-                    <span class="flex items-center gap-1.5 text-on-surface">
-                      <span
-                        class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
-                      Friends (Red)
-                    </span>
-                    <span class="flex items-center gap-1.5 text-secondary">
-                      <span
-                        class="w-2 h-2 rounded-full bg-tertiary inline-block"></span>
-                      Students (Blue)
-                    </span>
-                    <a class="text-primary font-bold hover:underline" href="#"
-                      >Full Map →</a
-                    >
-                  </div>
-                </div>
-              </aside>
-              <!-- Main Directory Feed (Spot Cards + Feasibility + Student Reviews) -->
-              <main
-                class="lg:col-span-8 xl:col-span-9 flex flex-col gap-space-lg">
-                <!-- Top Sorting & Quick Stats Bar -->
-                <div
-                  class="bg-surface-container-lowest rounded-xl shadow-sm px-space-md py-3 flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex items-center gap-2">
-                    <span
-                      class="font-label-md text-label-md font-bold text-on-surface"
-                      >Showing:</span
-                    >
-                    <span class="font-body-md text-body-md text-secondary"
-                      >8 popular spots nearby campus</span
-                    >
-                  </div>
-                  <div class="flex items-center gap-space-sm">
-                    <span class="font-label-sm text-label-sm text-secondary"
-                      >Sort by:</span
-                    >
-                    <select
-                      class="bg-surface-container px-3 py-1.5 rounded-full font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer">
-                      <option>Shortest walk from current class</option>
-                      <option>Highest PWr Student Rating</option>
-                      <option>Most Friends Right Now</option>
-                      <option>Lowest Price First</option>
-                    </select>
-                  </div>
-                </div>
-                <!-- Spot Cards Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-                  <!-- Spot Card 1: Kredens Student Bar -->
-                  <div
-                    class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow group">
-                    <div
-                      class="relative h-44 overflow-hidden bg-surface-container">
-                      <img
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        data-alt="Vibrant cozy student pub interior with rustic wooden tables, warm string lights, copper beer taps, and engineering students laughing over pint glasses in Wroclaw Poland, warm cinematic lighting, editorial style"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA-ICwpyTEZoBeXyIoN4q21xJc8e5oXO3SSUgO_NWohLnewrJmUF6W3dBB5FS1u64A9RE-HiBYT7Y_Z-NFOUGbHnqJlltlC2-06Rf7KiZecI8hr_tt_xUu64JaHfXqfWlM-CDpVd-PNQn_90fqe3LrMrTimC1YepdZCOQ79pbOPgsg1RIWDNyOS5YgioDjgOwIISJzWtTMorXI5EIpUn_EYrBY_cLos_TaU46A-4Rx" />
-                      <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-bold shadow-sm">
-                          15% off with PWr ID
-                        </span>
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-semibold shadow-sm">
-                          12 PLN / Pint
-                        </span>
-                      </div>
-                      <div
-                        class="absolute bottom-3 right-3 px-2 py-1 rounded-full bg-surface-container-lowest/95 backdrop-blur-sm flex items-center gap-1 text-label-sm font-label-sm font-bold text-on-surface">
-                        <span class="w-2 h-2 rounded-full bg-primary"></span>
-                        <span>3 friends here</span>
-                      </div>
-                    </div>
-                    <div
-                      class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
-                      <div class="flex flex-col gap-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                          <div>
-                            <span
-                              class="text-label-sm font-label-sm text-secondary uppercase font-semibold"
-                              >Pub • Plac Grunwaldzki</span
-                            >
-                            <h3
-                              class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                              Kredens Student Bar
-                            </h3>
-                          </div>
-                          <div
-                            class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-md text-label-md font-label-md font-bold text-on-surface">
-                            <span
-                              class="material-symbols-outlined text-[16px] text-amber-500 fill-current material-symbol-filled"
-                              >star</span
-                            >
-                            <span>4.8</span>
-                            <span
-                              class="text-secondary font-normal text-label-sm"
-                              >(342)</span
-                            >
-                          </div>
-                        </div>
-                        <!-- Schedule feasibility indicator (Directly addressing the user's wireframe note) -->
-                        <div
-                          class="p-2 rounded-lg bg-surface-container-low flex items-center gap-2">
-                          <span
-                            class="material-symbols-outlined text-primary text-[18px]"
-                            >timer</span
-                          >
-                          <div class="flex-1 min-w-0">
-                            <p
-                              class="font-label-sm text-label-sm font-bold text-on-surface truncate">
-                              Safe before 15:15 Algorithms lecture
-                            </p>
-                            <p
-                              class="font-body-sm text-body-sm text-secondary truncate">
-                              5 min walk (350m) • 40 min beer window available
-                            </p>
-                          </div>
-                        </div>
-                        <p
-                          class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                          Legendary basement watering hole right behind Faculty
-                          of Electronics. Quick service, cheap draft lager, and
-                          board games.
-                        </p>
-                      </div>
-                      <div class="flex items-center justify-between pt-2">
-                        <button
-                          class="open-details-btn inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold hover:underline"
-                          data-spot="kredens">
-                          <span>Student Experience</span>
-                          <span class="material-symbols-outlined text-[16px]"
-                            >chevron_right</span
-                          >
-                        </button>
-                        <button
-                          class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold hover:bg-primary-container transition-all flex items-center gap-1">
-                          <span class="material-symbols-outlined text-[16px]"
-                            >directions_walk</span
-                          >
-                          <span>Route</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Spot Card 2: PWr C-13 Bistro & Canteen -->
-                  <div
-                    class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow group">
-                    <div
-                      class="relative h-44 overflow-hidden bg-surface-container">
-                      <img
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        data-alt="Modern architectural glass building cafe at technical university, students eating healthy meal bowls and pierogi at minimalist wooden counters, daylight streaming through large circular windows, Wroclaw modern campus vibe"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfOYbLTq9_T9S9LWud0UEdRJEMuHkERn5cun5Twdsn4wn937vZgUv6B-_dLjUw-k-BZXaKf4EFdmysIOuSqEULM5Oveszu4yz40Pdn4ZRiSTM0YLqNlmTILC4hQCMm0kbIsOySxcgxGR9Tq1YuPVFIZ-MqcLg2uEO869iRjPxYL81e8C_U5QGnidwgwWM-68hxbc8IhWXtLhCLr925nS7753yGtvLPEE-zbdXQxfmI" />
-                      <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-semibold shadow-sm">
-                          18-24 PLN Lunch
-                        </span>
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-emerald-700 text-white font-bold shadow-sm">
-                          Zero Walk • On Campus
-                        </span>
-                      </div>
-                      <div
-                        class="absolute bottom-3 right-3 px-2 py-1 rounded-full bg-surface-container-lowest/95 backdrop-blur-sm flex items-center gap-1 text-label-sm font-label-sm font-bold text-on-surface">
-                        <span class="w-2 h-2 rounded-full bg-primary"></span>
-                        <span>6 friends here</span>
-                      </div>
-                    </div>
-                    <div
-                      class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
-                      <div class="flex flex-col gap-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                          <div>
-                            <span
-                              class="text-label-sm font-label-sm text-secondary uppercase font-semibold"
-                              >Canteen • Integrated Student Centre</span
-                            >
-                            <h3
-                              class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                              C-13 „Serowiec“ Bistro
-                            </h3>
-                          </div>
-                          <div
-                            class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-md text-label-md font-label-md font-bold text-on-surface">
-                            <span
-                              class="material-symbols-outlined text-[16px] text-amber-500 fill-current material-symbol-filled"
-                              >star</span
-                            >
-                            <span>4.5</span>
-                            <span
-                              class="text-secondary font-normal text-label-sm"
-                              >(612)</span
-                            >
-                          </div>
-                        </div>
-                        <!-- Schedule feasibility indicator -->
-                        <div
-                          class="p-2 rounded-lg bg-surface-container-low flex items-center gap-2">
-                          <span
-                            class="material-symbols-outlined text-primary text-[18px]"
-                            >verified</span
-                          >
-                          <div class="flex-1 min-w-0">
-                            <p
-                              class="font-label-sm text-label-sm font-bold text-on-surface truncate">
-                              Extremely Feasible: Inside Building C-13
-                            </p>
-                            <p
-                              class="font-body-sm text-body-sm text-secondary truncate">
-                              50m walk • 8 min average hot lunch prep
-                            </p>
-                          </div>
-                        </div>
-                        <p
-                          class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                          Traditional Polish dumplings, daily pasta specials,
-                          and espresso bar under the famous cheese-hole
-                          architecture.
-                        </p>
-                      </div>
-                      <div class="flex items-center justify-between pt-2">
-                        <button
-                          class="open-details-btn inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold hover:underline"
-                          data-spot="c13">
-                          <span>Student Experience</span>
-                          <span class="material-symbols-outlined text-[16px]"
-                            >chevron_right</span
-                          >
-                        </button>
-                        <button
-                          class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold hover:bg-primary-container transition-all flex items-center gap-1">
-                          <span class="material-symbols-outlined text-[16px]"
-                            >directions_walk</span
-                          >
-                          <span>Navigate</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Spot Card 3: Stara Odra Beach Bar -->
-                  <div
-                    class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow group">
-                    <div
-                      class="relative h-44 overflow-hidden bg-surface-container">
-                      <img
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        data-alt="Outdoor open-air riverside beach bar on the banks of river Odra in Wroclaw, deck chairs on sand, string bistro lights, sunset reflection on water, university students socializing with craft drinks, relaxing summer atmosphere"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOhimRIx3RDPtIgJNgV7jSoIXR4KBxCaKmQRPY5bpx7wXzger5CZvKXKHIDKY4SBzBsQHySCDToR8Myb8PvXvpZ1mkOLsxZZdIyvFAnBxLqntheyZvrXkx41rU1maV-s175mVkhsbnJJ3YSVOniW15fuctvFjqO_WvKfK7GiLa76ii6j-qSVlohjrgqqAzFTW_7ecOZbMy41bFBwKDxP8oO56TEgUEwMnRa6NXNHbx" />
-                      <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-semibold shadow-sm">
-                          14-22 PLN Drinks
-                        </span>
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary/20 text-primary font-bold">
-                          Open Air
-                        </span>
-                      </div>
-                      <div
-                        class="absolute bottom-3 right-3 px-2 py-1 rounded-full bg-surface-container-lowest/95 backdrop-blur-sm flex items-center gap-1 text-label-sm font-label-sm font-bold text-on-surface">
-                        <span class="w-2 h-2 rounded-full bg-secondary"></span>
-                        <span>0 friends now</span>
-                      </div>
-                    </div>
-                    <div
-                      class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
-                      <div class="flex flex-col gap-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                          <div>
-                            <span
-                              class="text-label-sm font-label-sm text-secondary uppercase font-semibold"
-                              >Riverside • Wybrzeże Wyspiańskiego</span
-                            >
-                            <h3
-                              class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                              Stara Odra Beach Bar
-                            </h3>
-                          </div>
-                          <div
-                            class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-md text-label-md font-label-md font-bold text-on-surface">
-                            <span
-                              class="material-symbols-outlined text-[16px] text-amber-500 fill-current material-symbol-filled"
-                              >star</span
-                            >
-                            <span>4.7</span>
-                            <span
-                              class="text-secondary font-normal text-label-sm"
-                              >(489)</span
-                            >
-                          </div>
-                        </div>
-                        <!-- Schedule feasibility indicator -->
-                        <div
-                          class="p-2 rounded-lg bg-surface-container-low flex items-center gap-2">
-                          <span
-                            class="material-symbols-outlined text-amber-700 text-[18px]"
-                            >warning</span
-                          >
-                          <div class="flex-1 min-w-0">
-                            <p
-                              class="font-label-sm text-label-sm font-bold text-amber-900 truncate">
-                              Tight for 15:15 lecture (18 min walk)
-                            </p>
-                            <p
-                              class="font-body-sm text-body-sm text-secondary truncate">
-                              Best for after 17:00 labs or sunset project
-                              meetups
-                            </p>
-                          </div>
-                        </div>
-                        <p
-                          class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                          Deckchairs right on the river bank, wood-fired pizza
-                          truck, and regular student discount days on Tuesdays.
-                        </p>
-                      </div>
-                      <div class="flex items-center justify-between pt-2">
-                        <button
-                          class="open-details-btn inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold hover:underline"
-                          data-spot="odra">
-                          <span>Student Experience</span>
-                          <span class="material-symbols-outlined text-[16px]"
-                            >chevron_right</span
-                          >
-                        </button>
-                        <button
-                          class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold hover:bg-primary-container transition-all flex items-center gap-1">
-                          <span class="material-symbols-outlined text-[16px]"
-                            >directions_walk</span
-                          >
-                          <span>Route</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- Spot Card 4: Biedronka Grunwaldzka (Quick Snacks) -->
-                  <div
-                    class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow group">
-                    <div
-                      class="relative h-44 overflow-hidden bg-surface-container">
-                      <img
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        data-alt="European neighborhood discount supermarket exterior at dusk in Poland with warm lighting, shoppers carrying bread and provisions, clean street layout near student apartments, photojournalistic realistic aesthetic"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuATORvH5Nn5UCK25wE4lZjshJqRMk69dcJh3yP3E_Ihwfu3jXkE1varF2Ok4N4u5StIxnoz8HonTJB1U6ZI0kZiR_hZCPX2-XRi59diMxTDcTTad3fHF94B846xeEcZuklIvOCa-2g59HDuHYVnjXhJ-SsKRWpm_4RIyvGwLgz6CZZWAxG2sHFNrc51KTIJNVXVNzNjiBVS2hYUfU9qTEbQ79FkV3yNLGAT6YD0s_U3" />
-                      <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-semibold shadow-sm">
-                          Budget $ • 5-15 PLN
-                        </span>
-                        <span
-                          class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary font-bold">
-                          Open till 23:30
-                        </span>
-                      </div>
-                      <div
-                        class="absolute bottom-3 right-3 px-2 py-1 rounded-full bg-surface-container-lowest/95 backdrop-blur-sm flex items-center gap-1 text-label-sm font-label-sm font-bold text-on-surface">
-                        <span class="w-2 h-2 rounded-full bg-tertiary"></span>
-                        <span>Dorm staple</span>
-                      </div>
-                    </div>
-                    <div
-                      class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
-                      <div class="flex flex-col gap-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                          <div>
-                            <span
-                              class="text-label-sm font-label-sm text-secondary uppercase font-semibold"
-                              >Supermarket • Rondo Reagana</span
-                            >
-                            <h3
-                              class="font-headline-sm text-headline-sm text-on-surface font-bold">
-                              Biedronka Grunwaldzka
-                            </h3>
-                          </div>
-                          <div
-                            class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded-md text-label-md font-label-md font-bold text-on-surface">
-                            <span
-                              class="material-symbols-outlined text-[16px] text-amber-500 fill-current material-symbol-filled"
-                              >star</span
-                            >
-                            <span>4.1</span>
-                            <span
-                              class="text-secondary font-normal text-label-sm"
-                              >(1,040)</span
-                            >
-                          </div>
-                        </div>
-                        <!-- Schedule feasibility indicator -->
-                        <div
-                          class="p-2 rounded-lg bg-surface-container-low flex items-center gap-2">
-                          <span
-                            class="material-symbols-outlined text-primary text-[18px]"
-                            >timer</span
-                          >
-                          <div class="flex-1 min-w-0">
-                            <p
-                              class="font-label-sm text-label-sm font-bold text-on-surface truncate">
-                              Quick 6 min snack run feasible
-                            </p>
-                            <p
-                              class="font-body-sm text-body-sm text-secondary truncate">
-                              Self-checkout lines move in under 3 mins
-                            </p>
-                          </div>
-                        </div>
-                        <p
-                          class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-                          The primary grocery lifeline for Wittigowo dorms
-                          (T-15, T-16, T-17). Fresh baked pastries, cold sodas,
-                          and energy drinks.
-                        </p>
-                      </div>
-                      <div class="flex items-center justify-between pt-2">
-                        <button
-                          class="open-details-btn inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold hover:underline"
-                          data-spot="biedronka">
-                          <span>Student Experience</span>
-                          <span class="material-symbols-outlined text-[16px]"
-                            >chevron_right</span
-                          >
-                        </button>
-                        <button
-                          class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold hover:bg-primary-container transition-all flex items-center gap-1">
-                          <span class="material-symbols-outlined text-[16px]"
-                            >directions_walk</span
-                          >
-                          <span>Directions</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Wireframe Right Detail Drawer Modal: 'Student Experience', Real Ratings & Waypoint Route -->
-                <div
-                  class="hidden bg-surface-container-lowest rounded-xl shadow-lg p-space-lg flex flex-col gap-space-md border border-outline-variant/30"
-                  id="spot-modal">
-                  <div class="flex items-start justify-between">
-                    <div class="flex items-center gap-space-sm">
-                      <span
-                        class="p-2.5 rounded-full bg-primary/10 text-primary">
-                        <span class="material-symbols-outlined text-[24px]"
-                          >reviews</span
-                        >
-                      </span>
-                      <div>
-                        <h3
-                          class="font-headline-md text-headline-md text-on-surface"
-                          id="modal-title">
-                          Kredens Student Bar — Student Experience
-                        </h3>
-                        <p
-                          class="font-body-sm text-body-sm text-secondary"
-                          id="modal-subtitle">
-                          Verified feedback by PWr enrolled engineers &amp;
-                          Erasmus scholars
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors"
-                      id="close-modal">
-                      <span class="material-symbols-outlined text-[20px]"
-                        >close</span
-                      >
-                    </button>
-                  </div>
-                  <!-- Student Experience Highlights Grid -->
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
-                    <div
-                      class="p-space-sm bg-surface-container rounded-lg flex flex-col">
-                      <span class="font-label-sm text-label-sm text-secondary"
-                        >Beer / Drink Cost</span
-                      >
-                      <span
-                        class="font-headline-sm text-headline-sm text-on-surface font-bold"
-                        >11 – 14 PLN</span
-                      >
-                      <span
-                        class="font-label-sm text-label-sm text-primary font-semibold"
-                        >Ranked #1 Cheapest Pint</span
-                      >
-                    </div>
-                    <div
-                      class="p-space-sm bg-surface-container rounded-lg flex flex-col">
-                      <span class="font-label-sm text-label-sm text-secondary"
-                        >Noise &amp; Study Feasibility</span
-                      >
-                      <span
-                        class="font-headline-sm text-headline-sm text-on-surface font-bold"
-                        >Lively / Group only</span
-                      >
-                      <span class="font-label-sm text-label-sm text-secondary"
-                        >Not for solo study</span
-                      >
-                    </div>
-                    <div
-                      class="p-space-sm bg-surface-container rounded-lg flex flex-col">
-                      <span class="font-label-sm text-label-sm text-secondary"
-                        >Transit to Campus</span
-                      >
-                      <span
-                        class="font-headline-sm text-headline-sm text-on-surface font-bold"
-                        >4 mins walk</span
-                      >
-                      <span
-                        class="font-label-sm text-label-sm text-emerald-700 font-semibold"
-                        >Building C-4 &amp; C-13</span
-                      >
-                    </div>
-                  </div>
-                  <!-- Student Reviews Quotes -->
-                  <div class="flex flex-col gap-space-sm pt-2">
-                    <span
-                      class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider"
-                      >Top Student Reviews</span
-                    >
-                    <div
-                      class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
-                      <div class="flex items-center justify-between">
-                        <span
-                          class="font-label-md text-label-md font-bold text-on-surface"
-                          >Piotr M. • Faculty of Computer Science (W-4)</span
-                        >
-                        <span
-                          class="font-label-sm text-label-sm text-amber-600 font-bold"
-                          >5.0 ★</span
-                        >
-                      </div>
-                      <p
-                        class="font-body-sm text-body-sm text-on-surface-variant">
-                        „If you have a 45-minute window between Physics lab and
-                        Math tutorials, this is where everyone sits. The bar
-                        staff recognizes PWr student cards without asking.“
-                      </p>
-                    </div>
-                    <div
-                      class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
-                      <div class="flex items-center justify-between">
-                        <span
-                          class="font-label-md text-label-md font-bold text-on-surface"
-                          >Elena S. • Erasmus Exchange (Arch)</span
-                        >
-                        <span
-                          class="font-label-sm text-label-sm text-amber-600 font-bold"
-                          >4.5 ★</span
-                        >
-                      </div>
-                      <p
-                        class="font-body-sm text-body-sm text-on-surface-variant">
-                        „Friendly multilingual bartenders and cozy corners. Just
-                        keep an eye on your watch before your 16:00 lab because
-                        time flies!“
-                      </p>
-                    </div>
-                  </div>
-                  <!-- Bottom Routing Button (From wireframe 'Start Position -> End Position' A-to-B route) -->
-                  <div
-                    class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-space-sm">
-                    <div
-                      class="flex items-center gap-2 text-label-md font-label-md text-on-surface">
-                      <span
-                        class="material-symbols-outlined text-primary text-[20px]"
-                        >near_me</span
-                      >
-                      <span
-                        >Calculate exact route from
-                        <strong>Current Class (C-3)</strong></span
-                      >
-                    </div>
-                    <button
-                      class="w-full sm:w-auto px-space-lg py-2.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold hover:bg-primary-container transition-all flex items-center justify-center gap-1.5 shadow-sm">
-                      <span class="material-symbols-outlined text-[18px]"
-                        >alt_route</span
-                      >
-                      <span>Launch Step-by-Step Campus Navigation</span>
-                    </button>
-                  </div>
-                </div>
-              </main>
-            </div>
-          </div>
-          <script>
-            // Budget range interactive updates
-            const budgetSlider = document.getElementById("budget-slider");
-            const budgetVal = document.getElementById("budget-value");
-            if (budgetSlider && budgetVal) {
-              budgetSlider.addEventListener("input", (e) => {
-                const pln = e.target.value;
-                const eur = Math.round(pln / 4.3);
-                budgetVal.textContent = pln + " PLN (~" + eur + " €)";
-              });
-            }
+      </a>
 
-            // Modal drawer preview logic
-            const spotData = {
-              kredens: {
-                title: "Kredens Student Bar — Student Experience",
-                sub: "Verified feedback by PWr enrolled engineers & Erasmus scholars",
-              },
-              c13: {
-                title: 'C-13 "Serowiec" Bistro — Student Experience',
-                sub: "Campus cafeteria ratings, rush-hour wait times and daily meal quality",
-              },
-              odra: {
-                title: "Stara Odra Beach Bar — Student Experience",
-                sub: "Riverside relaxation, outdoor project meetups & Erasmus evenings",
-              },
-              biedronka: {
-                title: "Biedronka Grunwaldzka — Student Experience",
-                sub: "Wittigowo dorm grocery tips, quick snack runs & cheap provisions",
-              },
-            };
+      <nav class="flex flex-col gap-0.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-3 pb-1">Main</div>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="index.html">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Home</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="community.html">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+          <span>Community</span>
+        </a>
 
-            const modal = document.getElementById("spot-modal");
-            const modalTitle = document.getElementById("modal-title");
-            const modalSub = document.getElementById("modal-subtitle");
-            const closeModalBtn = document.getElementById("close-modal");
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">Explore</div>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="restaurnt%20screen.html">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+          <span>Restaurants</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="shopping%20screen.html">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Supermarkets &amp; Shopping</span>
+        </a>
+        <a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold bg-[#AC002B] text-white shadow-sm no-underline" href="bar%20screen.html">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_bar</span>
+          <span>Bars &amp; Nightlife</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="deals%20screen.html">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_offer</span>
+          <span>Student Deals</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=transit&amp;destination=Politechnika%20Wroc%C5%82awska%2C%20Wroc%C5%82aw" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_transit</span>
+          <span>Transport</span>
+        </a>
 
-            document.querySelectorAll(".open-details-btn").forEach((btn) => {
-              btn.addEventListener("click", () => {
-                const key = btn.getAttribute("data-spot");
-                if (spotData[key]) {
-                  modalTitle.textContent = spotData[key].title;
-                  modalSub.textContent = spotData[key].sub;
-                  modal.classList.remove("hidden");
-                  modal.scrollIntoView({
-                    behavior: "smooth",
-                    block: "nearest",
-                  });
-                }
-              });
-            });
-
-            if (closeModalBtn && modal) {
-              closeModalBtn.addEventListener("click", () => {
-                modal.classList.add("hidden");
-              });
-            }
-
-            // Category pill click active state
-            document.querySelectorAll(".spot-filter-tab").forEach((tab) => {
-              tab.addEventListener("click", () => {
-                document.querySelectorAll(".spot-filter-tab").forEach((t) => {
-                  t.classList.remove("bg-primary", "text-on-primary");
-                  t.classList.add("bg-surface-container", "text-on-surface");
-                });
-                tab.classList.remove("bg-surface-container", "text-on-surface");
-                tab.classList.add("bg-primary", "text-on-primary");
-              });
-            });
-
-            // Star filters toggle
-            document.querySelectorAll(".star-filter").forEach((starBtn) => {
-              starBtn.addEventListener("click", () => {
-                document.querySelectorAll(".star-filter").forEach((s) => {
-                  s.classList.remove("bg-primary", "text-on-primary");
-                  s.classList.add("bg-surface-container");
-                });
-                starBtn.classList.remove("bg-surface-container");
-                starBtn.classList.add("bg-primary", "text-on-primary");
-              });
-            });
-
-            // Reset filters
-            const resetBtn = document.getElementById("reset-filters");
-            if (resetBtn) {
-              resetBtn.addEventListener("click", () => {
-                if (budgetSlider) {
-                  budgetSlider.value = 50;
-                  budgetVal.textContent = "50 PLN (~11 €)";
-                }
-                document
-                  .querySelectorAll(".category-checkbox")
-                  .forEach((cb) => (cb.checked = true));
-                const friendsToggle = document.getElementById(
-                  "friends-only-toggle",
-                );
-                if (friendsToggle) friendsToggle.checked = false;
-                const showAll = document.getElementById("show-all-toggle");
-                if (showAll) showAll.checked = true;
-              });
-            }
-          </script>
-        </div>
-      </main>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">Student Life</div>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance</span>
+          <span>University Information</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="#nightlife-upcoming-section">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
+          <span>Events</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline" href="shopping%20screen.html#shopping-favourites-section">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+          <span>Saved Places</span>
+        </a>
+      </nav>
     </div>
-  </body>
+  </aside>
+
+  <div class="lg:pl-64 min-h-screen flex flex-col">
+    <!-- 1. Clean Header & Aligned Search Bar -->
+    <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
+      <div class="flex items-center gap-2.5 flex-1 max-w-2xl min-w-0">
+        <button id="nl-mobile-menu-btn" type="button" class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-[#1F2937] flex items-center justify-center shrink-0" aria-label="Open navigation menu" aria-expanded="false">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="nl-search-bar" id="nl-search-wrapper">
+          <span class="material-symbols-outlined nl-search-icon" aria-hidden="true">search</span>
+          <div class="nl-search-input-slot" id="nl-search-input-slot">
+            <input
+              id="nl-search-fallback"
+              class="w-full bg-transparent border-0 p-0 text-sm text-[#1F2937] placeholder-[#64748B] focus:ring-0 focus:outline-none"
+              placeholder="Search bars, clubs, concerts or events..."
+              type="text"
+              aria-label="Search bars, clubs, concerts or events"
+            />
+          </div>
+          <button id="nl-search-clear" type="button" class="nl-search-clear" hidden>Clear</button>
+          <button id="nl-search-submit" type="button" class="nl-search-submit" aria-label="Search nightlife">
+            <span class="hidden sm:inline">Search</span>
+            <span class="material-symbols-outlined text-[18px] sm:hidden" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="relative">
+          <button data-navi-lang-toggle type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] hover:border-[#AC002B]/25 text-xs font-bold text-[#1F2937] transition-colors cursor-pointer" aria-label="Select language">
+            <span class="material-symbols-outlined text-[16px] text-[#AC002B]" aria-hidden="true">language</span>
+            <span data-navi-lang-label>EN</span>
+            <span class="material-symbols-outlined text-[15px] text-[#64748B]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+        <a href="index.html#assistant" class="w-9 h-9 rounded-full bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center text-sm font-extrabold ring-2 ring-[#AC002B]/15 no-underline" aria-label="Student support">S</a>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+      <!-- 2. Wrocław After Dark Heading -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1F2937] tracking-tight">Wrocław After Dark</h1>
+          <p class="text-sm text-[#64748B] mt-0.5">Discover your next night out.</p>
+        </div>
+        <span id="nightlife-filter-status" class="text-xs font-semibold text-[#64748B]" role="status">Loading nightlife venues…</span>
+      </div>
+
+      <!-- 3. Cinematic Hero Slideshow -->
+      <section class="nl-hero" id="nightlife-hero" aria-label="Featured Wrocław nightlife">
+        <img id="nl-hero-photo" class="nl-hero-photo" alt="Wrocław nightlife" hidden />
+        <div class="nl-hero-overlay"></div>
+        <div class="nl-hero-content">
+          <div class="flex items-center justify-between gap-3">
+            <span class="nl-hero-badge">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">nightlife</span>
+              <span id="nl-hero-theme-label">Nightclubs &amp; Electronic Music</span>
+            </span>
+            <span id="nl-hero-credit" class="nl-hero-credit" hidden></span>
+          </div>
+
+          <div class="max-w-2xl my-auto space-y-2">
+            <h2 id="nl-hero-heading" class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              The city comes alive at night.
+            </h2>
+            <p id="nl-hero-subcopy" class="text-sm sm:text-base text-white/85 line-clamp-2">
+              Explore clubs, student pubs, riverside bars, and live music across Wrocław.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-2.5">
+              <a id="nl-hero-directions" href="#nightlife-venues-section" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#AC002B] text-xs sm:text-sm font-bold no-underline hover:bg-[#FDE8E8] transition-colors">
+                <span>Explore Nearby</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <button id="nl-hero-details" type="button" class="px-4 py-2 rounded-full border border-white/35 bg-white/10 text-white text-xs sm:text-sm font-semibold hover:bg-white/20 transition-colors" hidden>
+                View Venue
+              </button>
+            </div>
+          </div>
+
+          <div class="nl-hero-controls">
+            <div class="flex items-center gap-2">
+              <button id="nl-hero-prev" type="button" class="nl-hero-ctrl-btn" aria-label="Previous slide">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <div id="nl-hero-dots" class="nl-hero-dots" aria-label="Slideshow pagination"></div>
+              <button id="nl-hero-next" type="button" class="nl-hero-ctrl-btn" aria-label="Next slide">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+              <button id="nl-hero-toggle" type="button" class="nl-hero-ctrl-btn" aria-label="Pause slideshow" aria-pressed="false">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">pause</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Find Your Vibe -->
+      <section aria-labelledby="nl-vibe-heading" class="space-y-3">
+        <div class="flex items-center justify-between gap-4">
+          <h2 id="nl-vibe-heading" class="text-lg sm:text-xl font-bold text-[#1F2937] tracking-tight">Find your vibe</h2>
+          <button id="nl-reset-vibe" type="button" class="text-xs font-bold text-[#AC002B] hover:underline" hidden>Reset vibe</button>
+        </div>
+        <div id="nl-vibe-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" role="group" aria-label="Nightlife vibes"></div>
+      </section>
+
+      <!-- 5. Nightlife Venue Filters -->
+      <section aria-label="Venue filters" class="flex flex-wrap items-center justify-between gap-3">
+        <div id="nl-venue-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Filter venues"></div>
+        <span id="nl-venue-count" class="text-xs font-semibold text-[#64748B]">Loading venues…</span>
+      </section>
+
+      <div id="nl-budget-filter"></div>
+
+      <!-- 6. Live Nightlife Venue Listings (Explore Nightlife) -->
+      <section id="nightlife-venues-section" aria-labelledby="nl-venues-heading" class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="nl-venues-heading" class="text-xl font-bold text-[#1F2937] tracking-tight">Explore Nightlife</h2>
+            <p class="text-sm text-[#64748B] mt-0.5">Live bars, pubs, clubs, and entertainment venues around PWr and Wrocław city centre.</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=bars+and+clubs+in+Wroc%C5%82aw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#800020] no-underline">
+            <span>Open in Google Maps</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <div id="nl-venue-loading" class="discovery-grid" aria-hidden="true" hidden></div>
+        <div id="nl-venue-grid" class="discovery-grid" aria-live="polite"></div>
+
+        <p class="pt-1 flex items-center gap-2 text-xs text-[#64748B]">
+          <img src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png" alt="Powered by Google" width="120" height="16" loading="lazy" />
+          <span>Venue listings, ratings, and photos provided via Google Maps Places API.</span>
+        </p>
+      </section>
+
+      <!-- 7. Upcoming Events & Event Filters (Ticketmaster Discovery API) -->
+      <section id="nightlife-upcoming-section" aria-labelledby="nl-events-heading" class="space-y-4" hidden>
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="nl-events-heading" class="text-xl font-bold text-[#1F2937] tracking-tight">Upcoming Events</h2>
+            <p class="text-sm text-[#64748B] mt-0.5">Concerts, DJ sets, festivals, and live shows in Wrocław (local Wrocław time).</p>
+          </div>
+          <button id="nightlife-events-retry" type="button" class="nl-search-submit" hidden>Retry events</button>
+        </div>
+
+        <div id="nightlife-date-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Filter events by date"></div>
+        <div id="nl-events-budget-filter"></div>
+        <div id="nightlife-upcoming-events" class="discovery-grid" aria-live="polite"></div>
+        <p class="text-xs text-[#64748B]">Event listings provided by Ticketmaster Discovery API when available.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- 9. Venue Details Drawer (Right Drawer on Desktop, Bottom Sheet on Mobile) -->
+  <div id="nl-drawer-backdrop" class="nl-drawer-backdrop" hidden></div>
+  <aside id="nl-details-drawer" class="nl-details-drawer" role="dialog" aria-modal="true" aria-labelledby="nl-drawer-title" hidden>
+    <div class="nl-drawer-header">
+      <div class="min-w-0">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#AC002B]">Venue details</p>
+        <h3 id="nl-drawer-title" class="text-lg font-bold text-[#1F2937] truncate">Selected venue</h3>
+      </div>
+      <button id="nl-drawer-close" type="button" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#FDE8E8] text-[#1F2937] hover:text-[#AC002B] flex items-center justify-center cursor-pointer transition-colors" aria-label="Close venue details">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="nl-drawer-body">
+      <div id="nl-place-details"></div>
+    </div>
+    <div class="nl-drawer-footer">
+      <a id="nl-drawer-directions" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#AC002B] hover:bg-[#800020] px-5 py-3 text-sm font-bold text-white no-underline transition-colors" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions</span>
+        <span>Get Directions</span>
+      </a>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="maps-config.js"></script>
+  <script src="maps-loader.js"></script>
+  <script src="nightlife-api.js?v=3"></script>
+  <script src="budget-filter.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+  <script src="auth-header.js"></script>
+  <script src="nightlife.js?v=3"></script>
+  <script src="assistant-widget.js"></script>
+</body>
 </html>

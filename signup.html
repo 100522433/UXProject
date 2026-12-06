@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account – Navi Wrocławska</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="auth.css" rel="stylesheet" />
+</head>
+<body class="auth-body">
+  <div class="auth-split">
+    <section id="auth-visual-panel" class="auth-visual" aria-label="Wrocław student life showcase">
+      <img id="auth-slide-img-0" class="auth-slide-img" alt="Politechnika Wrocławska" />
+      <img id="auth-slide-img-1" class="auth-slide-img" alt="Wrocław Market Square" />
+      <img id="auth-slide-img-2" class="auth-slide-img" alt="Grunwaldzki Bridge in Wrocław" />
+      <img id="auth-slide-img-3" class="auth-slide-img" alt="Ostrów Tumski in Wrocław" />
+      <div class="auth-visual-overlay"></div>
+
+      <div class="auth-visual-top">
+        <a href="index.html" class="auth-brand-pill">
+          <span class="auth-brand-icon">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </span>
+          <div>
+            <span class="block text-base font-extrabold tracking-tight">Navi Wrocławska</span>
+            <span class="block text-[11px] uppercase tracking-wider text-white/80">Politechnika Wrocławska</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="auth-visual-bottom">
+        <h1 id="auth-slide-headline" class="auth-headline">Find your community.</h1>
+        <p id="auth-slide-subline" class="auth-subline">Join international and local students navigating Wrocław together.</p>
+        <div id="auth-slide-dots" class="auth-dots" aria-label="Slideshow indicators"></div>
+        <p id="auth-photo-credit" class="auth-photo-credit" hidden></p>
+      </div>
+    </section>
+
+    <main class="auth-form-pane">
+      <div class="auth-form-topbar">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#64748B] hover:text-[#B60035] no-underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Continue as guest</span>
+        </a>
+
+        <div class="relative">
+          <button data-navi-lang-toggle type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FCE8ED] text-xs font-bold text-[#192333] cursor-pointer" aria-label="Select language">
+            <span class="material-symbols-outlined text-[16px] text-[#B60035]" aria-hidden="true">language</span>
+            <span data-navi-lang-label>EN</span>
+            <span class="material-symbols-outlined text-[15px] text-[#64748B]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-form-container">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#192333] tracking-tight">Create your account</h2>
+        <p class="text-sm text-[#64748B] mt-1.5">Start saving places, writing student reviews, and personalizing your Wrocław guide.</p>
+
+        <div id="auth-alert" class="mt-4" role="alert" hidden></div>
+
+        <form id="signup-form" class="mt-5 space-y-3.5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="auth-input-group">
+              <label for="signup-first-name" class="auth-label">First name</label>
+              <div class="auth-input-wrap">
+                <input id="signup-first-name" class="auth-input" type="text" autocomplete="given-name" placeholder="Alex" required />
+              </div>
+            </div>
+            <div class="auth-input-group">
+              <label for="signup-last-name" class="auth-label">Last name</label>
+              <div class="auth-input-wrap">
+                <input id="signup-last-name" class="auth-input" type="text" autocomplete="family-name" placeholder="Kowalski" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-input-group">
+            <label for="signup-email" class="auth-label">Email address</label>
+            <div class="auth-input-wrap">
+              <span class="material-symbols-outlined auth-input-icon" aria-hidden="true">mail</span>
+              <input id="signup-email" class="auth-input" type="email" autocomplete="email" placeholder="student@pwr.edu.pl" required />
+            </div>
+          </div>
+
+          <div class="auth-input-group">
+            <label for="signup-university" class="auth-label">University</label>
+            <div class="auth-input-wrap">
+              <span class="material-symbols-outlined auth-input-icon" aria-hidden="true">account_balance</span>
+              <select id="signup-university" class="auth-input" required>
+                <option value="Politechnika Wrocławska (PWr)">Politechnika Wrocławska (PWr)</option>
+                <option value="University of Wrocław (UWr)">University of Wrocław (UWr)</option>
+                <option value="Wrocław Medical University">Wrocław Medical University</option>
+                <option value="Wrocław University of Economics">Wrocław University of Economics</option>
+                <option value="Other / Exchange Student">Other / Exchange Student</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="auth-input-group">
+            <label for="signup-password" class="auth-label">Password</label>
+            <div class="auth-input-wrap">
+              <span class="material-symbols-outlined auth-input-icon" aria-hidden="true">lock</span>
+              <input id="signup-password" class="auth-input" type="password" autocomplete="new-password" placeholder="At least 8 characters" required />
+              <button type="button" class="auth-eye-btn" data-toggle-password="signup-password" aria-label="Show password">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <div class="auth-strength-track">
+              <div id="signup-strength-bar" class="auth-strength-bar"></div>
+            </div>
+            <span id="signup-strength-label" class="text-[11px] font-semibold text-[#64748B]">Enter at least 8 characters</span>
+          </div>
+
+          <div class="auth-input-group">
+            <label for="signup-confirm-password" class="auth-label">Confirm password</label>
+            <div class="auth-input-wrap">
+              <span class="material-symbols-outlined auth-input-icon" aria-hidden="true">lock_reset</span>
+              <input id="signup-confirm-password" class="auth-input" type="password" autocomplete="new-password" placeholder="Repeat password" required />
+              <button type="button" class="auth-eye-btn" data-toggle-password="signup-confirm-password" aria-label="Show password">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2 text-xs text-[#475569] cursor-pointer pt-1">
+            <input id="signup-terms" type="checkbox" class="mt-0.5 rounded border-slate-300 text-[#B60035] focus:ring-[#B60035]" required />
+            <span>I agree to the <a href="https://pwr.edu.pl/en/" target="_blank" rel="noopener noreferrer" class="font-bold text-[#B60035]">Terms of Service</a> and <a href="https://pwr.edu.pl/en/privacy-policy" target="_blank" rel="noopener noreferrer" class="font-bold text-[#B60035]">Privacy Policy</a>.</span>
+          </label>
+
+          <button id="signup-submit" type="submit" class="auth-btn-primary">Create account</button>
+        </form>
+
+        <div class="my-4 flex items-center gap-3">
+          <div class="h-px flex-1 bg-slate-200"></div>
+          <span class="text-xs font-semibold text-[#64748B]">or</span>
+          <div class="h-px flex-1 bg-slate-200"></div>
+        </div>
+
+        <button id="google-signup-btn" type="button" class="auth-btn-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.4 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4.1 9.6-9.8 0-.7-.1-1.2-.2-2H12z"/></svg>
+          <span>Sign up with Google</span>
+        </button>
+
+        <p class="mt-5 text-center text-sm text-[#64748B]">
+          Already have an account?
+          <a href="login.html" class="font-bold text-[#B60035] hover:underline no-underline">Sign in</a>
+        </p>
+      </div>
+
+      <footer class="text-center text-xs text-[#64748B]">
+        Navi Wrocławska · Politechnika Wrocławska Student Companion
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="maps-config.js"></script>
+  <script src="maps-loader.js"></script>
+  <script src="i18n.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
