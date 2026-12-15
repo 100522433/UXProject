@@ -33,8 +33,33 @@
     slideIndex: 0,
     slideshowPaused: false,
     timerId: null,
-    lang: 'EN'
+    lang: 'EN',
+    favouriteIds: new Set()
   };
+
+  function loadFavouriteIds() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('navi_home_favourites') || '[]');
+      state.favouriteIds = new Set(
+        Array.isArray(saved) ? saved.filter((id) => typeof id === 'string') : []
+      );
+    } catch {
+      state.favouriteIds = new Set();
+    }
+  }
+
+  function saveFavouriteIds() {
+    try {
+      localStorage.setItem(
+        'navi_home_favourites',
+        JSON.stringify(Array.from(state.favouriteIds))
+      );
+    } catch {
+      // Ignore storage quota or private mode failures.
+    }
+  }
+
+  loadFavouriteIds();
 
   function makeEl(tag, className, text) {
     const el = document.createElement(tag);
@@ -87,6 +112,22 @@
       container.appendChild(document.createTextNode(' · Google Maps'));
     } else {
       container.textContent = 'Google Maps';
+    }
+  }
+
+  function openPlaceDetails(place) {
+    if (!place || !place.id) return;
+    const typeText = [
+      place.primaryType,
+      place.primaryTypeDisplayName,
+      ...(Array.isArray(place.types) ? place.types : [])
+    ].filter(Boolean).join(" ").toLowerCase();
+    if (/\brestaurant\b|\bcafe\b|bistro|food/.test(typeText)) {
+      window.location.href = `restaurnt%20screen.html?placeId=${encodeURIComponent(place.id)}`;
+      return;
+    }
+    if (/\bsupermarket\b|\bgrocery_store\b|\bshopping_mall\b|\bconvenience_store\b/.test(typeText)) {
+      window.location.href = `shopping%20screen.html?placeId=${encodeURIComponent(place.id)}`;
     }
   }
 
@@ -393,6 +434,43 @@
 
   function buildPlaceCard(place) {
     const directionsUrl = buildDirectionsUrl(place);
+    const typeText = [
+      place.primaryType,
+      place.primaryTypeDisplayName,
+      ...(Array.isArray(place.types) ? place.types : [])
+    ].filter(Boolean).join(" ").toLowerCase();
+    const isRestaurantPlace =
+      /\brestaurant\b|\bcafe\b|\bcoffee_shop\b|bistro|cafe|food/.test(typeText);
+    const isShoppingPlace =
+      /\bsupermarket\b|\bgrocery_store\b|\bshopping_mall\b|\bconvenience_store\b/.test(typeText);
+
+    if (window.NaviPlaceCard && typeof window.NaviPlaceCard.buildPlaceCard === 'function') {
+      return window.NaviPlaceCard.buildPlaceCard(place, {
+        categoryFallback: isRestaurantPlace ? 'Restaurant' : isShoppingPlace ? 'Shopping place' : 'Place',
+        fallbackIcon: isRestaurantPlace ? 'restaurant' : isShoppingPlace ? 'storefront' : 'place',
+        directionsUrl,
+        isFavourite: state.favouriteIds.has(place.id),
+        onToggleFavourite: (p) => {
+          if (state.favouriteIds.has(p.id)) {
+            state.favouriteIds.delete(p.id);
+            saveFavouriteIds();
+            return false;
+          }
+          state.favouriteIds.add(p.id);
+          saveFavouriteIds();
+          return true;
+        },
+        onViewDetails: (p) => openPlaceDetails(p),
+        appendAttribution: appendPhotoAttribution,
+        contextType: isRestaurantPlace
+          ? 'restaurant'
+          : isShoppingPlace
+            ? 'shopping'
+            : 'general',
+        lazyEnrich: true
+      });
+    }
+
     const card = makeEl('article', 'discovery-card');
 
     const media = makeEl('div', 'discovery-card-media');
@@ -497,8 +575,14 @@
           'photos',
           'rating',
           'userRatingCount',
+          'primaryType',
           'primaryTypeDisplayName',
+          'types',
+          'location',
+          'priceLevel',
+          'priceRange',
           'regularOpeningHours',
+          'currentOpeningHours',
           'utcOffsetMinutes',
           'businessStatus'
         ],

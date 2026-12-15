@@ -139,9 +139,10 @@
       };
     </script>
     <link href="platform-cleanup.css" rel="stylesheet" />
-    <link href="discovery-cards.css" rel="stylesheet" />
+    <link href="discovery-cards.css?v=6" rel="stylesheet" />
+    <link href="weekly-offers.css?v=1" rel="stylesheet" />
     <link href="budget-filter.css" rel="stylesheet" />
-    <link href="shopping.css" rel="stylesheet" />
+    <link href="shopping.css?v=3" rel="stylesheet" />
     <link href="assistant-widget.css" rel="stylesheet" />
   </head>
 
@@ -238,7 +239,7 @@
           <div class="shopping-nav-label">Student Life</div>
           <a
             class="shopping-nav-link"
-            href="bar%20screen.html#nightlife-upcoming-section">
+            href="community.html#events">
             <span
               class="material-symbols-outlined text-[20px]"
               aria-hidden="true"
@@ -375,6 +376,11 @@
         <div
           id="shopping-app"
           class="shopping-app flex flex-col gap-6 max-w-7xl mx-auto">
+          <div class="wo-top-tabs" role="tablist" aria-label="Shopping sections">
+            <button type="button" id="wo-tab-supermarkets" class="wo-top-tab" role="tab" aria-selected="true">Supermarkets</button>
+            <button type="button" id="wo-tab-offers" class="wo-top-tab" role="tab" aria-selected="false">Weekly Offers</button>
+          </div>
+          <div id="shopping-supermarkets-view" class="flex flex-col gap-6">
           <!-- 1. Dynamic Shopping Hero Banner -->
           <section
             class="shopping-hero"
@@ -654,22 +660,20 @@
                 </a>
               </div>
             </div>
+            <p
+              id="shopping-prototype-disclosure"
+              class="navi-page-prototype-disclosure"
+              hidden>
+              <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              <span>
+                Reference data: grocery basket prices, loyalty programs and travel
+                times are estimates; confirm current details with stores.
+              </span>
+            </p>
             <div
               id="shopping-supermarkets-grid"
               class="discovery-grid"
               aria-live="polite"></div>
-            <div class="shopping-places-attribution">
-              <img
-                src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
-                alt="Powered by Google"
-                width="120"
-                height="16"
-                loading="lazy" />
-              <span
-                >Store listings, hours, and ratings are loaded dynamically from
-                Google Maps Places.</span
-              >
-            </div>
           </section>
 
           <!-- 4. Explore Shopping Malls in Wrocław -->
@@ -779,38 +783,119 @@
               id="shopping-details-gallery"
               class="shopping-details-gallery"></div>
 
-            <div class="shopping-details-grid">
-              <div class="shopping-details-col">
-                <h3>Location &amp; Contact</h3>
-                <dl
-                  class="shopping-details-list"
-                  id="shopping-details-meta"></dl>
-                <div
-                  class="shopping-details-actions"
-                  id="shopping-details-actions"></div>
-              </div>
-              <div class="shopping-details-col">
-                <h3>Weekly Opening Hours</h3>
-                <div
-                  id="shopping-details-hours"
-                  class="shopping-details-hours"></div>
-                <div
-                  id="shopping-details-accessibility"
-                  class="shopping-details-accessibility"></div>
-              </div>
+            <div class="shopping-details-tabs" role="tablist" aria-label="Store details sections">
+              <button type="button" class="shopping-details-tab" role="tab" aria-selected="true" data-shopping-detail-tab="overview">Overview</button>
+              <button type="button" class="shopping-details-tab" role="tab" aria-selected="false" data-shopping-detail-tab="products">Products</button>
+              <button type="button" class="shopping-details-tab" role="tab" aria-selected="false" data-shopping-detail-tab="reviews">Reviews</button>
+              <button type="button" class="shopping-details-tab" role="tab" aria-selected="false" data-shopping-detail-tab="offers">Offers</button>
             </div>
 
-            <div
-              class="shopping-places-attribution pt-2 border-t border-gray-200">
-              <img
-                src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
-                alt="Powered by Google"
-                width="120"
-                height="16"
-                loading="lazy" />
-              <span>Place details provided by Google Maps Places API.</span>
+            <div class="shopping-details-tab-panel" data-shopping-detail-panel="overview">
+              <div class="shopping-details-grid">
+                <div class="shopping-details-col">
+                  <h3>Location &amp; Contact</h3>
+                  <dl
+                    class="shopping-details-list"
+                    id="shopping-details-meta"></dl>
+                  <div
+                    class="shopping-details-actions"
+                    id="shopping-details-actions"></div>
+                </div>
+                <div class="shopping-details-col">
+                  <h3>Weekly Opening Hours</h3>
+                  <div
+                    id="shopping-details-hours"
+                    class="shopping-details-hours"></div>
+                  <div
+                    id="shopping-details-accessibility"
+                    class="shopping-details-accessibility"></div>
+                </div>
+              </div>
             </div>
+            <div class="shopping-details-tab-panel" data-shopping-detail-panel="products" hidden>
+              <div id="shopping-details-products"></div>
+            </div>
+            <div class="shopping-details-tab-panel" data-shopping-detail-panel="reviews" hidden>
+              <div id="shopping-details-reviews"></div>
+            </div>
+            <div class="shopping-details-tab-panel" data-shopping-detail-panel="offers" hidden>
+              <div id="shopping-details-offers"></div>
+            </div>
+
           </section>
+          </div>
+
+          <section id="weekly-offers-view" hidden aria-label="Weekly Grocery Deals">
+            <div class="wo-hero-banner">
+              <div class="wo-hero-left">
+                <div class="wo-hero-icon-wrap">
+                  <span class="material-symbols-outlined">shopping_basket</span>
+                </div>
+                <div>
+                  <h2 class="wo-hero-title">Weekly Grocery Deals</h2>
+                  <p class="wo-hero-desc">Save on your everyday shopping with the latest supermarket offers.</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined wo-hero-badge-icon" aria-hidden="true">sell</span>
+            </div>
+
+            <div id="wo-supermarket-filters" class="wo-supermarket-filters" aria-label="Supermarket filters"></div>
+
+            <div class="wo-controls-bar">
+              <div class="wo-search-input-wrap">
+                <span class="material-symbols-outlined">search</span>
+                <input id="wo-search-input" type="search" class="wo-search-input" placeholder="Search grocery products..." aria-label="Search grocery products" />
+              </div>
+              <select id="wo-category-select" class="wo-select" aria-label="Product category"></select>
+              <select id="wo-sort-select" class="wo-select" aria-label="Sort offers">
+                <option value="discount_desc">Highest discount</option>
+                <option value="price_asc">Lowest price</option>
+                <option value="expiring_soon">Expiring soon</option>
+                <option value="recent">Recently added</option>
+              </select>
+              <button type="button" id="wo-no-loyalty-btn" class="wo-toggle-chip" aria-pressed="false">
+                <span class="material-symbols-outlined text-[16px]">no_accounts</span>
+                No loyalty card
+              </button>
+              <button type="button" id="wo-saved-offers-btn" class="wo-toggle-chip" aria-pressed="false">
+                <span class="material-symbols-outlined text-[16px]">favorite</span>
+                Saved
+              </button>
+              <button type="button" id="wo-open-list-btn" class="wo-action-pill">
+                <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+                Shopping List <span id="wo-list-count"></span>
+              </button>
+            </div>
+
+            <div class="wo-status-row">
+              <span id="wo-status-text"></span>
+              <span id="wo-demo-indicator" class="wo-demo-badge" hidden>Sample offers (connect Supabase supermarket_offers for live deals)</span>
+            </div>
+
+            <div id="wo-offers-grid" class="wo-offers-grid"></div>
+          </section>
+
+          <div id="wo-drawer-backdrop" class="wo-drawer-backdrop" hidden></div>
+
+          <aside id="wo-offer-drawer" class="wo-drawer" hidden aria-label="Offer Details">
+            <div class="wo-drawer-header">
+              <h3 class="wo-drawer-title">Offer Details</h3>
+              <button type="button" id="wo-drawer-close" class="wo-fav-btn" aria-label="Close offer details">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <div id="wo-drawer-body" class="wo-drawer-body"></div>
+          </aside>
+
+          <aside id="wo-list-drawer" class="wo-drawer" hidden aria-label="Shopping List">
+            <div class="wo-drawer-header">
+              <h3 class="wo-drawer-title">My Shopping List</h3>
+              <button type="button" id="wo-list-close" class="wo-fav-btn" aria-label="Close shopping list">
+                <span class="material-symbols-outlined text-[18px]">close</span>
+              </button>
+            </div>
+            <div id="wo-list-body" class="wo-drawer-body"></div>
+          </aside>
         </div>
       </main>
     </div>
@@ -819,12 +904,14 @@
     <script src="supabase-config.js"></script>
     <script src="maps-config.js"></script>
     <script src="maps-loader.js"></script>
-    <script src="student-data.js"></script>
+    <script src="student-data.js?v=3"></script>
     <script src="budget-filter.js"></script>
     <script src="i18n.js"></script>
     <script src="auth.js"></script>
     <script src="auth-header.js"></script>
-    <script src="shopping.js?v=3"></script>
+    <script src="place-card.js?v=12"></script>
+    <script src="shopping.js?v=6"></script>
+    <script src="weekly-offers.js?v=1"></script>
     <script src="assistant-widget.js"></script>
   </body>
 </html>

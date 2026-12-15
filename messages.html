@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Messages | Navi Wrocławska</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="messages.css?v=1" rel="stylesheet" />
+  </head>
+  <body class="msg-body" style="font-family: 'Plus Jakarta Sans', sans-serif;">
+    <header class="fixed top-0 left-0 right-0 h-16 bg-white border-b border-[#E5E7EB] z-50 px-4 md:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <a href="community.html" class="msg-icon-btn" aria-label="Back to Student Community" title="Back to Community">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </a>
+        <a href="index.html" class="flex items-center gap-2 no-underline text-[#B50036] font-extrabold text-lg">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          <span>Navi Wrocławska</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="community.html" class="text-xs font-bold text-[#171717] hover:text-[#B50036] no-underline px-2 py-1">Community</a>
+        <button type="button" class="msg-icon-btn" aria-label="Notifications">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+        </button>
+        <a href="messages.html" class="msg-icon-btn text-[#B50036] border-[#B50036]" aria-label="Messages">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </a>
+        <div class="w-9 h-9 rounded-full bg-[#FDE8EE] text-[#B50036] font-bold text-sm flex items-center justify-center">S</div>
+      </div>
+    </header>
+
+    <div id="msg-shell" class="msg-shell">
+      <!-- Left Panel: Conversations -->
+      <aside class="msg-sidebar" aria-label="Conversations">
+        <div class="msg-sidebar-top">
+          <div class="msg-sidebar-header">
+            <h1 class="msg-sidebar-title">Messages</h1>
+            <button type="button" id="msg-new-conv-btn" class="msg-icon-btn" aria-label="New conversation" title="New conversation">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="msg-search-wrap">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <input id="msg-search-input" type="search" class="msg-search-input" placeholder="Search conversations..." aria-label="Search conversations" />
+          </div>
+          <div class="msg-filter-row">
+            <button type="button" class="msg-filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="msg-filter-btn" data-filter="unread" aria-pressed="false">Unread</button>
+            <button type="button" class="msg-filter-btn" data-filter="groups" aria-pressed="false">Groups</button>
+          </div>
+        </div>
+        <div id="msg-conv-list" class="msg-conv-list"></div>
+      </aside>
+
+      <!-- Right Panel: Active Conversation -->
+      <section class="msg-main" aria-label="Active Conversation">
+        <div class="msg-chat-header">
+          <div class="msg-chat-header-left">
+            <button type="button" id="msg-back-btn" class="msg-icon-btn msg-back-btn" aria-label="Back to conversations">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <img id="msg-header-avatar" class="msg-avatar" style="width:40px;height:40px;" src="" alt="" />
+            <div>
+              <div id="msg-header-name" class="text-sm font-extrabold text-[#171717]"></div>
+              <div id="msg-header-status" class="text-xs text-[#6B7280]"></div>
+            </div>
+          </div>
+          <div class="msg-chat-header-actions">
+            <button type="button" id="msg-voice-call-btn" class="msg-icon-btn" aria-label="Voice call">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="msg-video-call-btn" class="msg-icon-btn" aria-label="Video call">
+              <i data-lucide="video" class="w-4 h-4"></i>
+            </button>
+            <button type="button" class="msg-icon-btn" aria-label="Conversation options">
+              <i data-lucide="more-vertical" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="msg-history" class="msg-history"></div>
+
+        <div class="msg-composer">
+          <button type="button" id="msg-attach-btn" class="msg-icon-btn" aria-label="Share sample photo" title="Share sample photo">
+            <i data-lucide="paperclip" class="w-4 h-4"></i>
+          </button>
+          <textarea id="msg-composer-input" rows="1" class="msg-composer-input" placeholder="Type a message..." aria-label="Type a message"></textarea>
+          <button type="button" id="msg-emoji-btn" class="msg-icon-btn" aria-label="Insert emoji">
+            <i data-lucide="smile" class="w-4 h-4"></i>
+          </button>
+          <button type="button" id="msg-send-btn" class="msg-send-btn" aria-label="Send message">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+          <div id="msg-emoji-popover" class="msg-emoji-popover" hidden>
+            <button type="button" class="msg-emoji-btn">😊</button>
+            <button type="button" class="msg-emoji-btn">👋</button>
+            <button type="button" class="msg-emoji-btn">☕</button>
+            <button type="button" class="msg-emoji-btn">📚</button>
+            <button type="button" class="msg-emoji-btn">⚽</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- New Conversation Modal -->
+    <div id="msg-new-modal" class="msg-modal-backdrop" hidden>
+      <div class="msg-modal" role="dialog" aria-modal="true" aria-labelledby="msg-new-title">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="msg-new-title" class="text-base font-extrabold text-[#171717] m-0">New message</h2>
+          <button type="button" id="msg-new-close-btn" class="msg-icon-btn" aria-label="Close modal">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <input id="msg-new-search" type="search" class="msg-search-input mb-3" style="padding-left:12px;" placeholder="Search students..." />
+        <div id="msg-new-student-list"></div>
+      </div>
+    </div>
+
+    <!-- Simulated Voice / Video Call Modal -->
+    <div id="msg-call-modal" class="msg-modal-backdrop" hidden>
+      <div class="msg-modal text-center py-8" role="dialog" aria-modal="true">
+        <img id="msg-call-avatar" class="w-20 h-20 rounded-full object-cover mx-auto mb-3 border-2 border-[#B50036]" src="" alt="" />
+        <h2 id="msg-call-name" class="text-lg font-extrabold text-[#171717] m-0"></h2>
+        <p id="msg-call-status" class="text-sm text-[#6B7280] mt-1 mb-6">Calling…</p>
+        <button type="button" id="msg-call-end-btn" class="px-6 py-2.5 rounded-full bg-[#B50036] text-white font-bold text-sm border-0 cursor-pointer inline-flex items-center gap-2">
+          <i data-lucide="phone-off" class="w-4 h-4"></i>
+          End Call
+        </button>
+      </div>
+    </div>
+
+    <script src="messages-mock-data.js?v=1"></script>
+    <script src="messages.js?v=1"></script>
+  </body>
+</html>

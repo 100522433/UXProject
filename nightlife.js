@@ -240,6 +240,52 @@
     return map[priceLevel] || '';
   }
 
+  function extractPlaceLocation(place) {
+    const location = place && place.location;
+    if (!location) return null;
+    const lat = typeof location.lat === "function" ? location.lat() : location.lat;
+    const lng = typeof location.lng === "function" ? location.lng() : location.lng;
+    return Number.isFinite(lat) && Number.isFinite(lng)
+      ? { lat, lng }
+      : null;
+  }
+
+  function haversineDistanceKm(a, b) {
+    const earthRadiusKm = 6371;
+    const toRadians = (degrees) => (degrees * Math.PI) / 180;
+    const latDelta = toRadians(b.lat - a.lat);
+    const lngDelta = toRadians(b.lng - a.lng);
+    const latA = toRadians(a.lat);
+    const latB = toRadians(b.lat);
+    const h =
+      Math.sin(latDelta / 2) ** 2 +
+      Math.cos(latA) * Math.cos(latB) * Math.sin(lngDelta / 2) ** 2;
+    return 2 * earthRadiusKm * Math.asin(Math.sqrt(h));
+  }
+
+  function getNightlifeTransportInfo(place) {
+    const coords = extractPlaceLocation(place);
+    if (!coords) return null;
+    const straightDistanceKm = haversineDistanceKm(CAMPUS, coords);
+    const distanceKm = straightDistanceKm * 1.25;
+    if (!Number.isFinite(distanceKm)) return null;
+    const walkingMinutes = Math.max(
+      1,
+      Math.round((distanceKm / 5) * 60),
+    );
+    const transitMinutes = Math.max(
+      3,
+      Math.round((distanceKm / 18) * 60 + 5),
+    );
+    return {
+      walkingDuration: `~${walkingMinutes} min walk`,
+      walkingDistance: `${Math.round(distanceKm * 1000).toLocaleString()} m from campus`,
+      transitDuration: `~${transitMinutes} min`,
+      transitType: "Estimated public transit",
+      transitIcon: "bus-front",
+    };
+  }
+
   function appendPhotoAttribution(container, photo) {
     if (!container) return;
     container.replaceChildren();
@@ -500,6 +546,33 @@
       placeId: place.id || ''
     };
     const directionsUrl = getDirectionsUrl(dest, 'transit');
+    const transportInfo = getNightlifeTransportInfo(place);
+
+    if (window.NaviPlaceCard && typeof window.NaviPlaceCard.buildPlaceCard === 'function') {
+      return window.NaviPlaceCard.buildPlaceCard(place, {
+        categoryFallback: 'Nightlife',
+        fallbackIcon: 'local_bar',
+        directionsUrl,
+        isFavourite: favouriteIds.has(place.id),
+        onToggleFavourite: (p) => {
+          if (favouriteIds.has(p.id)) {
+            favouriteIds.delete(p.id);
+            saveFavourites();
+            return false;
+          }
+          favouriteIds.add(p.id);
+          saveFavourites();
+          return true;
+        },
+        onViewDetails: (p) => showVenueDetails(p),
+        onDirectionsClick: () => setSelectedDestination(dest),
+        appendAttribution: appendPhotoAttribution,
+        contextType: 'nightlife',
+        lazyEnrich: true,
+        transportInfo
+      });
+    }
+
     const card = makeEl('article', 'discovery-card');
 
     const media = makeEl('div', 'discovery-card-media');

@@ -748,8 +748,34 @@
   // --- Card Rendering ---
 
   function createStoreCard(place) {
-    const card = makeElement("article", "discovery-card");
     const directionsUrl = getDirectionsUrl(place);
+    const groceryBasketInfo = resolveStoreBudgetInfo(place);
+    const transportInfo = {
+      walkingDuration: formatTravelTime(place, "walking"),
+      walkingDistance: formatDistanceLabel(place),
+      transitDuration: formatTravelTime(place, "transit"),
+    };
+
+    if (window.NaviPlaceCard && typeof window.NaviPlaceCard.buildPlaceCard === "function") {
+      return window.NaviPlaceCard.buildPlaceCard(place, {
+        categoryFallback: "Store",
+        fallbackIcon: "storefront",
+        directionsUrl,
+        isFavourite: isFavourite(place.id),
+        onToggleFavourite: (p) => {
+          toggleFavourite(p);
+          return isFavourite(p.id);
+        },
+        onViewDetails: (p) => void openStoreDetails(p),
+        appendAttribution: null,
+        contextType: "shopping",
+        lazyEnrich: true,
+        groceryBasketInfo,
+        transportInfo,
+      });
+    }
+
+    const card = makeElement("article", "discovery-card");
     const photo = place.photos && place.photos.length ? place.photos[0] : null;
     const photoUrl =
       photo && typeof photo.getURI === "function"
@@ -1339,6 +1365,26 @@
     if (countEl) {
       countEl.textContent = `${filtered.length} store${filtered.length === 1 ? "" : "s"}`;
     }
+    const disclosure = document.getElementById("shopping-prototype-disclosure");
+    if (disclosure) {
+      const dataApi = global.NaviStudentData;
+      const hasReferenceData = filtered.some((place) => {
+        const basket = resolveStoreBudgetInfo(place);
+        const chain =
+          dataApi && dataApi.getSupermarketEnrichment
+            ? dataApi.getSupermarketEnrichment(place.displayName)
+            : null;
+        return (
+          (basket && basket.kind === "reference") ||
+          Boolean(chain && chain.loyalty) ||
+          Boolean(
+            formatTravelTime(place, "walking") ||
+              formatTravelTime(place, "transit"),
+          )
+        );
+      });
+      disclosure.hidden = !hasReferenceData;
+    }
 
     const emptyMsg = state.sundayOnly
       ? "No stores in this list reported Sunday opening hours. Expand your search area or confirm Sunday trading hours directly with the store."
@@ -1705,6 +1751,12 @@
     extraSlot.replaceChildren();
 
     const dataApi = global.NaviStudentData;
+    const productSlot = document.getElementById("shopping-details-products");
+    const reviewSlot = document.getElementById("shopping-details-reviews");
+    const offerSlot = document.getElementById("shopping-details-offers");
+    if (productSlot) productSlot.replaceChildren();
+    if (reviewSlot) reviewSlot.replaceChildren();
+    if (offerSlot) offerSlot.replaceChildren();
     if (dataApi) {
       const mallInfo = dataApi.getMallEnrichment(place.displayName);
       const chainInfo = dataApi.getSupermarketEnrichment(place.displayName);
@@ -1775,6 +1827,23 @@
           mallBox.appendChild(promoA);
         }
         extraSlot.appendChild(mallBox);
+        if (productSlot) {
+          productSlot.appendChild(
+            makeElement(
+              "p",
+              "text-sm text-[#475569]",
+              `Product and retail categories: ${mallInfo.categories.join(", ")}`,
+            ),
+          );
+        }
+        if (offerSlot && mallInfo.promoUrl) {
+          const mallOffer = makeElement(
+            "p",
+            "text-sm text-[#475569]",
+            "Official mall promotions may be available through the mall website.",
+          );
+          offerSlot.appendChild(mallOffer);
+        }
       } else if (chainInfo) {
         const storeBox = makeElement(
           "div",
@@ -1827,6 +1896,29 @@
           storeBox.appendChild(promoA);
         }
         extraSlot.appendChild(storeBox);
+        if (productSlot) {
+          productSlot.appendChild(
+            makeElement(
+              "p",
+              "text-sm text-[#475569]",
+              `Product categories: ${chainInfo.categories.join(", ")}`,
+            ),
+          );
+        }
+        if (offerSlot) {
+          if (chainInfo.loyalty) {
+            offerSlot.appendChild(
+              makeElement("p", "text-sm text-[#475569]", `Loyalty programme: ${chainInfo.loyalty}`),
+            );
+          }
+          if (chainInfo.promoUrl) {
+            const promoLink = makeElement("a", "shopping-btn-outline inline-flex", "View Current Promotions");
+            promoLink.href = chainInfo.promoUrl;
+            promoLink.target = "_blank";
+            promoLink.rel = "noopener noreferrer";
+            offerSlot.appendChild(promoLink);
+          }
+        }
       }
 
       // Student Reviews & Submission Form
@@ -1910,6 +2002,7 @@
       });
       revBox.appendChild(form);
       extraSlot.appendChild(revBox);
+      if (reviewSlot) reviewSlot.appendChild(revBox);
     }
   }
 
@@ -1930,6 +2023,12 @@
     if (!place || !place.id) return;
     const panel = document.getElementById("shopping-details-panel");
     panel.hidden = false;
+    document.querySelectorAll("[data-shopping-detail-tab]").forEach((tab) => {
+      tab.setAttribute("aria-selected", tab.dataset.shoppingDetailTab === "overview" ? "true" : "false");
+    });
+    document.querySelectorAll("[data-shopping-detail-panel]").forEach((detailPanel) => {
+      detailPanel.hidden = detailPanel.dataset.shoppingDetailPanel !== "overview";
+    });
     panel.scrollIntoView({
       behavior: reducedMotionQuery.matches ? "auto" : "smooth",
       block: "nearest",
@@ -2523,6 +2622,17 @@
         document.getElementById("shopping-details-panel").hidden = true;
         state.selectedPlace = null;
       });
+    document.querySelectorAll("[data-shopping-detail-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const selected = tab.dataset.shoppingDetailTab;
+        document.querySelectorAll("[data-shopping-detail-tab]").forEach((item) => {
+          item.setAttribute("aria-selected", item === tab ? "true" : "false");
+        });
+        document.querySelectorAll("[data-shopping-detail-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.shoppingDetailPanel !== selected;
+        });
+      });
+    });
     document
       .getElementById("shopping-details-fav")
       ?.addEventListener("click", () => {

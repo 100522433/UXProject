@@ -542,6 +542,254 @@ gmp-place-autocomplete.nightlife-place-autocomplete {
   gap: 0.75rem;
 }
 
+.navi-nightlife-card {
+  height: 100%;
+  border-radius: 16px;
+  border-color: #e5e7eb;
+  background: #ffffff;
+}
+
+.navi-nightlife-card .discovery-card-body {
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.navi-nightlife-card .navi-card-content-top {
+  gap: 10px;
+}
+
+.navi-nightlife-card .navi-nightlife-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.navi-nightlife-card .navi-nightlife-star {
+  width: 17px;
+  height: 17px;
+  color: #f59e0b;
+  fill: #f59e0b;
+}
+
+.navi-nightlife-card .navi-restaurant-transport {
+  padding: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 2px;
+  border: 0;
+  background: #ffffff;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-item > .navi-restaurant-icon {
+  width: 20px;
+  height: 20px;
+  color: #b50036;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-copy strong {
+  color: #171717;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-copy span,
+.navi-nightlife-card .navi-restaurant-transport-copy small {
+  color: #6b7280;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.navi-nightlife-card .navi-restaurant-transport-divider {
+  width: 1px;
+  height: 42px;
+  background: #e5e7eb;
+}
+
+.navi-nightlife-card .navi-nightlife-info-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 9px 0;
+}
+
+.navi-nightlife-card .navi-nightlife-info-row:not(.has-price) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.navi-nightlife-card .navi-nightlife-info-box {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.navi-nightlife-card .navi-nightlife-info-box + .navi-nightlife-info-box {
+  padding-left: 10px;
+  border-left: 1px solid #e5e7eb;
+}
+
+.navi-nightlife-card .navi-nightlife-info-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.navi-nightlife-card .navi-nightlife-info-heading .navi-restaurant-icon {
+  width: 20px;
+  height: 20px;
+  color: #b50036;
+}
+
+.navi-nightlife-card .navi-nightlife-open-status,
+.navi-nightlife-card .navi-nightlife-info-detail {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.navi-nightlife-card .navi-nightlife-open-status.is-open {
+  color: #15803d;
+  font-weight: 800;
+}
+
+.navi-nightlife-card .navi-nightlife-open-status.is-closed {
+  color: #b50036;
+  font-weight: 800;
+}
+
+.navi-nightlife-card .navi-nightlife-price-value {
+  width: fit-content;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: #fbe9ed;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.navi-nightlife-card .navi-nightlife-recommendation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #ffffff;
+}
+
+.navi-nightlife-card .navi-nightlife-recommendation-heading {
+  color: #b50036;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.navi-nightlife-card .navi-nightlife-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navi-nightlife-card .navi-nightlife-recommendations li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #171717;
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+
+.navi-nightlife-card .navi-nightlife-recommendation-check {
+  display: inline-grid;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #b50036;
+  color: #ffffff;
+}
+
+.navi-nightlife-card .navi-nightlife-recommendation-check svg {
+  width: 11px;
+  height: 11px;
+  color: #ffffff;
+}
+
+.navi-nightlife-card .navi-card-bottom {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.navi-nightlife-card .navi-nightlife-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.navi-nightlife-card .navi-nightlife-details-button,
+.navi-nightlife-card .navi-nightlife-directions-button {
+  display: inline-flex;
+  height: 46px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.navi-nightlife-card .navi-nightlife-details-button {
+  border: 1px solid #b50036;
+  background: #ffffff;
+  color: #b50036;
+}
+
+.navi-nightlife-card .navi-nightlife-directions-button {
+  border: 1px solid #b50036;
+  background: #b50036;
+  color: #ffffff;
+}
+
+.navi-nightlife-card .navi-nightlife-details-button .navi-restaurant-icon,
+.navi-nightlife-card .navi-nightlife-directions-button .navi-restaurant-icon {
+  width: 18px;
+  height: 18px;
+  color: currentColor;
+}
+
 @media (max-width: 767px) {
   .nl-details-drawer {
     top: auto;

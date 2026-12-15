@@ -16,6 +16,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="budget-filter.css" rel="stylesheet" />
     <link href="community.css" rel="stylesheet" />
+    <link href="community-redesign.css?v=1" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
     <link href="assistant-widget.css" rel="stylesheet" />
   </head>
   <body class="comm-body antialiased">
@@ -136,7 +138,7 @@
           </div>
           <a
             class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#800020] transition-colors no-underline"
-            href="bar%20screen.html#nightlife-upcoming-section">
+            href="community.html#events">
             <span
               class="material-symbols-outlined text-[20px]"
               aria-hidden="true"
@@ -177,7 +179,7 @@
 
         <div class="flex items-center gap-2.5 shrink-0">
           <a
-            href="community.html#messages"
+            href="messages.html"
             id="comm-messages-link"
             class="relative w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] text-[#192333] flex items-center justify-center cursor-pointer no-underline"
             aria-label="Messages"
@@ -236,573 +238,53 @@
         </div>
       </header>
 
-      <main
-        class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <!-- Auth / Setup Notice -->
-        <div
-          id="comm-status-banner"
-          class="p-4 rounded-2xl border border-[#AC002B]/20 bg-[#FDE8E8]/60 text-sm text-[#800020] flex flex-wrap items-center justify-between gap-3"
-          hidden></div>
+            <main class="w-full pt-20 min-h-screen comm-redesign-body">
+        <div class="comm-container">
+          <section class="comm-hero">
+            <h1>Find your people.</h1>
+            <p>Connect, explore and experience Wrocław together.</p>
+            <div class="comm-hero-actions">
+              <button type="button" id="comm-hero-explore" class="comm-hero-btn-white">Explore groups</button>
+              <button type="button" id="comm-hero-create" class="comm-hero-btn-outline">Create a post</button>
+              <a href="messages.html" class="comm-hero-btn-outline no-underline">Messages</a>
+            </div>
+          </section>
 
-        <!-- Module Tabs -->
-        <div class="comm-tabs" role="tablist" aria-label="Community sections">
-          <button
-            type="button"
-            class="comm-tab-btn"
-            role="tab"
-            data-comm-tab="feed"
-            aria-selected="true">
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-              >dynamic_feed</span
-            >
-            <span>Community Feed</span>
-          </button>
-          <button
-            type="button"
-            class="comm-tab-btn"
-            role="tab"
-            data-comm-tab="students"
-            aria-selected="false">
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-              >person_search</span
-            >
-            <span>Discover Students</span>
-          </button>
-          <button
-            type="button"
-            class="comm-tab-btn"
-            role="tab"
-            data-comm-tab="messages"
-            aria-selected="false">
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-              >chat</span
-            >
-            <span>Messages</span>
-          </button>
-          <button
-            type="button"
-            class="comm-tab-btn"
-            role="tab"
-            data-comm-tab="groups"
-            aria-selected="false">
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-              >diversity_3</span
-            >
-            <span>Student Groups</span>
-          </button>
-          <button
-            type="button"
-            class="comm-tab-btn"
-            role="tab"
-            data-comm-tab="meetups"
-            aria-selected="false">
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-              >event_available</span
-            >
-            <span>Events &amp; Meetups</span>
-          </button>
-          <button
-            type="button"
-            class="comm-tab-btn"
-            role="tab"
-            data-comm-tab="profile"
-            aria-selected="false">
-            <span
-              class="material-symbols-outlined text-[18px]"
-              aria-hidden="true"
-              >account_circle</span
-            >
-            <span>My Profile &amp; Alerts</span>
-          </button>
+          <nav class="comm-tabs" role="tablist" aria-label="Community sections">
+            <button type="button" class="comm-tab" data-tab="feed" role="tab" aria-selected="true">Community feed</button>
+            <button type="button" class="comm-tab" data-tab="people" role="tab" aria-selected="false">Discover people</button>
+            <button type="button" class="comm-tab" data-tab="groups" role="tab" aria-selected="false">Groups</button>
+            <button type="button" class="comm-tab" data-tab="events" role="tab" aria-selected="false">Events</button>
+          </nav>
+
+          <div id="comm-main-content"></div>
         </div>
 
-        <!-- 1. COMMUNITY FEED -->
-        <section data-comm-panel="feed" class="space-y-5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div class="lg:col-span-8 space-y-4">
-              <!-- Post Composer -->
-              <form id="comm-post-form" class="comm-card p-5 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <h2 class="text-base font-bold text-[#192333]">
-                    Share with PWr &amp; Wrocław students
-                  </h2>
-                  <select
-                    id="comm-post-category"
-                    class="rounded-full border-slate-200 text-xs font-bold text-[#192333] py-1.5 px-3">
-                    <option value="discussion">General Discussion</option>
-                    <option value="question">Question</option>
-                    <option value="recommendation">Recommendation</option>
-                    <option value="activity">Activity / Hangout</option>
-                  </select>
-                </div>
-                <textarea
-                  id="comm-post-content"
-                  rows="3"
-                  class="w-full rounded-xl border-slate-200 text-sm p-3 focus:border-[#AC002B] focus:ring-[#AC002B]"
-                  placeholder="Ask about courses, recommend a milk bar, or invite students to a study session..."></textarea>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <input
-                    id="comm-post-place-name"
-                    type="text"
-                    class="rounded-xl border-slate-200 text-xs px-3 py-2"
-                    placeholder="Attach a Wrocław place (optional, e.g. Bar Mleczny Miś)" />
-                  <select
-                    id="comm-post-place-type"
-                    class="rounded-xl border-slate-200 text-xs px-3 py-2">
-                    <option value="">Place category (optional)</option>
-                    <option value="restaurant">Restaurant</option>
-                    <option value="shopping">Supermarket / Mall</option>
-                    <option value="nightlife">Bar / Nightlife</option>
-                  </select>
-                </div>
-
-                <div
-                  class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <label
-                    class="inline-flex items-center gap-2 text-xs font-semibold text-[#64748B] cursor-pointer hover:text-[#AC002B]">
-                    <span
-                      class="material-symbols-outlined text-[18px]"
-                      aria-hidden="true"
-                      >add_photo_alternate</span
-                    >
-                    <span id="comm-post-image-label">Attach image</span>
-                    <input
-                      id="comm-post-image"
-                      type="file"
-                      accept="image/*"
-                      class="sr-only" />
-                  </label>
-                  <button
-                    id="comm-post-submit"
-                    type="submit"
-                    class="comm-btn-primary">
-                    Publish Post
-                  </button>
-                </div>
-              </form>
-
-              <!-- Feed Filters -->
-              <div
-                id="comm-feed-filters"
-                class="flex flex-wrap items-center gap-2"></div>
-
-              <!-- Feed List -->
-              <div id="comm-feed-list" class="space-y-4"></div>
-            </div>
-
-            <aside class="lg:col-span-4 space-y-4">
-              <div class="comm-card p-5 space-y-3">
-                <h3 class="text-sm font-bold text-[#192333]">
-                  Quick Community Links
-                </h3>
-                <p class="text-xs text-[#64748B]">
-                  Jump straight to student groups, meetups, or update your
-                  discoverability settings.
-                </p>
-                <div class="flex flex-col gap-2">
-                  <button
-                    type="button"
-                    data-jump-tab="students"
-                    class="comm-btn-secondary justify-start">
-                    Find students with similar interests
-                  </button>
-                  <button
-                    type="button"
-                    data-jump-tab="groups"
-                    class="comm-btn-secondary justify-start">
-                    Browse PWr &amp; Wrocław groups
-                  </button>
-                  <button
-                    type="button"
-                    data-jump-tab="meetups"
-                    class="comm-btn-secondary justify-start">
-                    Join upcoming student meetups
-                  </button>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </section>
-
-        <!-- 2. DISCOVER STUDENTS -->
-        <section data-comm-panel="students" class="space-y-5" hidden>
-          <div class="comm-card p-4 flex flex-wrap items-center gap-3">
-            <input
-              id="comm-student-search"
-              type="search"
-              class="flex-1 min-w-[200px] rounded-xl border-slate-200 text-sm px-3.5 py-2"
-              placeholder="Search students by name, university, or language..." />
-            <select
-              id="comm-student-interest-filter"
-              class="rounded-xl border-slate-200 text-sm px-3 py-2">
-              <option value="">All interests</option>
-              <option value="restaurants">Restaurants</option>
-              <option value="shopping">Shopping</option>
-              <option value="nightlife">Nightlife</option>
-              <option value="sports">Sports</option>
-              <option value="student-events">Student events</option>
-              <option value="international-food">International food</option>
-              <option value="university-services">University services</option>
-              <option value="social-activities">Social activities</option>
-            </select>
-          </div>
-
-          <div id="comm-incoming-requests" class="space-y-3" hidden></div>
-          <div
-            id="comm-students-grid"
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-
-        <!-- 3. PRIVATE REAL-TIME MESSAGING -->
-        <section data-comm-panel="messages" class="space-y-4" hidden>
-          <div class="comm-chat-shell">
-            <div class="comm-chat-list">
-              <div class="p-3.5 border-b border-slate-200 bg-white">
-                <h2 class="text-sm font-bold text-[#192333]">
-                  Accepted Connections
-                </h2>
-                <p class="text-[11px] text-[#64748B]">Real-time private chat</p>
-              </div>
-              <div
-                id="comm-chat-contacts"
-                class="divide-y divide-slate-100"></div>
-            </div>
-
-            <div class="comm-chat-pane">
-              <div
-                id="comm-chat-header"
-                class="px-4 py-3 border-b border-slate-200 bg-white flex items-center justify-between">
-                <span class="text-sm font-bold text-[#192333]"
-                  >Select a connection to start chatting</span
-                >
-              </div>
-              <div id="comm-chat-messages" class="comm-chat-messages"></div>
-              <form
-                id="comm-chat-form"
-                class="p-3 border-t border-slate-200 bg-white flex items-center gap-2">
-                <input
-                  id="comm-chat-input"
-                  type="text"
-                  class="flex-1 rounded-full border-slate-200 text-sm px-4 py-2"
-                  placeholder="Write a message..."
-                  disabled />
-                <button
-                  id="comm-chat-send"
-                  type="submit"
-                  class="comm-btn-primary"
-                  disabled>
-                  Send
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4. STUDENT GROUPS -->
-        <section data-comm-panel="groups" class="space-y-5" hidden>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div id="comm-group-filters" class="flex flex-wrap gap-2"></div>
-            <button
-              id="comm-toggle-group-form"
-              type="button"
-              class="comm-btn-primary">
-              Create Group
-            </button>
-          </div>
-
-          <form id="comm-group-form" class="comm-card p-5 space-y-3" hidden>
-            <h3 class="text-base font-bold text-[#192333]">
-              Create a Student Group
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
-                id="comm-group-name"
-                type="text"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Group name (e.g., PWr International Runners)"
-                required />
-              <select
-                id="comm-group-category"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2">
-                <option value="sports">Sports</option>
-                <option value="academics">Academics</option>
-                <option value="international">International Students</option>
-                <option value="food">Food</option>
-                <option value="technology">Technology</option>
-                <option value="social">Social Activities</option>
-              </select>
-            </div>
-            <textarea
-              id="comm-group-desc"
-              rows="2"
-              class="w-full rounded-xl border-slate-200 text-sm p-3"
-              placeholder="Describe what your group is about..."
-              required></textarea>
-            <div class="flex items-center justify-between gap-3">
-              <input
-                id="comm-group-cover"
-                type="file"
-                accept="image/*"
-                class="text-xs text-[#64748B]" />
-              <button type="submit" class="comm-btn-primary">Save Group</button>
-            </div>
-          </form>
-
-          <div
-            id="comm-groups-grid"
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          <div
-            id="comm-group-discussion"
-            class="comm-card p-5 space-y-3"
-            hidden></div>
-        </section>
-
-        <!-- 5. EVENTS & MEETUPS -->
-        <section data-comm-panel="meetups" class="space-y-5" hidden>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <select
-                id="comm-meetup-category-filter"
-                class="rounded-full border-slate-200 text-xs font-bold py-2 px-4">
-                <option value="">All activity categories</option>
-                <option value="sports">Sports</option>
-                <option value="food">Food</option>
-                <option value="study">Study</option>
-                <option value="culture">Culture</option>
-                <option value="nightlife">Nightlife</option>
-                <option value="social">Social</option>
-              </select>
-              <input
-                id="comm-meetup-location-filter"
-                type="search"
-                class="rounded-full border-slate-200 text-xs py-2 px-4"
-                placeholder="Filter by Wrocław area (e.g. Grunwaldzki)" />
-            </div>
-            <button
-              id="comm-toggle-meetup-form"
-              type="button"
-              class="comm-btn-primary">
-              Create Activity
-            </button>
-          </div>
-
-          <div id="comm-meetups-budget"></div>
-
-          <form id="comm-meetup-form" class="comm-card p-5 space-y-3" hidden>
-            <h3 class="text-base font-bold text-[#192333]">
-              Host a Student Activity or Meetup
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <input
-                id="comm-meetup-title"
-                type="text"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Activity title"
-                required />
-              <select
-                id="comm-meetup-category"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2">
-                <option value="social">Social</option>
-                <option value="food">Food</option>
-                <option value="study">Study</option>
-                <option value="sports">Sports</option>
-                <option value="culture">Culture</option>
-                <option value="nightlife">Nightlife</option>
-              </select>
-              <input
-                id="comm-meetup-loc-name"
-                type="text"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Meeting spot (e.g. PWr Building C-13)"
-                required />
-              <input
-                id="comm-meetup-loc-addr"
-                type="text"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Address in Wrocław"
-                required />
-              <input
-                id="comm-meetup-date"
-                type="date"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                required />
-              <input
-                id="comm-meetup-time"
-                type="time"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                required />
-              <input
-                id="comm-meetup-limit"
-                type="number"
-                min="2"
-                max="200"
-                value="15"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Participant limit"
-                required />
-              <input
-                id="comm-meetup-cost"
-                type="number"
-                min="0"
-                max="300"
-                value="0"
-                class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Estimated cost (PLN)"
-                required />
-            </div>
-            <textarea
-              id="comm-meetup-desc"
-              rows="2"
-              class="w-full rounded-xl border-slate-200 text-sm p-3"
-              placeholder="Details for participants..."
-              required></textarea>
-            <button type="submit" class="comm-btn-primary">
-              Publish Activity
-            </button>
-          </form>
-
-          <div
-            id="comm-meetups-grid"
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </section>
-
-        <!-- 6. MY PROFILE & NOTIFICATIONS -->
-        <section data-comm-panel="profile" class="space-y-6" hidden>
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <form
-              id="comm-profile-form"
-              class="lg:col-span-7 comm-card p-6 space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <h2 class="text-lg font-bold text-[#192333]">
-                  Edit Student Profile &amp; Privacy
-                </h2>
-                <span
-                  id="comm-profile-saved"
-                  class="text-xs font-bold text-[#047857]"
-                  hidden
-                  >Profile saved</span
-                >
-              </div>
-
-              <div class="flex items-center gap-4">
-                <img
-                  id="comm-profile-avatar-preview"
-                  class="w-16 h-16 rounded-full object-cover bg-[#FDE8E8]"
-                  alt="Profile avatar"
-                  hidden />
-                <label class="comm-btn-secondary cursor-pointer">
-                  <span>Upload Avatar</span>
-                  <input
-                    id="comm-profile-avatar-file"
-                    type="file"
-                    accept="image/*"
-                    class="sr-only" />
-                </label>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  id="comm-prof-first"
-                  type="text"
-                  class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                  placeholder="First name" />
-                <input
-                  id="comm-prof-last"
-                  type="text"
-                  class="rounded-xl border-slate-200 text-sm px-3 py-2"
-                  placeholder="Last name" />
-              </div>
-              <input
-                id="comm-prof-uni"
-                type="text"
-                class="w-full rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="University" />
-              <textarea
-                id="comm-prof-bio"
-                rows="2"
-                class="w-full rounded-xl border-slate-200 text-sm p-3"
-                placeholder="Short student bio..."></textarea>
-              <input
-                id="comm-prof-langs"
-                type="text"
-                class="w-full rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Languages (comma separated, e.g. English, Polish, Spanish)" />
-              <input
-                id="comm-prof-interests"
-                type="text"
-                class="w-full rounded-xl border-slate-200 text-sm px-3 py-2"
-                placeholder="Interests (comma separated, e.g. restaurants, sports, technology)" />
-
-              <div
-                class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs font-semibold text-[#475569]">
-                <label class="flex items-center gap-2"
-                  ><input
-                    id="comm-priv-discover"
-                    type="checkbox"
-                    class="rounded text-[#AC002B]" />
-                  Show me in Discover Students</label
-                >
-                <label class="flex items-center gap-2"
-                  ><input
-                    id="comm-priv-uni"
-                    type="checkbox"
-                    class="rounded text-[#AC002B]" />
-                  Show university</label
-                >
-                <label class="flex items-center gap-2"
-                  ><input
-                    id="comm-priv-interests"
-                    type="checkbox"
-                    class="rounded text-[#AC002B]" />
-                  Show interests</label
-                >
-                <label class="flex items-center gap-2"
-                  ><input
-                    id="comm-priv-langs"
-                    type="checkbox"
-                    class="rounded text-[#AC002B]" />
-                  Show languages</label
-                >
-              </div>
-
-              <button type="submit" class="comm-btn-primary">
-                Save Profile
+        <div id="comm-create-modal" class="comm-modal-backdrop" hidden>
+          <div class="comm-modal" role="dialog" aria-modal="true" aria-labelledby="comm-modal-title">
+            <div class="flex items-center justify-between mb-3">
+              <h2 id="comm-modal-title" class="text-base font-extrabold text-[#171717] m-0">Create a post</h2>
+              <button type="button" id="comm-modal-close" class="comm-icon-btn" aria-label="Close modal">
+                <i data-lucide="x" class="w-5 h-5"></i>
               </button>
-            </form>
-
-            <div class="lg:col-span-5 space-y-4">
-              <div class="comm-card p-5 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-base font-bold text-[#192333]">
-                    Notifications
-                  </h3>
-                  <button
-                    id="comm-mark-notifs-read"
-                    type="button"
-                    class="text-xs font-bold text-[#AC002B] hover:underline">
-                    Mark all read
-                  </button>
-                </div>
-                <div id="comm-notifications-list" class="space-y-2"></div>
-              </div>
-
-              <div
-                id="comm-profile-summary"
-                class="comm-card p-5 space-y-2 text-xs text-[#475569]"></div>
             </div>
+            <form id="comm-create-form" class="space-y-3">
+              <textarea id="comm-new-post-text" rows="4" class="w-full rounded-xl border border-gray-200 p-3 text-sm" placeholder="What's happening, student?" required></textarea>
+              <div>
+                <label class="block text-xs font-bold text-[#6B7280] mb-1">Sample photo</label>
+                <select id="comm-new-post-photo" class="w-full rounded-xl border border-gray-200 p-2 text-sm">
+                  <option value="">No photo</option>
+                  <option value="https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=900&q=80">Wrocław Old Town</option>
+                  <option value="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80">University Library</option>
+                  <option value="assets/cuisines/cafes.jpg">Student Café</option>
+                  <option value="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80">Sports Pitch</option>
+                </select>
+              </div>
+              <input id="comm-new-post-location" type="text" class="w-full rounded-xl border border-gray-200 p-2 text-sm" placeholder="Optional location (e.g., Rynek, PWr Campus)" />
+              <button type="submit" class="comm-post-submit-btn w-full py-2.5">Publish Post</button>
+            </form>
           </div>
-        </section>
+        </div>
       </main>
     </div>
 
@@ -812,8 +294,9 @@
     <script src="i18n.js"></script>
     <script src="auth.js"></script>
     <script src="auth-header.js"></script>
-    <script src="community.js"></script>
-    <script src="community-messages.js"></script>
+    <script src="community-mock-data.js?v=1"></script>
+    <script src="community-redesign.js?v=2"></script>
     <script src="assistant-widget.js"></script>
   </body>
 </html>
+

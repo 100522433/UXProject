@@ -1,0 +1,594 @@
+/* ==========================================================================
+   Navi Wrocławska — Weekly Offers & Shopping List Styles
+   ========================================================================== */
+
+.wo-top-tabs {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F5F9;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.wo-top-tab {
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.wo-top-tab[aria-selected="true"] {
+  background: #B50032;
+  color: #FFFFFF;
+}
+
+/* Hero Banner */
+.wo-hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #FDF2F4;
+  border: 1px solid #FADCE3;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.wo-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wo-hero-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #B50032;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid #FADCE3;
+}
+
+.wo-hero-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #880022;
+  line-height: 1.25;
+}
+
+.wo-hero-desc {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.wo-hero-badge-icon {
+  color: #B50032;
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+/* Supermarket Filter Pills */
+.wo-supermarket-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.wo-supermarket-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.wo-chain-pill {
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.wo-chain-pill[aria-pressed="true"] {
+  background: #B50032;
+  color: #FFFFFF;
+  border-color: #B50032;
+}
+
+/* Controls Bar (Search, Category, Sort, Loyalty Toggle, Saved & List) */
+.wo-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.wo-search-input-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 180px;
+}
+
+.wo-search-input-wrap .material-symbols-outlined {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #64748B;
+  pointer-events: none;
+}
+
+.wo-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 13.5px;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.wo-select {
+  padding: 8px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.wo-toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wo-toggle-chip[aria-pressed="true"] {
+  background: #FDF2F4;
+  border-color: #B50032;
+  color: #880022;
+}
+
+.wo-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wo-action-pill:hover {
+  border-color: #B50032;
+  color: #B50032;
+}
+
+.wo-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.wo-demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Offers Grid */
+.wo-offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1023px) {
+  .wo-offers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .wo-offers-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Offer Card */
+.wo-offer-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wo-offer-card:hover {
+  border-color: #B50032;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.wo-offer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wo-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.wo-store-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: contain;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.wo-offer-badges-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wo-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: #B50032;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wo-fav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.wo-fav-btn[aria-pressed="true"] {
+  color: #B50032;
+  border-color: #FADCE3;
+  background: #FDF2F4;
+}
+
+.wo-offer-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wo-product-img {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #F8FAFC;
+  flex-shrink: 0;
+}
+
+.wo-product-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wo-product-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+.wo-product-qty {
+  font-size: 12.5px;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.wo-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.wo-ref-price {
+  font-size: 12.5px;
+  color: #64748B;
+  text-decoration: line-through;
+}
+
+.wo-disc-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: #B50032;
+}
+
+.wo-offer-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #F1F5F9;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.wo-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wo-meta-item .material-symbols-outlined {
+  font-size: 14px;
+  color: #B50032;
+}
+
+/* Offer Details Drawer */
+.wo-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 60;
+}
+
+.wo-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 460px;
+  background: #FFFFFF;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 30px rgba(15, 23, 42, 0.15);
+  overflow-y: auto;
+}
+
+.wo-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #E2E8F0;
+  position: sticky;
+  top: 0;
+  background: #FFFFFF;
+  z-index: 2;
+}
+
+.wo-drawer-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.wo-drawer-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wo-detail-img-wrap {
+  position: relative;
+  background: #F8FAFC;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.wo-detail-img {
+  max-height: 170px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.wo-detail-img-wrap .wo-discount-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 14px;
+  padding: 4px 10px;
+}
+
+.wo-detail-price-box {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-save-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: #FDE8EE;
+  color: #880022;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.wo-detail-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F1F5F9;
+  padding: 12px 0;
+}
+
+.wo-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.wo-detail-row .material-symbols-outlined {
+  font-size: 18px;
+  color: #B50032;
+  flex-shrink: 0;
+}
+
+.wo-detail-row-label {
+  width: 120px;
+  flex-shrink: 0;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.wo-detail-row-val {
+  color: #0F172A;
+  font-weight: 600;
+  flex: 1 1 auto;
+}
+
+.wo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 9999px;
+  border: 0;
+  background: #B50032;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wo-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wo-related-box {
+  background: #FDF2F4;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.wo-related-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.wo-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wo-related-card {
+  background: #FFFFFF;
+  border: 1px solid #FADCE3;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.wo-related-card img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin: 0 auto 4px;
+}

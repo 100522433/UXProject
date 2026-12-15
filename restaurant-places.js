@@ -34,10 +34,13 @@
     "primaryType",
     "primaryTypeDisplayName",
     "types",
+    "currentOpeningHours",
     "regularOpeningHours",
     "utcOffsetMinutes",
     "priceLevel",
+    "priceRange",
     "businessStatus",
+    "servesVegetarianFood",
   ];
 
   const DETAIL_FIELDS = [
@@ -47,10 +50,7 @@
     "websiteURI",
     "googleMapsURI",
     "accessibilityOptions",
-    "dineIn",
-    "takeout",
-    "delivery",
-    "servesVegetarianFood",
+    "paymentOptions",
     "reviews",
   ];
 
@@ -140,13 +140,6 @@
     { id: "halal", label: "Halal", query: "halal restaurant kebab in Wrocław" },
   ];
 
-  const DRAWER_TABS = [
-    { id: "overview", label: "Overview" },
-    { id: "menu", label: "Menu & Prices" },
-    { id: "reviews", label: "Reviews" },
-    { id: "directions", label: "Directions" },
-  ];
-
   const searchSlot = document.getElementById("restaurant-search-input-slot");
   const fallbackInput = document.getElementById("restaurant-search-fallback");
   const clearButton = document.getElementById("restaurant-search-clear");
@@ -163,15 +156,42 @@
   const studentGrid = document.getElementById(
     "restaurant-student-highlights-grid",
   );
-  const detailsPanel = document.getElementById("restaurant-selected-details");
-  const detailsBackdrop = document.getElementById("restaurant-drawer-backdrop");
-  const drawerTitle = document.getElementById("restaurant-drawer-title");
+  const mainContent = document.getElementById("restaurant-main-content");
+  const detailsPage = document.getElementById("restaurant-details-page");
+  const detailsLoading = document.getElementById("restaurant-details-loading");
+  const detailsNotFound = document.getElementById(
+    "restaurant-details-not-found",
+  );
+  const detailsErrorMessage = document.getElementById(
+    "restaurant-details-error-message",
+  );
+  const detailsContent = document.getElementById("restaurant-details-content");
   const detailsElement = document.getElementById("restaurant-place-details");
-  const directionsLink = document.getElementById("restaurant-directions");
-  const detailsClose = document.getElementById("restaurant-details-close");
+  const detailsBack = document.getElementById("restaurant-details-back");
+  const detailsTabs = document.getElementById("rest-details-tabs");
+  const detailsPhoto = document.getElementById("rest-details-photo");
+  const detailsPhotoPlaceholder = document.getElementById(
+    "rest-details-photo-placeholder",
+  );
+  const detailsPhotoAttributions = document.getElementById(
+    "rest-details-photo-attributions",
+  );
+  const detailsFavouriteButton = document.getElementById(
+    "rest-details-favorite",
+  );
+  const detailsDirections = document.getElementById("rest-details-directions");
   const mapsApiKey = String(window.GOOGLE_MAPS_API_KEY || "").trim();
 
-  if (!searchSlot || !loadingGrid || !resultsGrid || !detailsElement) {
+  if (
+    !searchSlot ||
+    !loadingGrid ||
+    !resultsGrid ||
+    !mainContent ||
+    !detailsPage ||
+    !detailsElement ||
+    !detailsTabs ||
+    !detailsBack
+  ) {
     console.error(
       "[RestaurantSearch] Required restaurant page elements are missing.",
     );
@@ -184,8 +204,11 @@
   let activeCuisineId = "";
   let activeFilterId = "all";
   let selectedPlace = null;
-  let activeDrawerTab = "overview";
+  let activeDetailsTab = "overview";
+  let activeMenuCategory = "All";
   const detailsCache = new Map();
+  let listingScrollPosition = 0;
+  let detailsOpenedFromListing = false;
   let allLoadedPlaces = [];
   let favouriteIds = loadFavourites();
   let budgetFilter = null;
@@ -211,11 +234,57 @@
     }
   }
 
+  function updateRecommendationPlaces() {
+    const recommendations = window.NaviRestaurantRecommendations;
+    if (!recommendations) {
+      console.error(
+        "[RestaurantSearch] Restaurant recommendation components are unavailable.",
+      );
+      return;
+    }
+    recommendations.setPlaces(allLoadedPlaces, {
+      distanceMeters,
+      formatDistanceLabel,
+      getDirectionsUrl,
+      appendPhotoAttribution,
+      savedPlaceIds: Array.from(favouriteIds),
+      onViewDetails(place) {
+        navigateToPlaceDetails(place);
+      },
+      onToggleFavourite(place) {
+        if (favouriteIds.has(place.id)) {
+          favouriteIds.delete(place.id);
+        } else {
+          favouriteIds.add(place.id);
+        }
+        saveFavourites();
+      },
+      onSavedChange: updateRecommendationPlaces,
+    });
+  }
+
+  function deduplicatePlacesById(places) {
+    const seen = new Set();
+    return places.filter((place) => {
+      if (!place || !isFoodEstablishment(place)) return false;
+      if (typeof place.id !== "string" || !place.id) return true;
+      if (seen.has(place.id)) return false;
+      seen.add(place.id);
+      return true;
+    });
+  }
+
   function makeEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
     if (text !== undefined) el.textContent = text;
     return el;
+  }
+
+  function renderLucideIcons(root) {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons({ root });
+    }
   }
 
   function safeUrl(raw) {
@@ -371,6 +440,9 @@
     loadingGrid.hidden = false;
     resultsGrid.replaceChildren();
     if (resultsCount) resultsCount.textContent = message;
+    if (window.NaviRestaurantRecommendations) {
+      window.NaviRestaurantRecommendations.setLoading();
+    }
 
     for (let i = 0; i < 6; i += 1) {
       const skel = makeEl("div", "discovery-card-skeleton");
@@ -384,6 +456,9 @@
     resultsGrid.replaceChildren();
     if (resultsCount)
       resultsCount.textContent = "Restaurant listings unavailable";
+    if (window.NaviRestaurantRecommendations) {
+      window.NaviRestaurantRecommendations.setError(message);
+    }
 
     const panel = makeEl(
       "div",
@@ -410,15 +485,42 @@
 
   function buildRestaurantCard(place) {
     const directionsUrl = getDirectionsUrl(place, "walking");
+    const demoData = window.NaviRestaurantCardDemoData;
+    const demoDetails =
+      demoData && typeof demoData.getDetails === "function"
+        ? demoData.getDetails(place)
+        : null;
+    if (window.NaviPlaceCard && typeof window.NaviPlaceCard.buildPlaceCard === "function") {
+      return window.NaviPlaceCard.buildPlaceCard(place, {
+        categoryFallback: "Restaurant",
+        fallbackIcon: "restaurant",
+        directionsUrl,
+        isFavourite: favouriteIds.has(place.id),
+        onToggleFavourite: (p) => {
+          if (favouriteIds.has(p.id)) {
+            favouriteIds.delete(p.id);
+            saveFavourites();
+            updateRecommendationPlaces();
+            return false;
+          }
+          favouriteIds.add(p.id);
+          saveFavourites();
+          updateRecommendationPlaces();
+          return true;
+        },
+        onViewDetails: navigateToPlaceDetails,
+        appendAttribution: appendPhotoAttribution,
+        contextType: "restaurant",
+        lazyEnrich: true,
+        demoDetails,
+      });
+    }
+
     const card = makeEl("article", "discovery-card");
-    const distKm = distanceMeters(place) / 1000;
     const dataApi = window.NaviStudentData;
     const enrichment = dataApi
       ? dataApi.getRestaurantEnrichment(place.displayName)
       : null;
-    const reasons = dataApi
-      ? dataApi.getRecommendationReasons(place, distKm)
-      : [];
 
     // 1. Photographic Top Section
     const media = makeEl("div", "discovery-card-media");
@@ -491,6 +593,7 @@
         favBtn.setAttribute("aria-label", "Remove from saved places");
       }
       saveFavourites();
+      updateRecommendationPlaces();
     });
     topBar.appendChild(favBtn);
     media.appendChild(topBar);
@@ -512,7 +615,7 @@
       place.displayName || "Unnamed restaurant",
     );
     nameBtn.type = "button";
-    nameBtn.addEventListener("click", () => void showPlaceDetails(place));
+    nameBtn.addEventListener("click", () => navigateToPlaceDetails(place));
     top.appendChild(nameBtn);
 
     const meta = makeEl("div", "discovery-card-meta");
@@ -531,17 +634,19 @@
       meta.appendChild(ratingEl);
     }
 
-    if (typeof place.isOpen === "function") {
-      const openNow = place.isOpen();
-      if (openNow === true) {
-        meta.appendChild(
-          makeEl("span", "discovery-card-status is-open", "Open now"),
-        );
-      } else if (openNow === false) {
-        meta.appendChild(
-          makeEl("span", "discovery-card-status is-closed", "Closed"),
-        );
-      }
+    const openNow =
+      place.currentOpeningHours &&
+      typeof place.currentOpeningHours.openNow === "boolean"
+        ? place.currentOpeningHours.openNow
+        : null;
+    if (openNow === true) {
+      meta.appendChild(
+        makeEl("span", "discovery-card-status is-open", "Open now"),
+      );
+    } else if (openNow === false) {
+      meta.appendChild(
+        makeEl("span", "discovery-card-status is-closed", "Closed"),
+      );
     }
 
     const priceStr = formatPrice(place.priceLevel);
@@ -582,21 +687,12 @@
         );
       }
     }
-    if (reasons.length) {
-      badges.appendChild(
-        makeEl("span", "discovery-badge is-student", "Student Recommended"),
-      );
-    }
-    if (
-      enrichment &&
-      Array.isArray(enrichment.discounts) &&
-      enrichment.discounts.length
-    ) {
+    if (demoDetails && demoDetails.offer) {
       badges.appendChild(
         makeEl(
           "span",
           "discovery-badge is-discount",
-          enrichment.discounts[0].title,
+          demoDetails.offer,
         ),
       );
     }
@@ -628,7 +724,7 @@
       "View Details",
     );
     viewBtn.type = "button";
-    viewBtn.addEventListener("click", () => void showPlaceDetails(place));
+    viewBtn.addEventListener("click", () => navigateToPlaceDetails(place));
     actions.appendChild(viewBtn);
 
     if (directionsUrl) {
@@ -655,7 +751,9 @@
 
     if (activeFilterId === "open-now") {
       filtered = filtered.filter(
-        (p) => typeof p.isOpen === "function" && p.isOpen() === true,
+        (p) =>
+          p.currentOpeningHours &&
+          p.currentOpeningHours.openNow === true,
       );
     } else if (activeFilterId === "budget") {
       filtered = filtered.filter(
@@ -697,6 +795,16 @@
           return pa - pb;
         });
       }
+    }
+
+    const prototypeDisclosure = document.getElementById(
+      "restaurant-prototype-disclosure",
+    );
+    if (prototypeDisclosure) {
+      prototypeDisclosure.hidden = !filtered.some((place) => {
+        const details = getDemoRestaurantDetails(place);
+        return Boolean(details && details.isPrototypeMode);
+      });
     }
 
     if (resultsCount) {
@@ -744,6 +852,7 @@
       resultsGrid.replaceChildren(empty);
     } else {
       resultsGrid.replaceChildren(...filtered.map(buildRestaurantCard));
+      renderLucideIcons(resultsGrid);
     }
 
     renderStudentHighlights();
@@ -767,6 +876,7 @@
 
     studentGrid.replaceChildren(...highlights.map(buildRestaurantCard));
     studentSection.hidden = false;
+    renderLucideIcons(studentGrid);
   }
 
   // --- Cuisines & Filters UI ---
@@ -872,282 +982,455 @@
     }
   }
 
-  // --- 5-Tab Restaurant Details Drawer ---
+  // --- Restaurant Details Page ---
 
-  function ensureDrawerTabsBar() {
-    let tabsBar = document.getElementById("rest-drawer-tabs");
-    if (tabsBar) return tabsBar;
-    tabsBar = makeEl("div", "rest-drawer-tabs");
-    tabsBar.id = "rest-drawer-tabs";
-    tabsBar.setAttribute("role", "tablist");
-    DRAWER_TABS.forEach((tab) => {
-      const btn = makeEl("button", "rest-drawer-tab", tab.label);
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.dataset.tab = tab.id;
-      btn.setAttribute(
-        "aria-selected",
-        tab.id === activeDrawerTab ? "true" : "false",
+  function getDemoRestaurantDetails(place) {
+    const data = window.NaviRestaurantCardDemoData;
+    return data && typeof data.getDetails === "function"
+      ? data.getDetails(place)
+      : null;
+  }
+
+  function renderDetailsHeader(place, demoDetails) {
+    const setText = (id, value) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value || "";
+    };
+    const prototypeDisclosure = document.getElementById(
+      "rest-details-prototype-disclosure",
+    );
+    if (prototypeDisclosure) {
+      prototypeDisclosure.hidden = !(
+        demoDetails && demoDetails.isPrototypeMode
       );
-      btn.addEventListener("click", () => {
-        activeDrawerTab = tab.id;
+    }
+    const category =
+      place.primaryTypeDisplayName ||
+      place.primaryType ||
+      (demoDetails && demoDetails.category) ||
+      "";
+    setText("restaurant-details-name", place.displayName || "Restaurant");
+    setText("rest-details-category", category);
+    setText(
+      "rest-details-rating",
+      typeof place.rating === "number"
+        ? `★ ${place.rating.toFixed(1)} · ${Number(place.userRatingCount || 0).toLocaleString()} Google reviews`
+        : "Google rating unavailable",
+    );
+    setText("rest-details-address", place.formattedAddress || "Address unavailable");
+
+    const distance = formatDistanceLabel(place);
+    setText("rest-details-walk", distance ? `${distance} · distance estimate` : "");
+
+    const route = demoDetails && demoDetails.transport;
+    const routeParts = [];
+    if (route && Number.isFinite(route.walkingMinutes)) {
+      routeParts.push(`${route.walkingMinutes} min walk`);
+    }
+    if (route && route.transit) {
+      const transit = route.transit;
+      const mode = transit.mode === "tram" ? "Tram" : "Bus";
+      const lines = Array.isArray(transit.lines) ? transit.lines.join(", ") : "";
+      const routeKind = transit.kind === "transfer" ? "Transfer" : "Direct";
+      routeParts.push(
+        `${routeKind} ${mode}${lines ? ` ${lines}` : ""}${transit.durationMinutes ? ` · ${transit.durationMinutes} min` : ""}`,
+      );
+    }
+    setText(
+      "rest-details-route",
+      routeParts.length ? `Route estimate · ${routeParts.join(" · ")}` : "",
+    );
+
+    const liveHours = place.currentOpeningHours;
+    const hoursText =
+      liveHours && typeof liveHours.openNow === "boolean"
+        ? liveHours.openNow
+          ? "Currently open · Google Maps"
+          : "Currently closed · Google Maps"
+        : place.regularOpeningHours &&
+            Array.isArray(place.regularOpeningHours.weekdayDescriptions) &&
+            place.regularOpeningHours.weekdayDescriptions.length
+          ? "Opening hours · Google Maps"
+          : "";
+    setText(
+      "rest-details-hours",
+      hoursText ||
+        (demoDetails && demoDetails.openingHours
+          ? `Estimated hours · ${demoDetails.openingHours.label}`
+          : "Opening status unavailable"),
+    );
+
+    const livePrice = formatPrice(place.priceLevel);
+    setText(
+      "rest-details-price",
+      livePrice
+        ? `Google price tier · ${livePrice}`
+        : demoDetails && demoDetails.averagePrice
+          ? `Average meal estimate · ${demoDetails.averagePrice}`
+          : "Price information unavailable",
+    );
+
+    if (detailsDirections) {
+      const directionsUrl = getDirectionsUrl(place, "walking");
+      detailsDirections.href = directionsUrl || "#";
+      detailsDirections.hidden = !directionsUrl;
+    }
+
+    const saved = favouriteIds.has(place.id);
+    if (detailsFavouriteButton) {
+      detailsFavouriteButton.setAttribute("aria-pressed", String(saved));
+      detailsFavouriteButton.setAttribute(
+        "aria-label",
+        saved ? "Remove saved restaurant" : "Save restaurant",
+      );
+      detailsFavouriteButton.classList.toggle("is-saved", saved);
+    }
+
+    const photo = Array.isArray(place.photos) ? place.photos[0] : null;
+    if (photo && typeof photo.getURI === "function" && detailsPhoto) {
+      detailsPhoto.hidden = false;
+      detailsPhoto.alt = `${place.displayName || "Restaurant"} on Google Maps`;
+      detailsPhoto.onerror = () => {
+        detailsPhoto.hidden = true;
+        if (detailsPhotoPlaceholder) detailsPhotoPlaceholder.hidden = false;
+        if (detailsPhotoAttributions) detailsPhotoAttributions.replaceChildren();
+      };
+      detailsPhoto.src = photo.getURI({ maxWidth: 1400, maxHeight: 800 });
+      if (detailsPhotoPlaceholder) detailsPhotoPlaceholder.hidden = true;
+      if (detailsPhotoAttributions) {
+        appendPhotoAttribution(detailsPhotoAttributions, photo);
+      }
+    } else {
+      if (detailsPhoto) {
+        detailsPhoto.removeAttribute("src");
+        detailsPhoto.hidden = true;
+      }
+      if (detailsPhotoPlaceholder) detailsPhotoPlaceholder.hidden = false;
+      if (detailsPhotoAttributions) detailsPhotoAttributions.replaceChildren();
+    }
+    renderLucideIcons(detailsPage);
+  }
+
+  function renderMenuTab(demoDetails) {
+    const wrap = makeEl("div", "rest-menu-tab");
+    const menu = demoDetails && Array.isArray(demoDetails.menu)
+      ? demoDetails.menu.filter(
+          (group) => group && Array.isArray(group.items) && group.items.length,
+        )
+      : [];
+    if (!menu.length) {
+      wrap.appendChild(
+        makeEl(
+          "p",
+          "rest-details-status",
+          "A sample menu is not available for this restaurant.",
+        ),
+      );
+      detailsElement.appendChild(wrap);
+      return;
+    }
+
+    const categories = ["All", ...menu.map((group) => group.category)];
+    const filterBar = makeEl("div", "rest-menu-filters");
+    filterBar.setAttribute("role", "group");
+    filterBar.setAttribute("aria-label", "Filter menu categories");
+    categories.forEach((category) => {
+      const button = makeEl("button", "rest-menu-filter", category);
+      button.type = "button";
+      button.setAttribute(
+        "aria-pressed",
+        String(activeMenuCategory === category),
+      );
+      button.addEventListener("click", () => {
+        activeMenuCategory = category;
         renderActiveDrawerTab();
       });
-      tabsBar.appendChild(btn);
+      filterBar.appendChild(button);
     });
-    const drawerHeader = detailsPanel.querySelector(".rest-drawer-header");
-    if (drawerHeader) drawerHeader.after(tabsBar);
-    return tabsBar;
+    wrap.appendChild(filterBar);
+
+    const grid = makeEl("div", "rest-menu-grid");
+    const groups = menu.filter(
+      (group) =>
+        activeMenuCategory === "All" || group.category === activeMenuCategory,
+    );
+    groups.forEach((group) => {
+      group.items.forEach((item) => {
+        const card = makeEl("article", "rest-menu-card");
+        const image = makeEl("img", "rest-menu-image");
+        image.src = item.image || demoDetails.imageFallback;
+        image.alt = `Illustrative photo for ${item.name}`;
+        image.loading = "lazy";
+        image.onerror = () => {
+          image.replaceWith(
+            makeEl(
+              "span",
+              "rest-menu-image-fallback",
+              "Food photo unavailable",
+            ),
+          );
+        };
+        card.appendChild(image);
+        const copy = makeEl("div", "rest-menu-card-copy");
+        copy.appendChild(makeEl("span", "rest-menu-card-category", group.category));
+        copy.appendChild(makeEl("h3", "", item.name));
+        copy.appendChild(makeEl("p", "", item.description));
+        const price = makeEl(
+          "p",
+          "rest-menu-card-price",
+          `${item.pricePln} PLN`,
+        );
+        copy.appendChild(price);
+        card.appendChild(copy);
+        grid.appendChild(card);
+      });
+    });
+    wrap.appendChild(grid);
+    detailsElement.appendChild(wrap);
+  }
+
+  function getDetailsTabs() {
+    return detailsTabs;
   }
 
   function renderActiveDrawerTab() {
     const place = selectedPlace;
     if (!place) return;
 
-    const tabsBar = ensureDrawerTabsBar();
+    const tabsBar = getDetailsTabs();
     tabsBar.querySelectorAll('[role="tab"]').forEach((btn) => {
       btn.setAttribute(
         "aria-selected",
-        btn.dataset.tab === activeDrawerTab ? "true" : "false",
+        btn.dataset.tab === activeDetailsTab ? "true" : "false",
       );
     });
+    const activeTab = tabsBar.querySelector(
+      `[data-tab="${activeDetailsTab}"]`,
+    );
+    if (activeTab) {
+      detailsElement.setAttribute("aria-labelledby", activeTab.id);
+    }
 
     detailsElement.replaceChildren();
     const dataApi = window.NaviStudentData;
-    const enrichment = dataApi
-      ? dataApi.getRestaurantEnrichment(place.displayName)
-      : null;
-    const distKm = distanceMeters(place) / 1000;
+    const demoDetails = getDemoRestaurantDetails(place);
+    renderDetailsHeader(place, demoDetails);
 
-    if (activeDrawerTab === "overview") {
-      const wrap = makeEl("div", "space-y-4 text-sm text-[#1F2937]");
-      const photo = Array.isArray(place.photos) ? place.photos[0] : null;
-      if (photo && typeof photo.getURI === "function") {
-        const img = makeEl("img", "w-full h-44 object-cover rounded-xl");
-        img.src = photo.getURI({ maxWidth: 900, maxHeight: 500 });
-        img.alt = place.displayName || "Restaurant photo";
-        wrap.appendChild(img);
-      }
-
-      if (place.editorialSummary) {
-        wrap.appendChild(
-          makeEl(
-            "p",
-            "text-sm text-[#475569] leading-relaxed",
-            place.editorialSummary,
-          ),
-        );
-      }
-
-      const reasons = dataApi
-        ? dataApi.getRecommendationReasons(place, distKm)
-        : [];
-      if (reasons.length) {
-        const recBox = makeEl(
-          "div",
-          "p-3.5 rounded-xl bg-[#FDE8E8]/60 border border-[#AC002B]/15 space-y-1.5",
-        );
-        recBox.appendChild(
-          makeEl(
-            "p",
-            "text-xs font-extrabold uppercase tracking-wider text-[#AC002B]",
-            "Why students pick this place",
-          ),
-        );
-        const ul = makeEl(
-          "ul",
-          "list-disc pl-4 space-y-1 text-xs text-[#1F2937]",
-        );
-        reasons.forEach((r) => ul.appendChild(makeEl("li", "", r)));
-        recBox.appendChild(ul);
-        wrap.appendChild(recBox);
-      }
-
-      const infoList = makeEl(
-        "div",
-        "space-y-2 rounded-xl border border-slate-200 p-3.5",
-      );
-      infoList.appendChild(
+    if (activeDetailsTab === "overview") {
+      const wrap = makeEl("div", "rest-overview-grid");
+      const description = makeEl("section", "rest-info-card rest-info-wide");
+      description.appendChild(makeEl("h2", "", "About this restaurant"));
+      description.appendChild(
         makeEl(
           "p",
-          "text-xs text-[#64748B]",
-          `Address: ${place.formattedAddress || "Unavailable"}`,
+          "",
+          place.editorialSummary ||
+            "Google Places has not provided an editorial description for this restaurant.",
         ),
       );
-      if (place.nationalPhoneNumber) {
-        infoList.appendChild(
+      if (place.editorialSummary) {
+        description.appendChild(
+          makeEl("span", "rest-data-source", "Google Places"),
+        );
+      }
+      wrap.appendChild(description);
+
+      const recommendationCard = makeEl(
+        "section",
+        "rest-info-card rest-recommendation-info-card",
+      );
+      const recommendationTitle = makeEl("h2", "", "Why we recommend it");
+      recommendationTitle.prepend(makeLucideIcon("award", "military_tech"));
+      recommendationCard.appendChild(recommendationTitle);
+      if (demoDetails && demoDetails.recommendations.length) {
+        const demoList = makeEl(
+          "ul",
+          "rest-info-list rest-recommendation-list",
+        );
+        demoDetails.recommendations.slice(0, 3).forEach((reason) => {
+          const item = makeEl("li", "rest-recommendation-item");
+          const check = makeEl("span", "navi-recommendation-check");
+          check.appendChild(makeLucideIcon("check", "check"));
+          item.appendChild(check);
+          item.appendChild(makeEl("span", "", reason));
+          demoList.appendChild(item);
+        });
+        recommendationCard.appendChild(demoList);
+      }
+      wrap.appendChild(recommendationCard);
+
+      const budgetCard = makeEl("section", "rest-info-card");
+      budgetCard.appendChild(makeEl("h2", "", "Student budget compatibility"));
+      const budget =
+        window.NaviRestaurantRecommendations &&
+        typeof window.NaviRestaurantRecommendations.getMealBudget === "function"
+          ? window.NaviRestaurantRecommendations.getMealBudget()
+          : null;
+      const priceNumbers =
+        demoDetails && demoDetails.averagePrice
+          ? String(demoDetails.averagePrice).match(/\d+(?:[.,]\d+)?/g)
+          : null;
+      if (Number.isFinite(budget) && priceNumbers && priceNumbers.length) {
+        const low = Number(priceNumbers[0].replace(",", "."));
+        const high = Number(
+          priceNumbers[priceNumbers.length - 1].replace(",", "."),
+        );
+        const comparison =
+          high <= budget
+            ? "The meal estimate is within your saved budget."
+            : low <= budget
+              ? "Some meals may fit your saved budget."
+              : "The meal estimate is above your saved budget.";
+        budgetCard.appendChild(makeEl("p", "", comparison));
+        budgetCard.appendChild(
+          makeEl("span", "rest-data-source", `Saved budget: ${budget} PLN`),
+        );
+      } else {
+        budgetCard.appendChild(
           makeEl(
             "p",
-            "text-xs text-[#64748B]",
-            `Phone: ${place.nationalPhoneNumber}`,
+            "",
+            "Add a meal budget to your food preferences to check compatibility. Current meal prices are not verified here.",
           ),
         );
       }
-      const priceText = formatPrice(place.priceLevel);
-      if (priceText) {
-        infoList.appendChild(
-          makeEl("p", "text-xs text-[#64748B]", `Price tier: ${priceText}`),
-        );
-      }
-      const webUrl = safeUrl(place.websiteURI);
-      if (webUrl) {
-        const site = makeEl(
-          "a",
-          "inline-flex items-center gap-1 text-xs font-bold text-[#AC002B] hover:underline",
-          "Visit official website",
-        );
-        site.href = webUrl;
-        site.target = "_blank";
-        site.rel = "noopener noreferrer";
-        infoList.appendChild(site);
-      }
-      wrap.appendChild(infoList);
+      wrap.appendChild(budgetCard);
 
-      const facilities = [];
-      if (place.dineIn) facilities.push("Dine-in");
-      if (place.takeout) facilities.push("Takeaway");
-      if (place.delivery) facilities.push("Delivery");
-      if (place.servesVegetarianFood) facilities.push("Vegetarian options");
+      const cuisineCard = makeEl("section", "rest-info-card");
+      cuisineCard.appendChild(makeEl("h2", "", "Cuisine"));
+      cuisineCard.appendChild(
+        makeEl(
+          "p",
+          "",
+          place.primaryTypeDisplayName ||
+            (demoDetails ? demoDetails.cuisine.replace(/([A-Z])/g, " $1") : "") ||
+            "Cuisine information unavailable.",
+        ),
+      );
+      wrap.appendChild(cuisineCard);
+
+      const listCard = (title, items, sourceLabel) => {
+        const card = makeEl("section", "rest-info-card");
+        card.appendChild(makeEl("h2", "", title));
+        if (items.length) {
+          const list = makeEl("ul", "rest-info-list");
+          items.forEach((item) => list.appendChild(makeEl("li", "", item)));
+          card.appendChild(list);
+          if (sourceLabel) card.appendChild(makeEl("span", "rest-data-source", sourceLabel));
+        } else {
+          card.appendChild(makeEl("p", "", "Information not provided by Google Places."));
+        }
+        return card;
+      };
+
+      const services = [];
+      if (place.dineIn === true) services.push("Dine-in");
+      if (place.takeout === true) services.push("Takeaway");
+      if (place.delivery === true) services.push("Delivery");
+      if (place.reservable === true) services.push("Reservations");
+      wrap.appendChild(listCard("Service options", services, "Google Places"));
+
+      const amenities = [];
+      if (place.outdoorSeating === true) amenities.push("Outdoor seating");
+      if (place.goodForChildren === true) amenities.push("Good for children");
+      if (place.restroom === true) amenities.push("Restroom");
       if (
         place.accessibilityOptions &&
-        place.accessibilityOptions.wheelchairAccessibleEntrance
+        place.accessibilityOptions.wheelchairAccessibleEntrance === true
       ) {
-        facilities.push("Step-free entrance");
+        amenities.push("Wheelchair-accessible entrance");
       }
-      if (facilities.length) {
-        const facBox = makeEl("div", "flex flex-wrap gap-1.5");
-        facilities.forEach((f) =>
-          facBox.appendChild(
-            makeEl(
-              "span",
-              "px-2.5 py-1 rounded-full bg-slate-100 text-xs font-semibold text-[#1F2937]",
-              f,
-            ),
-          ),
-        );
-        wrap.appendChild(facBox);
-      }
+      wrap.appendChild(listCard("Amenities", amenities, "Google Places"));
 
+      const dietary = [];
+      if (place.servesVegetarianFood === true) {
+        dietary.push("Google lists vegetarian food");
+      } else if (place.servesVegetarianFood === false) {
+        dietary.push("Google does not list vegetarian food");
+      }
+      wrap.appendChild(
+        listCard(
+          "Dietary information",
+          dietary,
+          dietary.length ? "Google Places · confirm ingredients with the restaurant" : "",
+        ),
+      );
+
+      const paymentOptions =
+        place.paymentOptions && typeof place.paymentOptions === "object"
+          ? Object.entries(place.paymentOptions)
+              .filter(([, available]) => available === true)
+              .map(([name]) => name.replace(/([A-Z])/g, " $1"))
+          : [];
+      wrap.appendChild(
+        listCard("Payment methods", paymentOptions, "Google Places"),
+      );
+
+      const hoursCard = makeEl("section", "rest-info-card");
+      hoursCard.appendChild(makeEl("h2", "", "Opening hours"));
       const hours =
         place.regularOpeningHours &&
         Array.isArray(place.regularOpeningHours.weekdayDescriptions)
           ? place.regularOpeningHours.weekdayDescriptions
           : [];
-      const hoursBox = makeEl(
-        "div",
-        "rounded-xl border border-slate-200 p-3.5 space-y-1",
-      );
-      hoursBox.appendChild(
-        makeEl(
-          "p",
-          "text-xs font-bold text-[#1F2937]",
-          "Opening Hours (Google Maps)",
-        ),
-      );
       if (hours.length) {
-        hours.forEach((line) =>
-          hoursBox.appendChild(makeEl("p", "text-xs text-[#64748B]", line)),
+        const list = makeEl("ul", "rest-info-list");
+        hours.forEach((line) => list.appendChild(makeEl("li", "", line)));
+        hoursCard.appendChild(list);
+        hoursCard.appendChild(makeEl("span", "rest-data-source", "Google Places"));
+      } else if (demoDetails && demoDetails.openingHours) {
+        hoursCard.appendChild(
+          makeEl("p", "", demoDetails.openingHours.label),
         );
       } else {
-        hoursBox.appendChild(
-          makeEl(
-            "p",
-            "text-xs text-[#64748B]",
-            "Opening hours unavailable from Google Places.",
-          ),
-        );
+        hoursCard.appendChild(makeEl("p", "", "Opening hours unavailable."));
       }
-      wrap.appendChild(hoursBox);
+      wrap.appendChild(hoursCard);
+
+      const contactCard = makeEl("section", "rest-info-card");
+      contactCard.appendChild(makeEl("h2", "", "Contact"));
+      if (place.nationalPhoneNumber) {
+        const phone = makeEl("a", "rest-details-inline-link", place.nationalPhoneNumber);
+        phone.href = `tel:${place.nationalPhoneNumber.replace(/[^\d+]/g, "")}`;
+        contactCard.appendChild(phone);
+      } else {
+        contactCard.appendChild(makeEl("p", "", "Phone number unavailable."));
+      }
+      const webUrl = safeUrl(place.websiteURI);
+      if (webUrl) {
+        const website = makeEl("a", "rest-details-inline-link", "Official website");
+        website.href = webUrl;
+        website.target = "_blank";
+        website.rel = "noopener noreferrer";
+        contactCard.appendChild(website);
+      } else {
+        contactCard.appendChild(makeEl("p", "", "Official website unavailable."));
+      }
+      wrap.appendChild(contactCard);
+
       detailsElement.appendChild(wrap);
       return;
     }
 
-    if (activeDrawerTab === "menu") {
-      const wrap = makeEl("div", "space-y-3");
-      if (
-        enrichment &&
-        Array.isArray(enrichment.menu) &&
-        enrichment.menu.length
-      ) {
-        wrap.appendChild(
-          makeEl(
-            "p",
-            "text-[11px] font-semibold text-[#64748B] bg-slate-100 px-3 py-1.5 rounded-lg",
-            `${dataApi.DATA_META.label} · Last updated ${dataApi.DATA_META.lastUpdated}`,
-          ),
-        );
-        enrichment.menu.forEach((item) => {
-          const card = makeEl(
-            "div",
-            "p-3.5 rounded-xl border border-slate-200 flex items-start justify-between gap-3",
-          );
-          const left = makeEl("div", "space-y-1");
-          left.appendChild(
-            makeEl("p", "text-sm font-bold text-[#1F2937]", item.name),
-          );
-          left.appendChild(
-            makeEl("p", "text-xs text-[#64748B]", item.description),
-          );
-          if (item.dietary)
-            left.appendChild(
-              makeEl(
-                "span",
-                "inline-block text-[11px] font-bold text-[#047857] bg-[#ECFDF5] px-2 py-0.5 rounded-full",
-                item.dietary,
-              ),
-            );
-          card.appendChild(left);
-          card.appendChild(
-            makeEl(
-              "span",
-              "text-sm font-extrabold text-[#AC002B] shrink-0",
-              item.price,
-            ),
-          );
-          wrap.appendChild(card);
-        });
-      } else {
-        const empty = makeEl(
-          "div",
-          "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2",
-        );
-        empty.appendChild(
-          makeEl(
-            "p",
-            "text-sm font-bold text-[#1F2937]",
-            "Verified menu & prices unavailable",
-          ),
-        );
-        empty.appendChild(
-          makeEl(
-            "p",
-            "text-xs text-[#64748B]",
-            "Google Places does not provide item-level restaurant menus. Check the restaurant website or Google Maps listing for current dishes and prices.",
-          ),
-        );
-        const webUrl = safeUrl(place.websiteURI || place.googleMapsURI);
-        if (webUrl) {
-          const link = makeEl(
-            "a",
-            "discovery-card-btn-primary mt-2",
-            "Check Official Website",
-          );
-          link.href = webUrl;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          empty.appendChild(link);
-        }
-        wrap.appendChild(empty);
-      }
-      detailsElement.appendChild(wrap);
+    if (activeDetailsTab === "menu") {
+      renderMenuTab(demoDetails);
       return;
     }
 
-    if (activeDrawerTab === "reviews") {
+    if (activeDetailsTab === "reviews") {
       const wrap = makeEl("div", "space-y-5");
 
       // Google Reviews section
       const googleSection = makeEl("div", "space-y-2.5");
+      googleSection.appendChild(
+        makeEl(
+          "p",
+          "rest-review-summary",
+          typeof place.rating === "number"
+            ? `★ ${place.rating.toFixed(1)} · ${Number(place.userRatingCount || 0).toLocaleString()} Google reviews`
+            : "Google rating and review count unavailable",
+        ),
+      );
       googleSection.appendChild(
         makeEl(
           "h4",
@@ -1170,13 +1453,56 @@
               : "Google User";
           const rating =
             typeof rev.rating === "number" ? `★ ${rev.rating.toFixed(1)}` : "";
-          item.appendChild(
-            makeEl(
-              "p",
-              "text-xs font-bold text-[#1F2937]",
-              `${author} ${rating ? `· ${rating}` : ""}`,
-            ),
+          const authorRow = makeEl("div", "rest-review-author-row");
+          const authorPhoto = safeUrl(
+            rev.authorAttribution && rev.authorAttribution.photoURI,
           );
+          if (authorPhoto) {
+            const image = makeEl("img", "rest-review-avatar");
+            image.src = authorPhoto;
+            image.alt = "";
+            image.loading = "lazy";
+            authorRow.appendChild(image);
+          } else {
+            authorRow.appendChild(
+              makeEl("span", "rest-review-avatar rest-review-avatar-fallback", author.slice(0, 1)),
+            );
+          }
+          const authorCopy = makeEl("div", "rest-review-author-copy");
+          const authorLine = makeEl(
+            "p",
+            "text-xs font-bold text-[#1F2937]",
+          );
+          const authorUrl = safeUrl(
+            rev.authorAttribution && rev.authorAttribution.uri,
+          );
+          if (authorUrl) {
+            const authorLink = makeEl("a", "rest-google-author-link", author);
+            authorLink.href = authorUrl;
+            authorLink.target = "_blank";
+            authorLink.rel = "noopener noreferrer";
+            authorLine.appendChild(authorLink);
+          } else {
+            authorLine.appendChild(document.createTextNode(author));
+          }
+          if (rating) {
+            authorLine.appendChild(document.createTextNode(` · ${rating}`));
+          }
+          authorCopy.appendChild(authorLine);
+          if (rev.publishTime) {
+            const reviewDate = new Date(rev.publishTime);
+            if (!Number.isNaN(reviewDate.getTime())) {
+              authorCopy.appendChild(
+                makeEl(
+                  "span",
+                  "rest-review-date",
+                  reviewDate.toLocaleDateString(),
+                ),
+              );
+            }
+          }
+          authorRow.appendChild(authorCopy);
+          item.appendChild(authorRow);
           if (rev.text)
             item.appendChild(
               makeEl("p", "text-xs text-[#475569] leading-relaxed", rev.text),
@@ -1203,7 +1529,7 @@
         makeEl(
           "h4",
           "text-xs font-extrabold uppercase tracking-wider text-[#AC002B]",
-          "PWr Student Reviews",
+          "PWr Student Feedback",
         ),
       );
       const summary = dataApi ? dataApi.computeStudentSummary(place.id) : null;
@@ -1246,17 +1572,60 @@
       const sReviews = dataApi ? dataApi.getStudentReviews(place.id) : [];
       if (sReviews.length) {
         sReviews.forEach((r) => {
-          const card = makeEl(
-            "div",
-            "p-3 rounded-xl border border-slate-200 space-y-1",
-          );
-          card.appendChild(
+          const card = makeEl("article", "rest-student-review-card");
+          const authorRow = makeEl("div", "rest-review-author-row");
+          const rawPhotoUrl = r.photoURL || r.profilePhoto;
+          const photoUrl =
+            safeUrl(rawPhotoUrl) ||
+            (/^(?:\.\/|assets\/)/i.test(String(rawPhotoUrl || ""))
+              ? String(rawPhotoUrl)
+              : "");
+          if (photoUrl) {
+            const image = makeEl("img", "rest-review-avatar");
+            image.src = photoUrl;
+            image.alt = "";
+            image.loading = "lazy";
+            authorRow.appendChild(image);
+          } else {
+            authorRow.appendChild(
+              makeEl(
+                "span",
+                "rest-review-avatar rest-review-avatar-fallback",
+                String(r.author || "P").slice(0, 1),
+              ),
+            );
+          }
+          const authorCopy = makeEl("div", "rest-review-author-copy");
+          authorCopy.appendChild(
             makeEl(
               "p",
               "text-xs font-bold text-[#1F2937]",
               `${r.author} · Overall ${r.overall}/5`,
             ),
           );
+          if (r.isMock) {
+            authorCopy.appendChild(
+              makeEl(
+                "span",
+                "rest-review-demo-label",
+                "Mock student review · Demonstration",
+              ),
+            );
+          }
+          if (r.createdAt) {
+            const reviewDate = new Date(r.createdAt);
+            if (!Number.isNaN(reviewDate.getTime())) {
+              authorCopy.appendChild(
+                makeEl(
+                  "span",
+                  "rest-review-date",
+                  reviewDate.toLocaleDateString(),
+                ),
+              );
+            }
+          }
+          authorRow.appendChild(authorCopy);
+          card.appendChild(authorRow);
           if (r.comment)
             card.appendChild(makeEl("p", "text-xs text-[#475569]", r.comment));
           studentSectionBox.appendChild(card);
@@ -1351,162 +1720,54 @@
       return;
     }
 
-    if (activeDrawerTab === "discounts") {
-      const wrap = makeEl("div", "space-y-3");
-      if (
-        enrichment &&
-        Array.isArray(enrichment.discounts) &&
-        enrichment.discounts.length
-      ) {
-        enrichment.discounts.forEach((d) => {
-          const card = makeEl(
-            "div",
-            "p-4 rounded-xl border border-[#AC002B]/20 bg-[#FDE8E8]/40 space-y-1.5",
-          );
-          card.appendChild(
-            makeEl("p", "text-sm font-bold text-[#AC002B]", d.title),
-          );
-          card.appendChild(
-            makeEl("p", "text-xs text-[#1F2937]", d.description),
-          );
+    if (activeDetailsTab === "offers") {
+      const wrap = makeEl("div", "rest-offers-grid");
+      const offers = demoDetails ? demoDetails.offers : [];
+
+      if (offers.length) {
+        offers.forEach((offer) => {
+          const card = makeEl("article", "rest-offer-card");
+          card.appendChild(makeEl("h2", "", offer));
           card.appendChild(
             makeEl(
               "p",
-              "text-xs text-[#64748B]",
-              `Eligibility: ${d.eligibility} · Valid: ${d.expires}`,
-            ),
-          );
-          card.appendChild(
-            makeEl(
-              "p",
-              "text-xs font-semibold text-[#1F2937]",
-              `How to redeem: ${d.howToRedeem}`,
+              "",
+              "Check availability and terms directly with the restaurant.",
             ),
           );
           wrap.appendChild(card);
         });
       } else {
-        const empty = makeEl(
-          "div",
-          "p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2",
-        );
-        empty.appendChild(
+        wrap.appendChild(
           makeEl(
             "p",
-            "text-sm font-bold text-[#1F2937]",
-            "No verified student discount on record",
+            "rest-details-status",
+            "No confirmed student offers are currently listed.",
           ),
         );
-        empty.appendChild(
-          makeEl(
-            "p",
-            "text-xs text-[#64748B]",
-            "Ask at the counter with your PWr Legitymacja or browse verified offers in Student Deals.",
-          ),
-        );
-        const dealsLink = makeEl(
-          "a",
-          "discovery-card-btn-primary mt-1",
-          "Browse Student Deals",
-        );
-        dealsLink.href = "deals%20screen.html";
-        empty.appendChild(dealsLink);
-        wrap.appendChild(empty);
       }
       detailsElement.appendChild(wrap);
       return;
-    }
-
-    if (activeDrawerTab === "directions") {
-      const wrap = makeEl("div", "space-y-3");
-      const distLabel = formatDistanceLabel(place);
-      if (distLabel) {
-        wrap.appendChild(
-          makeEl("p", "text-sm font-bold text-[#1F2937]", distLabel),
-        );
-      }
-      wrap.appendChild(
-        makeEl(
-          "p",
-          "text-xs text-[#64748B]",
-          place.formattedAddress || "Wrocław, Poland",
-        ),
-      );
-
-      const modes = [
-        {
-          mode: "walking",
-          label: "Walking Directions",
-          icon: "directions_walk",
-        },
-        {
-          mode: "transit",
-          label: "Public Transit (MPK Tram / Bus)",
-          icon: "directions_transit",
-        },
-        { mode: "bicycling", label: "Cycling Route", icon: "directions_bike" },
-        {
-          mode: "driving",
-          label: "Driving Directions",
-          icon: "directions_car",
-        },
-      ];
-      modes.forEach((m) => {
-        const a = makeEl(
-          "a",
-          "flex items-center justify-between p-3.5 rounded-xl border border-slate-200 hover:bg-[#FDE8E8] hover:border-[#AC002B]/30 no-underline text-[#1F2937] transition-colors",
-        );
-        a.href = getDirectionsUrl(place, m.mode);
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        const left = makeEl(
-          "span",
-          "flex items-center gap-2.5 text-sm font-bold",
-        );
-        left.appendChild(
-          makeEl(
-            "span",
-            "material-symbols-outlined text-[20px] text-[#AC002B]",
-            m.icon,
-          ),
-        );
-        left.appendChild(document.createTextNode(m.label));
-        a.appendChild(left);
-        a.appendChild(
-          makeEl(
-            "span",
-            "material-symbols-outlined text-[18px] text-[#64748B]",
-            "north_east",
-          ),
-        );
-        wrap.appendChild(a);
-      });
-      detailsElement.appendChild(wrap);
     }
   }
 
   async function showPlaceDetails(place) {
     if (!place || !place.id) return;
     selectedPlace = detailsCache.get(place.id) || place;
-    activeDrawerTab = "overview";
-    if (drawerTitle)
-      drawerTitle.textContent =
-        selectedPlace.displayName || "Restaurant details";
-    if (detailsBackdrop) detailsBackdrop.hidden = false;
-    detailsPanel.hidden = false;
-    document.body.style.overflow = "hidden";
-
-    const dirUrl = getDirectionsUrl(selectedPlace, "walking");
-    if (directionsLink) {
-      if (dirUrl) {
-        directionsLink.href = dirUrl;
-        directionsLink.hidden = false;
-      } else {
-        directionsLink.hidden = true;
-      }
+    activeDetailsTab = "overview";
+    activeMenuCategory = "All";
+    mainContent.dataset.view = "details";
+    detailsPage.hidden = false;
+    detailsLoading.hidden = Boolean(selectedPlace.displayName);
+    detailsContent.hidden = !selectedPlace.displayName;
+    detailsNotFound.hidden = true;
+    const warning = document.getElementById("rest-details-data-warning");
+    if (warning) {
+      warning.hidden = true;
+      warning.textContent = "";
     }
-
     renderActiveDrawerTab();
+    window.scrollTo(0, 0);
 
     if (
       !detailsCache.has(place.id) &&
@@ -1522,19 +1783,89 @@
         detailsCache.set(place.id, target);
         if (selectedPlace && selectedPlace.id === place.id) {
           selectedPlace = target;
+          detailsLoading.hidden = true;
+          detailsContent.hidden = !target.displayName;
+          if (!target.displayName) {
+            detailsNotFound.hidden = false;
+            if (detailsErrorMessage) {
+              detailsErrorMessage.textContent =
+                "Google Places did not return this restaurant.";
+            }
+          }
           renderActiveDrawerTab();
         }
       } catch (error) {
         logPlacesError("Extended restaurant details", error);
+        if (selectedPlace && selectedPlace.id === place.id) {
+          detailsLoading.hidden = true;
+          if (selectedPlace.displayName) {
+            detailsContent.hidden = false;
+            const warning = document.getElementById(
+              "rest-details-data-warning",
+            );
+            if (warning) {
+              warning.textContent =
+                "Some live details could not be refreshed. Showing the information already available.";
+              warning.hidden = false;
+            }
+            renderActiveDrawerTab();
+          } else {
+            detailsContent.hidden = true;
+            detailsNotFound.hidden = false;
+            if (detailsErrorMessage) {
+              detailsErrorMessage.textContent =
+                "Google Places could not find or load this restaurant.";
+            }
+          }
+        }
       }
     }
   }
 
-  function closePlaceDetails() {
-    detailsPanel.hidden = true;
-    if (detailsBackdrop) detailsBackdrop.hidden = true;
-    document.body.style.overflow = "";
+  function navigateToPlaceDetails(place) {
+    if (!place || !place.id) return;
+    if (mainContent.dataset.view !== "details") {
+      listingScrollPosition = window.scrollY;
+      detailsOpenedFromListing = true;
+      const url = new URL(window.location.href);
+      url.searchParams.set("restaurant", place.id);
+      window.history.pushState(
+        { ...(window.history.state || {}), naviRestaurantDetails: true },
+        "",
+        url,
+      );
+    }
+    void showPlaceDetails(place);
+  }
+
+  async function loadRestaurantFromUrl(placeId) {
+    if (!placeId || !placesLibrary || typeof placesLibrary.Place !== "function") {
+      return;
+    }
+    const place =
+      allLoadedPlaces.find((candidate) => candidate.id === placeId) ||
+      detailsCache.get(placeId) ||
+      new placesLibrary.Place({ id: placeId });
+    await showPlaceDetails(place);
+  }
+
+  function returnToRestaurantList() {
+    if (detailsOpenedFromListing) {
+      window.history.back();
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete("restaurant");
+    window.history.replaceState(window.history.state, "", url);
+    leaveRestaurantDetails();
+  }
+
+  function leaveRestaurantDetails() {
+    mainContent.dataset.view = "listing";
+    detailsPage.hidden = true;
     selectedPlace = null;
+    detailsOpenedFromListing = false;
+    window.scrollTo(0, listingScrollPosition);
   }
 
   // --- Google Places API Searches ---
@@ -1556,9 +1887,10 @@
         rankPreference: "POPULARITY",
       });
 
-      allLoadedPlaces = (Array.isArray(places) ? places : []).filter(
-        isFoodEstablishment,
+      allLoadedPlaces = deduplicatePlacesById(
+        Array.isArray(places) ? places : [],
       );
+      updateRecommendationPlaces();
       applyCurrentFilterAndRender();
     } catch (error) {
       logPlacesError("Nearby restaurant search", error);
@@ -1591,9 +1923,10 @@
         maxResultCount: RESULT_LIMIT,
       });
 
-      allLoadedPlaces = (Array.isArray(places) ? places : []).filter(
-        isFoodEstablishment,
+      allLoadedPlaces = deduplicatePlacesById(
+        Array.isArray(places) ? places : [],
       );
+      updateRecommendationPlaces();
       applyCurrentFilterAndRender();
     } catch (error) {
       logPlacesError("Restaurant text search", error);
@@ -1679,16 +2012,50 @@
 
   // --- Event Listeners & Bootstrap ---
 
-  if (detailsClose) detailsClose.addEventListener("click", closePlaceDetails);
-  if (detailsBackdrop)
-    detailsBackdrop.addEventListener("click", closePlaceDetails);
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !detailsPanel.hidden) closePlaceDetails();
+  detailsBack.addEventListener("click", returnToRestaurantList);
+  detailsTabs.addEventListener("click", (event) => {
+    const tab = event.target.closest("[data-tab]");
+    if (!tab || !detailsTabs.contains(tab)) return;
+    activeDetailsTab = tab.dataset.tab;
+    renderActiveDrawerTab();
+  });
+  if (detailsFavouriteButton) {
+    detailsFavouriteButton.addEventListener("click", () => {
+      if (!selectedPlace || !selectedPlace.id) return;
+      if (favouriteIds.has(selectedPlace.id)) {
+        favouriteIds.delete(selectedPlace.id);
+      } else {
+        favouriteIds.add(selectedPlace.id);
+      }
+      saveFavourites();
+      renderDetailsHeader(
+        selectedPlace,
+        getDemoRestaurantDetails(selectedPlace),
+      );
+      updateRecommendationPlaces();
+    });
+  }
+
+  window.addEventListener("popstate", () => {
+    const placeId = new URLSearchParams(window.location.search).get("restaurant");
+    if (placeId && placesLibrary) {
+      detailsOpenedFromListing = Boolean(
+        window.history.state && window.history.state.naviRestaurantDetails,
+      );
+      void loadRestaurantFromUrl(placeId);
+    } else if (mainContent.dataset.view === "details") {
+      leaveRestaurantDetails();
+    }
+  });
+
+  window.addEventListener("navi-restaurant-profile-loaded", () => {
+    if (allLoadedPlaces.length) applyCurrentFilterAndRender();
+    if (selectedPlace) renderActiveDrawerTab();
   });
 
   window.addEventListener("navi-restaurant-select", (event) => {
     const place = event.detail && event.detail.place;
-    if (place && place.id) void showPlaceDetails(place);
+    if (place && place.id) navigateToPlaceDetails(place);
   });
 
   window.addEventListener("navi-maps-auth-failure", () => {
@@ -1726,6 +2093,15 @@
         await startTextSearch(initialQuery);
       } else {
         await startNearbySearch();
+      }
+      const initialPlaceId = new URLSearchParams(
+        window.location.search,
+      ).get("restaurant");
+      if (initialPlaceId) {
+        detailsOpenedFromListing = Boolean(
+          window.history.state && window.history.state.naviRestaurantDetails,
+        );
+        await loadRestaurantFromUrl(initialPlaceId);
       }
     } catch (error) {
       logPlacesError("Places initialization", error);

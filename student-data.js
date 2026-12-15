@@ -103,6 +103,84 @@
     }
   ];
 
+  // Manual supermarket recommendations. Add store-specific recommendations
+  // to SUPERMARKET_RECOMMENDATIONS before the fallback entries, or update
+  // the category arrays below. Recommendations are prototype content until
+  // an offer or store claim is verified.
+  const SUPERMARKET_RECOMMENDATIONS = [
+    {
+      match: ['biedronka', 'lidl', 'aldi', 'netto'],
+      recommendations: [
+        'Affordable groceries for your weekly student budget.',
+        'Great selection of everyday cooking essentials.',
+        'Save more with weekly promotions and loyalty programs.'
+      ]
+    },
+    {
+      match: ['żabka', 'zabka'],
+      recommendations: [
+        'Perfect for quick shopping between lectures.',
+        'Convenient for purchasing snacks and daily essentials.',
+        'Great for last-minute grocery shopping.'
+      ]
+    },
+    {
+      match: ['african', 'indian', 'asian', 'international'],
+      recommendations: [
+        'Find familiar ingredients from your home country.',
+        'Discover authentic international spices and food products.',
+        'Perfect for preparing traditional meals away from home.'
+      ]
+    }
+  ];
+  const SUPERMARKET_RECOMMENDATIONS_FALLBACK = [
+    'Find everything you need for your weekly shopping in one place.',
+    'Great selection of fresh produce and household essentials.',
+    'Discover weekly discounts on everyday products.'
+  ];
+  const SHOPPING_CATEGORY_RECOMMENDATIONS = [
+    {
+      match: ['shopping_mall', 'pasaz', 'pasaż', 'wroclavia', 'galeria', 'renoma', 'sky tower'],
+      recommendations: [
+        'Explore multiple shops and restaurants in one location.',
+        'Discover seasonal sales and available student discounts.',
+        'Great for weekend shopping and meeting friends.'
+      ]
+    },
+    {
+      match: ['clothing_store', 'clothes', 'fashion', 'apparel', 'tk maxx', 'tkmaxx', 'shoes'],
+      recommendations: [
+        'Discover stylish clothing that suits your student budget.',
+        'Explore seasonal sales and fashion promotions.',
+        'Find outfits for university, interviews and special occasions.'
+      ]
+    },
+    {
+      match: ['electronics_store', 'electronics', 'computer', 'hardware_store'],
+      recommendations: [
+        'Find useful technology for your university studies.',
+        'Explore laptops, headphones and everyday accessories.',
+        'Discover available discounts on selected electronics.'
+      ]
+    },
+    {
+      match: ['beauty_salon', 'cosmetics', 'beauty', 'drugstore', 'pharmacy'],
+      recommendations: [
+        'Discover everyday personal care essentials.',
+        'Explore skincare and beauty products.',
+        'Save more with available loyalty promotions.'
+      ]
+    },
+    {
+      match: ['home_goods_store', 'furniture_store', 'household', 'home'],
+      recommendations: [
+        'Find useful essentials for your student accommodation.',
+        'Discover practical products for organizing your room.',
+        'Great for purchasing kitchen and household accessories.'
+      ]
+    }
+  ];
+
   const MALL_REFERENCE = [
     {
       match: ['pasaż grunwaldzki', 'pasaz grunwaldzki'],
@@ -296,10 +374,92 @@
     }
   }
 
+  // Demo student identities reused from the Community page. These reviews are
+  // illustrative only and are labelled as mock content in the restaurant UI.
+  const MOCK_STUDENT_PROFILES = [
+    {
+      author: 'Alex M.',
+      profilePhoto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
+    },
+    {
+      author: 'Julia K.',
+      profilePhoto: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80',
+    },
+    {
+      author: 'Daniel A.',
+      profilePhoto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
+    },
+    {
+      author: 'Sofia L.',
+      profilePhoto: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=160&q=80',
+    },
+    {
+      author: 'Erika N.',
+      profilePhoto: 'assets/profiles/profile-01.jfif',
+    },
+    {
+      author: 'Priya D.',
+      profilePhoto: 'assets/profiles/profile-02.jfif',
+    },
+  ];
+
+  const MOCK_RESTAURANT_REVIEWS = [
+    'The student lunch was reasonably priced and the service was quick between lectures.',
+    'Good atmosphere for a relaxed meal or coffee with classmates.',
+    'Convenient location, friendly staff, and a solid choice for a study break.',
+    'A comfortable spot to meet friends after class. The portion sizes felt good value.',
+    'Easy to find near campus and useful for a quick meal before the next lecture.',
+  ];
+
+  function hashPlaceId(placeId) {
+    let hash = 0;
+    String(placeId || '').split('').forEach((char) => {
+      hash = ((hash * 31) + char.charCodeAt(0)) >>> 0;
+    });
+    return hash;
+  }
+
+  function getMockStudentReviews(placeId) {
+    const hash = hashPlaceId(placeId);
+    const firstProfile = MOCK_STUDENT_PROFILES[hash % MOCK_STUDENT_PROFILES.length];
+    const secondProfile = MOCK_STUDENT_PROFILES[(hash + 2) % MOCK_STUDENT_PROFILES.length];
+    const firstText = MOCK_RESTAURANT_REVIEWS[hash % MOCK_RESTAURANT_REVIEWS.length];
+    const secondText = MOCK_RESTAURANT_REVIEWS[(hash + 3) % MOCK_RESTAURANT_REVIEWS.length];
+    return [
+      {
+        id: `mock_${String(placeId || 'restaurant')}_1`,
+        author: firstProfile.author,
+        profilePhoto: firstProfile.profilePhoto,
+        overall: 5 - (hash % 2),
+        affordability: 4 + (hash % 2),
+        quality: 4 + ((hash + 1) % 2),
+        accessibility: 4,
+        englishFriendly: 5 - ((hash + 1) % 2),
+        comment: firstText,
+        createdAt: '2026-11-28T12:00:00.000Z',
+        isMock: true,
+      },
+      {
+        id: `mock_${String(placeId || 'restaurant')}_2`,
+        author: secondProfile.author,
+        profilePhoto: secondProfile.profilePhoto,
+        overall: 4,
+        affordability: 4,
+        quality: 4 + ((hash + 1) % 2),
+        accessibility: 4,
+        englishFriendly: 4,
+        comment: secondText,
+        createdAt: '2026-11-24T12:00:00.000Z',
+        isMock: true,
+      },
+    ];
+  }
+
   function getStudentReviews(placeId) {
     if (!placeId) return [];
     const map = loadAllReviewsMap();
-    return Array.isArray(map[placeId]) ? map[placeId] : [];
+    const stored = Array.isArray(map[placeId]) ? map[placeId] : [];
+    return [...stored, ...getMockStudentReviews(placeId)];
   }
 
   async function addStudentReview(placeId, review) {
@@ -357,32 +517,6 @@
     };
   }
 
-  // Derive recommendation reasons strictly from actual Google Places + Student Review data
-  function getRecommendationReasons(place, distanceKm) {
-    const reasons = [];
-    if (typeof place.rating === 'number' && place.rating >= 4.5 && (place.userRatingCount || 0) >= 50) {
-      reasons.push(`Highly rated on Google (${place.rating.toFixed(1)}★ from ${place.userRatingCount.toLocaleString()} reviews)`);
-    }
-    if (place.priceLevel === 'PRICE_LEVEL_INEXPENSIVE' || place.priceLevel === 'PRICE_LEVEL_FREE') {
-      reasons.push('Budget-friendly price tier reported by Google Maps');
-    }
-    if (Number.isFinite(distanceKm) && distanceKm <= 1.0) {
-      reasons.push(`Easy walk from PWr campus (${Math.round(distanceKm * 1000)} m)`);
-    }
-    if (place.accessibilityOptions && place.accessibilityOptions.wheelchairAccessibleEntrance) {
-      reasons.push('Step-free wheelchair-accessible entrance');
-    }
-
-    const summary = computeStudentSummary(place.id);
-    if (summary) {
-      if (summary.affordability >= 4) reasons.push(`Student-verified affordability (${summary.affordability.toFixed(1)}/5)`);
-      if (summary.englishFriendly >= 4) reasons.push(`English-friendly service (${summary.englishFriendly.toFixed(1)}/5)`);
-      if (summary.overall >= 4.2) reasons.push(`Recommended by ${summary.count} PWr student review${summary.count === 1 ? '' : 's'}`);
-    }
-
-    return reasons;
-  }
-
   function matchByName(list, name) {
     const lower = String(name || '').toLowerCase();
     return list.find((item) => item.match.some((kw) => lower.includes(kw))) || null;
@@ -395,10 +529,31 @@
     STUDENT_DEALS,
     getRestaurantEnrichment: (placeName) => matchByName(RESTAURANT_REFERENCE, placeName),
     getSupermarketEnrichment: (placeName) => matchByName(SUPERMARKET_CHAINS, placeName),
+    getSupermarketRecommendations: (placeOrName) => {
+      const place = placeOrName && typeof placeOrName === 'object'
+        ? placeOrName
+        : { displayName: String(placeOrName || '') };
+      const searchText = [
+        place.displayName,
+        place.primaryTypeDisplayName,
+        place.primaryType,
+        ...(Array.isArray(place.types) ? place.types : [])
+      ].filter(Boolean).join(' ').toLowerCase();
+      const supermarketMatch = SUPERMARKET_RECOMMENDATIONS.find((item) =>
+        item.match.some((keyword) => searchText.includes(keyword))
+      );
+      if (supermarketMatch) return supermarketMatch.recommendations;
+      const categoryMatch = SHOPPING_CATEGORY_RECOMMENDATIONS.find((item) =>
+        item.match.some((keyword) => searchText.includes(keyword))
+      );
+      return (
+        (categoryMatch && categoryMatch.recommendations) ||
+        SUPERMARKET_RECOMMENDATIONS_FALLBACK
+      );
+    },
     getMallEnrichment: (placeName) => matchByName(MALL_REFERENCE, placeName),
     getStudentReviews,
     addStudentReview,
-    computeStudentSummary,
-    getRecommendationReasons
+    computeStudentSummary
   });
 })(window);

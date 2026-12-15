@@ -384,3 +384,556 @@
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Redesigned Place Card Extensions (Navi Wrocławska)
+   ========================================================================== */
+.navi-place-card .discovery-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  padding: 16px;
+  gap: 14px;
+}
+
+.navi-card-content-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.navi-card-address-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.navi-card-inline-icon {
+  font-size: 16px;
+  line-height: 1.2;
+  color: #AC002B;
+  flex-shrink: 0;
+}
+
+.navi-card-address-text {
+  overflow-wrap: anywhere;
+}
+
+.navi-card-hours-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 10px;
+  background: #FFF8F9;
+  border: 1px solid #FCE7EC;
+  border-radius: 10px;
+}
+
+.navi-card-info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.navi-status-open {
+  color: #15803D;
+}
+
+.navi-status-closed {
+  color: #B91C1C;
+}
+
+.navi-status-unknown {
+  color: #64748B;
+}
+
+.navi-price-available {
+  color: #1F2937;
+}
+
+.navi-price-unavailable {
+  color: #64748B;
+  font-weight: 500;
+}
+
+.navi-card-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.navi-card-feature-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navi-card-feature-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.navi-card-feature-icon {
+  font-size: 15px;
+  color: #AC002B;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+.navi-card-feature-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.navi-card-feature-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.navi-card-feature-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #FDE8EE;
+  color: #880022;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.navi-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.navi-card-attribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: #94A3B8;
+  line-height: 1.3;
+}
+
+.navi-card-attribution a {
+  color: #64748B;
+  text-decoration: underline;
+}
+
+.navi-card-google-attr {
+  font-weight: 600;
+}
+
+.navi-page-prototype-disclosure {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f7f7f8;
+  color: #4b5563;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.navi-page-prototype-disclosure[hidden] {
+  display: none !important;
+}
+
+.navi-page-prototype-disclosure .material-symbols-outlined {
+  flex: 0 0 auto;
+  color: #b50036;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.navi-supermarket-card {
+  height: 100%;
+  border-color: #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.navi-supermarket-card .discovery-card-media {
+  height: 210px;
+  aspect-ratio: auto;
+}
+
+.navi-supermarket-card .discovery-card-body {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  color: #171717;
+}
+
+.navi-supermarket-card .navi-card-content-top {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.navi-supermarket-card .discovery-card-title {
+  color: #171717;
+  font-size: 1.03rem;
+  font-weight: 800;
+}
+
+.navi-supermarket-card .navi-supermarket-rating .discovery-card-rating {
+  color: #171717;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.navi-supermarket-card .navi-supermarket-rating .material-symbols-outlined {
+  color: #f59e0b;
+  font-size: 1.1rem;
+  font-variation-settings: "FILL" 1;
+}
+
+.navi-supermarket-card .navi-restaurant-transport {
+  padding: 0.65rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-item > .navi-restaurant-icon,
+.navi-supermarket-card .navi-restaurant-info-heading .navi-restaurant-icon {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: #b50036;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-copy strong {
+  color: #171717;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-copy span,
+.navi-supermarket-card .navi-restaurant-transport-copy small {
+  overflow-wrap: anywhere;
+  color: #6b7280;
+  font-size: 0.7rem;
+  line-height: 1.35;
+}
+
+.navi-supermarket-card .navi-restaurant-transport-divider {
+  width: 1px;
+  height: 100%;
+  min-height: 2.8rem;
+  background: #e5e7eb;
+}
+
+.navi-supermarket-card .navi-restaurant-info-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.navi-supermarket-card .navi-restaurant-info-row.basket-unavailable {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.navi-supermarket-card .navi-restaurant-info-box {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: #f7f7f8;
+}
+
+.navi-supermarket-card .navi-restaurant-info-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #171717;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.navi-supermarket-card .navi-restaurant-open-status,
+.navi-supermarket-card .navi-restaurant-average-price {
+  width: fit-content;
+  color: #171717;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.navi-supermarket-card .navi-restaurant-open-status.is-open {
+  color: #15803d;
+}
+
+.navi-supermarket-card .navi-restaurant-open-status.is-closed {
+  padding: 0.12rem 0.5rem;
+  border-radius: 9999px;
+  background: #fbe9ed;
+  color: #b50036;
+}
+
+.navi-supermarket-card .navi-restaurant-open-status.is-unknown,
+.navi-supermarket-card .navi-restaurant-info-detail {
+  color: #6b7280;
+}
+
+.navi-supermarket-card .navi-restaurant-info-detail {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.navi-supermarket-card .navi-supermarket-basket {
+  background: #fdecef;
+}
+
+.navi-supermarket-card .navi-supermarket-basket .navi-restaurant-average-price {
+  color: #171717;
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.navi-supermarket-card .navi-restaurant-recommendation-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(181, 0, 54, 0.45);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.navi-supermarket-card .navi-restaurant-recommendation-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #b50036;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.navi-supermarket-card .navi-restaurant-recommendation-heading .navi-restaurant-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #b50036;
+}
+
+.navi-supermarket-card .navi-restaurant-recommendations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navi-supermarket-card .navi-restaurant-recommendations li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: #171717;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.navi-supermarket-card .navi-recommendation-check {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #b50036;
+  color: #ffffff;
+}
+
+.navi-supermarket-card .navi-recommendation-check svg,
+.navi-supermarket-card .navi-recommendation-check .material-symbols-outlined {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: #ffffff;
+  font-size: 0.75rem;
+}
+
+.navi-supermarket-card .navi-restaurant-offer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 5.2rem;
+  padding: 0.8rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #b50036;
+  color: #ffffff;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-icon-column {
+  display: grid;
+  place-items: center;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-icon-column .navi-restaurant-icon {
+  width: 1.45rem;
+  height: 1.45rem;
+  color: #ffffff;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-divider {
+  width: 1px;
+  height: 3rem;
+  background: rgb(255 255 255 / 62%);
+}
+
+.navi-supermarket-card .navi-restaurant-offer-content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-right: 1.3rem;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-content > strong {
+  display: block;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-text {
+  margin: 0.2rem 0 0;
+  color: #ffffff;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-text strong {
+  color: #ffffff;
+  font-weight: 850;
+}
+
+.navi-supermarket-card .navi-restaurant-offer-decoration {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  transform: translateY(-50%);
+  color: rgb(255 255 255 / 18%);
+  stroke-width: 1.5;
+}
+
+.navi-supermarket-card .navi-card-bottom {
+  margin-top: auto;
+}
+
+.navi-supermarket-card .navi-supermarket-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.navi-supermarket-card .navi-supermarket-details-button,
+.navi-supermarket-card .navi-supermarket-directions-button {
+  display: inline-flex;
+  min-width: 0;
+  height: 46px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.25rem;
+  border: 1px solid #b50036;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+}
+
+.navi-supermarket-card .navi-supermarket-details-button {
+  background: #ffffff;
+  color: #b50036;
+}
+
+.navi-supermarket-card .navi-supermarket-directions-button {
+  background: #b50036;
+  color: #ffffff;
+}
+
+.navi-supermarket-card .navi-supermarket-details-button .navi-restaurant-icon,
+.navi-supermarket-card .navi-supermarket-directions-button .navi-restaurant-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: currentColor;
+}
+
+@media (max-width: 420px) {
+  .navi-supermarket-card .navi-restaurant-transport-columns {
+    gap: 0.3rem;
+  }
+
+  .navi-supermarket-card .navi-restaurant-transport-item {
+    gap: 0.3rem;
+    padding: 0.15rem;
+  }
+
+  .navi-supermarket-card .navi-restaurant-transport-copy strong {
+    font-size: 0.74rem;
+  }
+}

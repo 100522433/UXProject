@@ -14,9 +14,9 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="discovery-cards.css" rel="stylesheet" />
+    <link href="discovery-cards.css?v=4" rel="stylesheet" />
     <link href="budget-filter.css" rel="stylesheet" />
-    <link href="restaurant.css?v=2" rel="stylesheet" />
+    <link href="restaurant.css?v=15" rel="stylesheet" />
     <link href="assistant-widget.css" rel="stylesheet" />
   </head>
 
@@ -138,7 +138,7 @@
           </div>
           <a
             class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
-            href="bar%20screen.html#nightlife-upcoming-section">
+            href="community.html#events">
             <span
               class="material-symbols-outlined text-[20px]"
               aria-hidden="true"
@@ -236,6 +236,8 @@
       </header>
 
       <main
+        id="restaurant-main-content"
+        data-view="listing"
         class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
         <!-- 2. Compact Featured Restaurant Slideshow (300-350px on desktop) -->
         <section
@@ -368,6 +370,60 @@
             aria-label="Cuisine categories"></div>
         </section>
 
+        <p
+          id="restaurant-prototype-disclosure"
+          class="navi-page-prototype-disclosure"
+          hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">info</span>
+          <span>
+            Prototype data: student offers, sample prices, opening hours and
+            travel routes are illustrative; confirm details with venues.
+          </span>
+        </p>
+
+        <section
+          id="restaurant-recommendations"
+          class="rest-recommendations"
+          aria-labelledby="restaurant-recommendation-heading">
+          <div class="rest-recommendation-heading">
+            <div>
+              <h2 id="restaurant-recommendation-heading">
+                <span
+                  class="material-symbols-outlined rest-recommendation-sparkle"
+                  aria-hidden="true">auto_awesome</span>
+                Recommended for you
+              </h2>
+              <p>Discover places that match your taste, budget and student lifestyle.</p>
+            </div>
+            <a
+              id="restaurant-recommendation-view-all"
+              class="rest-recommendation-view-all"
+              href="#restaurant-recommendation-grid"
+              hidden>View all</a>
+          </div>
+          <p
+            id="restaurant-recommendation-message"
+            class="rest-recommendation-message"
+            hidden></p>
+          <p
+            id="restaurant-recommendation-dietary-note"
+            class="rest-recommendation-dietary-note"
+            hidden></p>
+          <div
+            id="restaurant-recommendation-tabs"
+            class="rest-recommendation-tabs"
+            role="tablist"
+            aria-label="Restaurant recommendation categories"></div>
+          <div
+            id="restaurant-recommendation-grid"
+            class="rest-recommendation-grid"
+            aria-live="polite"
+            aria-busy="true"></div>
+          <p class="text-xs text-[#64748B] m-0">
+          
+          </p>
+        </section>
+
         <!-- 4. Compact Rounded Filter Controls -->
         <section
           aria-label="Restaurant filters"
@@ -444,69 +500,117 @@
           </p>
         </section>
 
-    <!-- 7. Restaurant Details Drawer (Right Drawer on Desktop, Bottom Sheet on Mobile) -->
-    <div
-      id="restaurant-drawer-backdrop"
-      class="rest-drawer-backdrop"
-      hidden></div>
-    <aside
-      id="restaurant-selected-details"
-      class="rest-details-drawer"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="restaurant-drawer-title"
-      hidden>
-      <div class="rest-drawer-header">
-        <div class="min-w-0">
-          <p
-            class="text-[11px] font-bold uppercase tracking-wider text-[#AC002B]">
-            Restaurant details
-          </p>
-          <h3
-            id="restaurant-drawer-title"
-            class="text-lg font-bold text-[#1F2937] truncate">
-            Selected restaurant
-          </h3>
-        </div>
-        <button
-          id="restaurant-details-close"
-          type="button"
-          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-[#FDE8E8] text-[#1F2937] hover:text-[#AC002B] flex items-center justify-center cursor-pointer transition-colors"
-          aria-label="Close restaurant details">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true"
-            >close</span
-          >
-        </button>
-      </div>
-      <div class="rest-drawer-body">
-        <div id="restaurant-place-details"></div>
-      </div>
-      <div class="rest-drawer-footer">
-        <a
-          id="restaurant-directions"
-          class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#AC002B] hover:bg-[#790E24] px-5 py-3 text-sm font-bold text-white no-underline transition-colors"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
+        <section
+          id="restaurant-details-page"
+          class="rest-details-page"
+          aria-labelledby="restaurant-details-name"
           hidden>
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true"
-            >directions_walk</span
-          >
-          <span>Get Directions</span>
-        </a>
-      </div>
-    </aside>
+          <button
+            id="restaurant-details-back"
+            class="rest-details-back"
+            type="button">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Back to restaurants</span>
+          </button>
+
+          <p id="restaurant-details-loading" class="rest-details-status" role="status" hidden>
+            Loading restaurant details…
+          </p>
+          <div id="restaurant-details-not-found" class="rest-details-status rest-details-error" role="alert" hidden>
+            <strong>Restaurant details could not be loaded.</strong>
+            <span id="restaurant-details-error-message">Check the link and try again.</span>
+          </div>
+
+          <div id="restaurant-details-content" hidden>
+            <section class="rest-details-hero" aria-label="Restaurant information">
+              <div class="rest-details-cover">
+                <div id="rest-details-photo-placeholder" class="rest-details-photo-placeholder">
+                  <i data-lucide="utensils" aria-hidden="true"></i>
+                  <span>Restaurant photo unavailable</span>
+                </div>
+                <img id="rest-details-photo" class="rest-details-photo" alt="" hidden />
+                <div id="rest-details-photo-attributions" class="rest-details-photo-attributions"></div>
+              </div>
+              <div class="rest-details-summary">
+                <div class="rest-details-title-row">
+                  <div>
+                    <span id="rest-details-category" class="rest-details-category"></span>
+                    <h1 id="restaurant-details-name"></h1>
+                  </div>
+                  <button
+                    id="rest-details-favorite"
+                    class="rest-details-favorite"
+                    type="button"
+                    aria-label="Save restaurant"
+                    aria-pressed="false">
+                    <i data-lucide="heart" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="rest-details-rating" class="rest-details-rating"></p>
+                <p id="rest-details-address" class="rest-details-address"></p>
+                <div class="rest-details-facts">
+                  <p id="rest-details-walk"></p>
+                  <p id="rest-details-route"></p>
+                  <p id="rest-details-hours"></p>
+                  <p id="rest-details-price"></p>
+                </div>
+                <p
+                  id="rest-details-prototype-disclosure"
+                  class="navi-page-prototype-disclosure"
+                  hidden
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                  <span>
+                    Prototype data: recommendations, student offers, sample menus,
+                    prices, hours and routes are illustrative.
+                  </span>
+                </p>
+                <a
+                  id="rest-details-directions"
+                  class="rest-details-directions"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <i data-lucide="navigation" aria-hidden="true"></i>
+                  <span>Get directions</span>
+                </a>
+              </div>
+            </section>
+
+            <p id="rest-details-data-warning" class="rest-details-warning" role="status" hidden></p>
+            <nav id="rest-details-tabs" class="rest-details-tabs" role="tablist" aria-label="Restaurant details sections">
+              <button class="rest-details-tab" type="button" role="tab" id="rest-details-tab-overview" aria-controls="restaurant-place-details" aria-selected="true" data-tab="overview">Overview</button>
+              <button class="rest-details-tab" type="button" role="tab" id="rest-details-tab-menu" aria-controls="restaurant-place-details" aria-selected="false" data-tab="menu">Menu</button>
+              <button class="rest-details-tab" type="button" role="tab" id="rest-details-tab-reviews" aria-controls="restaurant-place-details" aria-selected="false" data-tab="reviews">Reviews</button>
+              <button class="rest-details-tab" type="button" role="tab" id="rest-details-tab-offers" aria-controls="restaurant-place-details" aria-selected="false" data-tab="offers">Offers</button>
+            </nav>
+            <div id="restaurant-place-details" class="rest-details-tab-content" role="tabpanel" aria-labelledby="rest-details-tab-overview"></div>
+            <div id="rest-details-google-attribution" class="rest-details-google-attribution">
+              <img src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png" alt="Powered by Google" width="120" height="16" loading="lazy" />
+              <span>Restaurant information, ratings, reviews, and photographs are provided by Google Maps Places API.</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="maps-config.js"></script>
     <script src="maps-loader.js"></script>
-    <script src="student-data.js"></script>
+    <script src="student-data.js?v=4"></script>
+    <script src="restaurant-card-demo-data.js?v=6"></script>
     <script src="budget-filter.js"></script>
     <script src="i18n.js"></script>
     <script src="auth.js"></script>
     <script src="auth-header.js"></script>
-    <script src="restaurant-places.js?v=4"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="place-card.js?v=14"></script>
+    <script src="restaurant-recommendation-logic.js?v=2"></script>
+    <script src="restaurant-recommendations.js?v=2"></script>
+    
+    <script src="restaurant-places.js?v=14"></script>
     <script src="restaurant-hero.js?v=2"></script>
     <script src="assistant-widget.js"></script>
   </body>
