@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="shell-type" content="web_dashboard" />
+    <title>Navi Wrocławska – Restaurants</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="css/discovery-cards.css?v=4" rel="stylesheet" />
+    <link href="css/budget-filter.css" rel="stylesheet" />
+    <link href="css/restaurant.css?v=15" rel="stylesheet" />
+    <link href="css/assistant-widget.css" rel="stylesheet" />
+  </head>
+
+  <body class="rest-body antialiased">
+    <div
+      id="rest-sidebar-backdrop"
+      class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-40 lg:hidden"
+      hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside
+      id="rest-sidebar"
+      class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 z-50 flex flex-col justify-between overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200"
+      aria-label="Primary navigation">
+      <div class="p-4">
+        <a
+          href="index.html"
+          class="flex items-center gap-2.5 px-1 pb-4 mb-2 border-b border-slate-100 no-underline">
+          <div
+            class="w-9 h-9 rounded-xl bg-[#AC002B] text-white flex items-center justify-center shadow-sm shrink-0">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >school</span
+            >
+          </div>
+          <div class="flex flex-col leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-extrabold text-[#AC002B] tracking-tight"
+                >Navi Wrocławska</span
+              >
+              <span
+                class="px-1.5 py-0.5 rounded-full bg-[#FDE8E8] text-[#AC002B] text-[10px] font-bold uppercase tracking-wider"
+                >PWr</span
+              >
+            </div>
+            <span
+              class="text-[10px] font-semibold text-[#64748B] uppercase tracking-wider"
+              >Politechnika Wrocławska</span
+            >
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-0.5">
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-3 pb-1">
+            Main
+          </div>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="index.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >home</span
+            >
+            <span>Home</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="community.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >groups</span
+            >
+            <span>Community</span>
+          </a>
+
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">
+            Explore
+          </div>
+          <a
+            aria-current="page"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold bg-[#AC002B] text-white shadow-sm no-underline"
+            href="restaurant.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >restaurant</span
+            >
+            <span>Restaurants</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="shopping.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >shopping_bag</span
+            >
+            <span>Supermarkets &amp; Shopping</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="bar.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >local_bar</span
+            >
+            <span>Bars &amp; Nightlife</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="deals.html">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >local_offer</span
+            >
+            <span>Student Deals</span>
+          </a>
+
+          <div
+            class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 pt-4 pb-1">
+            Student Life
+          </div>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-[#FDE8E8] hover:text-[#790E24] transition-colors no-underline"
+            href="community.html#events">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >event</span
+            >
+            <span>Events</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="lg:pl-64 min-h-screen flex flex-col">
+      <!-- 1. Clean Header & Aligned Search Bar -->
+      <header
+        class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-xl border-b border-slate-200/80 flex items-center justify-between px-4 sm:px-6 lg:px-8 gap-3">
+        <div class="flex items-center gap-2.5 flex-1 max-w-2xl min-w-0">
+          <button
+            id="rest-mobile-menu-btn"
+            type="button"
+            class="lg:hidden w-9 h-9 rounded-xl border border-slate-200 bg-white text-[#1F2937] flex items-center justify-center shrink-0"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            <span
+              class="material-symbols-outlined text-[20px]"
+              aria-hidden="true"
+              >menu</span
+            >
+          </button>
+
+          <div class="rest-search-bar" id="restaurant-search-wrapper">
+            <span
+              class="material-symbols-outlined rest-search-icon"
+              aria-hidden="true"
+              >search</span
+            >
+            <div
+              class="rest-search-input-slot"
+              id="restaurant-search-input-slot">
+              <input
+                id="restaurant-search-fallback"
+                class="w-full bg-transparent border-0 p-0 text-sm text-[#1F2937] placeholder-[#64748B] focus:ring-0 focus:outline-none"
+                placeholder="Search restaurants, dishes or locations..."
+                type="text"
+                aria-label="Search restaurants, dishes or locations" />
+            </div>
+            <button
+              id="restaurant-search-clear"
+              type="button"
+              class="rest-search-clear"
+              hidden>
+              Clear
+            </button>
+            <button
+              id="restaurant-search-submit"
+              type="button"
+              class="rest-search-submit"
+              aria-label="Search restaurants">
+              <span class="hidden sm:inline">Search</span>
+              <span
+                class="material-symbols-outlined text-[18px] sm:hidden"
+                aria-hidden="true"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="relative">
+            <button
+              data-navi-lang-toggle
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#FDE8E8] hover:border-[#AC002B]/25 text-xs font-bold text-[#1F2937] transition-colors cursor-pointer"
+              aria-label="Select language">
+              <span
+                class="material-symbols-outlined text-[16px] text-[#AC002B]"
+                aria-hidden="true"
+                >language</span
+              >
+              <span data-navi-lang-label>EN</span>
+              <span
+                class="material-symbols-outlined text-[15px] text-[#64748B]"
+                aria-hidden="true"
+                >expand_more</span
+              >
+            </button>
+          </div>
+          <a
+            href="index.html#assistant"
+            class="w-9 h-9 rounded-full bg-[#FDE8E8] text-[#AC002B] flex items-center justify-center text-sm font-extrabold ring-2 ring-[#AC002B]/15 no-underline"
+            aria-label="Student support"
+            >S</a
+          >
+        </div>
+      </header>
+
+      <main
+        id="restaurant-main-content"
+        data-view="listing"
+        class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        <!-- 2. Compact Featured Restaurant Slideshow (300-350px on desktop) -->
+        <section
+          class="restaurant-discovery-hero"
+          id="restaurant-hero"
+          aria-label="Featured restaurants around campus">
+          <div class="restaurant-hero-content" aria-live="polite">
+            <span class="restaurant-hero-badge">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >restaurant</span
+              >
+              <span id="restaurant-hero-kicker">FEATURED RESTAURANT</span>
+            </span>
+            <h1 id="restaurant-hero-name">Finding restaurants near campus…</h1>
+            <p id="restaurant-hero-description">
+              Live restaurant information and photos from Google Maps.
+            </p>
+            <div class="restaurant-hero-facts" id="restaurant-hero-facts"></div>
+            <div class="restaurant-hero-actions">
+              <a
+                class="restaurant-hero-cta"
+                id="restaurant-hero-directions"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden>
+                <span>Get Directions</span>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </a>
+              <button
+                class="restaurant-hero-secondary"
+                id="restaurant-hero-view"
+                type="button"
+                disabled>
+                View Restaurant
+              </button>
+              <button
+                class="restaurant-hero-secondary"
+                id="restaurant-hero-retry"
+                type="button"
+                hidden>
+                Retry
+              </button>
+            </div>
+            <div class="restaurant-hero-controls">
+              <button
+                id="restaurant-hero-previous"
+                type="button"
+                aria-label="Previous featured restaurant"
+                disabled>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_back</span
+                >
+              </button>
+              <div
+                id="restaurant-hero-dots"
+                aria-label="Choose a featured restaurant"></div>
+              <button
+                id="restaurant-hero-next"
+                type="button"
+                aria-label="Next featured restaurant"
+                disabled>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >arrow_forward</span
+                >
+              </button>
+              <button
+                id="restaurant-hero-toggle"
+                type="button"
+                aria-label="Pause slideshow"
+                disabled>
+                <span class="material-symbols-outlined" aria-hidden="true"
+                  >pause</span
+                >
+              </button>
+            </div>
+          </div>
+          <div class="restaurant-hero-art" id="restaurant-hero-art">
+            <div
+              class="restaurant-hero-placeholder"
+              id="restaurant-hero-placeholder"
+              role="status">
+              Loading real restaurant photos…
+            </div>
+            <a
+              class="restaurant-hero-photo-link"
+              id="restaurant-hero-photo-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open walking directions to featured restaurant"
+              hidden>
+              <img id="restaurant-hero-photo" alt="" fetchpriority="high" />
+            </a>
+            <div class="restaurant-hero-photo-overlay"></div>
+            <div
+              class="restaurant-hero-photo-credit"
+              id="restaurant-hero-attributions"></div>
+            <div class="restaurant-hero-location">
+              <span class="material-symbols-outlined" aria-hidden="true"
+                >location_on</span
+              >
+              <span>NEAR PLAC GRUNWALDZKI</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Cuisine Discovery ("What are you craving?") -->
+        <section aria-labelledby="rest-craving-heading" class="space-y-3">
+          <div class="flex items-center justify-between gap-4">
+            <h2
+              id="rest-craving-heading"
+              class="text-lg sm:text-xl font-bold text-[#1F2937] tracking-tight">
+              What are you craving?
+            </h2>
+            <button
+              id="rest-reset-cuisine"
+              type="button"
+              class="text-xs font-bold text-[#AC002B] hover:underline"
+              hidden>
+              Reset cuisine
+            </button>
+          </div>
+          <div
+            id="restaurant-cuisines"
+            class="rest-cuisine-strip"
+            role="group"
+            aria-label="Cuisine categories"></div>
+        </section>
+
+        <p
+          id="restaurant-prototype-disclosure"
+          class="navi-page-prototype-disclosure"
+          hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">info</span>
+          <span>
+            Prototype data: student offers, sample prices, opening hours and
+            travel routes are illustrative; confirm details with venues.
+          </span>
+        </p>
+
+        <section
+          id="restaurant-recommendations"
+          class="rest-recommendations"
+          aria-labelledby="restaurant-recommendation-heading">
+          <div class="rest-recommendation-heading">
+            <div>
+              <h2 id="restaurant-recommendation-heading">
+                <span
+                  class="material-symbols-outlined rest-recommendation-sparkle"
+                  aria-hidden="true"
+                  >auto_awesome</span
+                >
+                Recommended for you
+              </h2>
+              <p>
+                Discover places that match your taste, budget and student
+                lifestyle.
+              </p>
+            </div>
+            <a
+              id="restaurant-recommendation-view-all"
+              class="rest-recommendation-view-all"
+              href="#restaurant-recommendation-grid"
+              hidden
+              >View all</a
+            >
+          </div>
+          <p
+            id="restaurant-recommendation-message"
+            class="rest-recommendation-message"
+            hidden></p>
+          <p
+            id="restaurant-recommendation-dietary-note"
+            class="rest-recommendation-dietary-note"
+            hidden></p>
+          <div
+            id="restaurant-recommendation-tabs"
+            class="rest-recommendation-tabs"
+            role="tablist"
+            aria-label="Restaurant recommendation categories"></div>
+          <div
+            id="restaurant-recommendation-grid"
+            class="rest-recommendation-grid"
+            aria-live="polite"
+            aria-busy="true"></div>
+          <p class="text-xs text-[#64748B] m-0"></p>
+        </section>
+
+        <!-- 4. Compact Rounded Filter Controls -->
+        <section
+          aria-label="Restaurant filters"
+          class="flex flex-wrap items-center justify-between gap-3">
+          <div
+            id="restaurant-filters"
+            class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+            role="group"
+            aria-label="Filter restaurants"></div>
+          <span
+            class="text-xs font-semibold text-[#64748B]"
+            id="restaurant-results-count"
+            >Loading nearby restaurants…</span
+          >
+        </section>
+
+        <!-- Reusable Budget Filter Bar -->
+        <div id="restaurant-budget-filter"></div>
+
+        <!-- 5. Nearby Restaurant Listings Grid -->
+        <section
+          class="space-y-4"
+          id="popular-spots"
+          aria-labelledby="rest-listings-heading">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2
+                id="rest-listings-heading"
+                class="text-xl font-bold text-[#1F2937] tracking-tight">
+                Restaurants near campus
+              </h2>
+              <p class="text-sm text-[#64748B] mt-0.5">
+                Live restaurants, cafés, and bistros around Politechnika
+                Wrocławska.
+              </p>
+            </div>
+            <a
+              class="inline-flex items-center gap-1 text-sm font-bold text-[#AC002B] hover:text-[#790E24] no-underline"
+              href="https://www.google.com/maps/search/?api=1&amp;query=restaurants%20near%20Plac%20Grunwaldzki%2C%20Wroc%C5%82aw"
+              target="_blank"
+              rel="noopener noreferrer">
+              <span>Open in Google Maps</span>
+              <span
+                class="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+                >north_east</span
+              >
+            </a>
+          </div>
+
+          <div
+            class="discovery-grid"
+            id="restaurant-loading"
+            aria-hidden="true"
+            hidden></div>
+          <div
+            class="discovery-grid"
+            id="restaurant-results-grid"
+            aria-live="polite"></div>
+
+          <p
+            class="pt-2 flex items-center gap-2 text-xs text-[#64748B]"
+            id="restaurant-google-attribution">
+            <img
+              src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
+              alt="Powered by Google"
+              width="120"
+              height="16"
+              loading="lazy" />
+            <span
+              >Restaurant data, ratings, and photos provided via Google Maps
+              Places API.</span
+            >
+          </p>
+        </section>
+
+        <section
+          id="restaurant-details-page"
+          class="rest-details-page"
+          aria-labelledby="restaurant-details-name"
+          hidden>
+          <button
+            id="restaurant-details-back"
+            class="rest-details-back"
+            type="button">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Back to restaurants</span>
+          </button>
+
+          <p
+            id="restaurant-details-loading"
+            class="rest-details-status"
+            role="status"
+            hidden>
+            Loading restaurant details…
+          </p>
+          <div
+            id="restaurant-details-not-found"
+            class="rest-details-status rest-details-error"
+            role="alert"
+            hidden>
+            <strong>Restaurant details could not be loaded.</strong>
+            <span id="restaurant-details-error-message"
+              >Check the link and try again.</span
+            >
+          </div>
+
+          <div id="restaurant-details-content" hidden>
+            <section
+              class="rest-details-hero"
+              aria-label="Restaurant information">
+              <div class="rest-details-cover">
+                <div
+                  id="rest-details-photo-placeholder"
+                  class="rest-details-photo-placeholder">
+                  <i data-lucide="utensils" aria-hidden="true"></i>
+                  <span>Restaurant photo unavailable</span>
+                </div>
+                <img
+                  id="rest-details-photo"
+                  class="rest-details-photo"
+                  alt=""
+                  hidden />
+                <div
+                  id="rest-details-photo-attributions"
+                  class="rest-details-photo-attributions"></div>
+              </div>
+              <div class="rest-details-summary">
+                <div class="rest-details-title-row">
+                  <div>
+                    <span
+                      id="rest-details-category"
+                      class="rest-details-category"></span>
+                    <h1 id="restaurant-details-name"></h1>
+                  </div>
+                  <button
+                    id="rest-details-favorite"
+                    class="rest-details-favorite"
+                    type="button"
+                    aria-label="Save restaurant"
+                    aria-pressed="false">
+                    <i data-lucide="heart" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="rest-details-rating" class="rest-details-rating"></p>
+                <p id="rest-details-address" class="rest-details-address"></p>
+                <div class="rest-details-facts">
+                  <p id="rest-details-walk"></p>
+                  <p id="rest-details-route"></p>
+                  <p id="rest-details-hours"></p>
+                  <p id="rest-details-price"></p>
+                </div>
+                <p
+                  id="rest-details-prototype-disclosure"
+                  class="navi-page-prototype-disclosure"
+                  hidden>
+                  <span class="material-symbols-outlined" aria-hidden="true"
+                    >info</span
+                  >
+                  <span>
+                    Prototype data: recommendations, student offers, sample
+                    menus, prices, hours and routes are illustrative.
+                  </span>
+                </p>
+                <a
+                  id="rest-details-directions"
+                  class="rest-details-directions"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  <i data-lucide="navigation" aria-hidden="true"></i>
+                  <span>Get directions</span>
+                </a>
+              </div>
+            </section>
+
+            <p
+              id="rest-details-data-warning"
+              class="rest-details-warning"
+              role="status"
+              hidden></p>
+            <nav
+              id="rest-details-tabs"
+              class="rest-details-tabs"
+              role="tablist"
+              aria-label="Restaurant details sections">
+              <button
+                class="rest-details-tab"
+                type="button"
+                role="tab"
+                id="rest-details-tab-overview"
+                aria-controls="restaurant-place-details"
+                aria-selected="true"
+                data-tab="overview">
+                Overview
+              </button>
+              <button
+                class="rest-details-tab"
+                type="button"
+                role="tab"
+                id="rest-details-tab-menu"
+                aria-controls="restaurant-place-details"
+                aria-selected="false"
+                data-tab="menu">
+                Menu
+              </button>
+              <button
+                class="rest-details-tab"
+                type="button"
+                role="tab"
+                id="rest-details-tab-reviews"
+                aria-controls="restaurant-place-details"
+                aria-selected="false"
+                data-tab="reviews">
+                Reviews
+              </button>
+              <button
+                class="rest-details-tab"
+                type="button"
+                role="tab"
+                id="rest-details-tab-offers"
+                aria-controls="restaurant-place-details"
+                aria-selected="false"
+                data-tab="offers">
+                Offers
+              </button>
+            </nav>
+            <div
+              id="restaurant-place-details"
+              class="rest-details-tab-content"
+              role="tabpanel"
+              aria-labelledby="rest-details-tab-overview"></div>
+            <div
+              id="rest-details-google-attribution"
+              class="rest-details-google-attribution">
+              <img
+                src="https://maps.gstatic.com/mapfiles/api-3/images/powered-by-google-on-white3.png"
+                alt="Powered by Google"
+                width="120"
+                height="16"
+                loading="lazy" />
+              <span
+                >Restaurant information, ratings, reviews, and photographs are
+                provided by Google Maps Places API.</span
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/maps-config.js"></script>
+    <script src="js/maps-loader.js"></script>
+    <script src="js/student-data.js?v=4"></script>
+    <script src="js/restaurant-card-demo-data.js?v=6"></script>
+    <script src="js/budget-filter.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-header.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="js/place-card.js?v=14"></script>
+    <script src="js/restaurant-recommendation-logic.js?v=2"></script>
+    <script src="js/restaurant-recommendations.js?v=2"></script>
+
+    <script src="js/restaurant-places.js?v=14"></script>
+    <script src="js/restaurant-hero.js?v=2"></script>
+    <script src="js/assistant-widget.js"></script>
+  </body>
+</html>
