@@ -184,7 +184,7 @@
       return;
     activeTimer = window.setInterval(
       () => showSlide(activeIndex + 1, false),
-      60000,
+      8000,
     );
   }
 
@@ -225,17 +225,44 @@
     }
 
     if (photoUrl) {
+      // Fade out current image
+      photoElement.style.opacity = "0";
+
+      const showNewImage = () => {
+        photoElement.alt = `Google Maps photo of ${place.displayName || "restaurant"}`;
+        photoElement.loading = "eager";
+        placeholder.hidden = true;
+        appendAttributions(slide);
+
+        // Fade in new image
+        requestAnimationFrame(() => {
+          photoElement.style.opacity = "1";
+        });
+      };
+
+      photoElement.onload = showNewImage;
+
+      photoElement.onerror = () => {
+        photoElement.style.opacity = "1";
+        photoElement.removeAttribute("src");
+        placeholder.textContent = "Photo unavailable for this restaurant.";
+        placeholder.hidden = false;
+      };
+
       photoElement.src = photoUrl;
-      photoElement.alt = `Google Maps photo of ${place.displayName || "restaurant"}`;
-      photoElement.loading = activeIndex === 0 ? "eager" : "lazy";
-      placeholder.hidden = true;
-      appendAttributions(slide);
+
+      // Handle images already cached by the browser
+      if (photoElement.complete && photoElement.naturalWidth > 0) {
+        showNewImage();
+      }
     } else {
+      photoElement.style.opacity = "1";
       photoElement.removeAttribute("src");
       photoElement.alt = "";
       photoLink.hidden = true;
       placeholder.textContent = "Photo unavailable for this restaurant.";
       placeholder.hidden = false;
+
       attributionContainer.replaceChildren(
         makeElement(
           "span",

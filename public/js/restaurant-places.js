@@ -740,6 +740,7 @@
   const studentGrid = document.getElementById(
     "restaurant-student-highlights-grid",
   );
+  const dialog = document.getElementById("restaurant-dialog"); // details popup (<dialog>)
 
   if (!resultsGrid) {
     console.error("[RestaurantDemo] #restaurant-results-grid is missing.");
@@ -761,18 +762,49 @@
     return el;
   }
 
-  function distanceLabel(meters) {
-    return meters < 1000
-      ? `${meters} m from PWr`
-      : `${(meters / 1000).toFixed(1)} km from PWr`;
+  // "900 m · 11 min walk from PWr". Walking speed assumed: 80 m/min (~4.8 km/h).
+  function walkLabel(meters) {
+    const distance =
+      meters < 1000 ? `${meters} m` : `${(meters / 1000).toFixed(1)} km`;
+    const minutes = Math.max(1, Math.round(meters / 80));
+    return `${distance} · ${minutes} min walk from PWr`;
   }
 
-  // Opens Google Maps in a new tab; works without any API key.
-  function directionsUrl(place) {
-    const query = encodeURIComponent(
-      `${place.name}, ${place.address}, Wrocław`,
+  // "Daily 11:00–23:00" or "Open 24 hours". Demo data uses the same hours every day.
+  function hoursLabel(place) {
+    const [from, to] = place.hours;
+    if (from === 0 && to === 24) return "Open 24 hours";
+    const time = (h) => `${String(h % 24).padStart(2, "0")}:00`;
+    return `Daily ${time(from)}–${time(to)}`;
+  }
+
+  // Estimated meal price as a range (±20% around `price`): "Est. 30–46 PLN per person".
+  function priceLabel(place) {
+    const spread = Math.round(place.price * 0.2);
+    return `Est. ${place.price - spread}–${place.price + spread} PLN per person`;
+  }
+
+  // Small icon + text row used in the card (walking time, hours, price).
+  function makeInfoRow(icon, text) {
+    const row = makeEl("p", "flex items-center gap-1.5 text-xs text-[#475569]");
+    row.appendChild(
+      makeEl(
+        "span",
+        "material-symbols-outlined text-[16px] text-[#AC002B]",
+        icon,
+      ),
     );
-    return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    row.appendChild(document.createTextNode(text));
+    return row;
+  }
+
+  // Google Maps directions link (no API key needed).
+  // mode: "walking" | "transit" (public transport) | "driving".
+  // No origin is set, so Google Maps starts from the visitor's location.
+  // Only the address is used because the demo restaurant names are invented.
+  function directionsUrl(place, mode) {
+    const destination = encodeURIComponent(`${place.address}, Wrocław, Poland`);
+    return `https://www.google.com/maps/dir/?api=1&destination=${destination}&travelmode=${mode}`;
   }
 
   // ------------------------------- filtering ---------------------------------
@@ -808,11 +840,11 @@
 
     // Photo (reuses the cuisine image) + category + favourite button.
     const media = makeEl("div", "discovery-card-media");
-    const link = makeEl("a", "discovery-card-media-link");
-    link.href = directionsUrl(place);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", `Directions to ${place.name}`);
+    // Clicking the photo opens the details popup.
+    const link = makeEl("button", "discovery-card-media-link");
+    link.type = "button";
+    link.setAttribute("aria-label", `View details: ${place.name}`);
+    link.addEventListener("click", () => openDetails(place));
     const img = makeEl("img", "discovery-card-image");
     // Each restaurant has its own photo at assets/restaurants/<id>.jpg
     // (e.g. assets/restaurants/r1.jpg). To use another path or extension, add
@@ -868,9 +900,6 @@
         open ? "Open now" : "Closed",
       ),
     );
-    meta.appendChild(
-      makeEl("span", "font-bold text-[#1F2937]", `~${place.price} PLN`),
-    );
     top.appendChild(meta);
 
     const badges = makeEl("div", "discovery-card-badges");
@@ -886,25 +915,257 @@
       badges.appendChild(makeEl("span", "discovery-badge is-dietary", "Halal"));
     if (badges.childNodes.length) top.appendChild(badges);
 
-    top.appendChild(
-      makeEl(
-        "p",
-        "discovery-card-address",
-        `${distanceLabel(place.distance)} · ${place.address}`,
-      ),
-    );
+    // Practical info: walking time, opening hours, estimated price.
+    const info = makeEl("div", "space-y-1");
+    info.appendChild(makeInfoRow("directions_walk", walkLabel(place.distance)));
+    info.appendChild(makeInfoRow("schedule", hoursLabel(place)));
+    info.appendChild(makeInfoRow("payments", priceLabel(place)));
+    top.appendChild(info);
+
+    top.appendChild(makeEl("p", "discovery-card-address", place.address));
     body.appendChild(top);
 
     const actions = makeEl("div", "discovery-card-actions");
-    const dir = makeEl("a", "discovery-card-btn-primary", "Get Directions");
-    dir.href = directionsUrl(place);
-    dir.target = "_blank";
-    dir.rel = "noopener noreferrer";
-    actions.appendChild(dir);
+    const details = makeEl(
+      "button",
+      "discovery-card-btn-primary",
+      "View Details",
+    );
+    details.type = "button";
+    details.addEventListener("click", () => openDetails(place));
+    actions.appendChild(details);
     body.appendChild(actions);
 
     card.appendChild(body);
     return card;
+  }
+
+  // ------------------------------- details popup -----------------------------
+
+  // Demo student reviews. Each restaurant shows 3 of them, picked from its id
+  // so every place looks a bit different. All names and text are invented.
+  const REVIEW_POOL = [
+    {
+      author: "Anna K.",
+      course: "Computer Science, 2nd year",
+      rating: 5,
+      text: "Great value for students and the portions are big. My go-to after lectures.",
+    },
+    {
+      author: "Mohamed A.",
+      course: "Mechanical Eng., Erasmus",
+      rating: 4,
+      text: "The staff speaks English and was really friendly. Easy to order.",
+    },
+    {
+      author: "Julia W.",
+      course: "Architecture, 3rd year",
+      rating: 5,
+      text: "Cosy place, good for meeting friends between classes.",
+    },
+    {
+      author: "Tomasz P.",
+      course: "Electronics, 1st year",
+      rating: 4,
+      text: "Prices are fair for the quality. Gets crowded at lunchtime.",
+    },
+    {
+      author: "Sofia R.",
+      course: "Civil Eng., Erasmus",
+      rating: 4,
+      text: "Quick service, I come here almost every week.",
+    },
+    {
+      author: "Piotr N.",
+      course: "Chemistry, 4th year",
+      rating: 3,
+      text: "Good food but there can be a queue at peak times. Worth the wait.",
+    },
+    {
+      author: "Li Wei",
+      course: "Data Science, Master's",
+      rating: 5,
+      text: "Friendly service and a nice atmosphere. I recommend it to new students.",
+    },
+    {
+      author: "Marta S.",
+      course: "Management, 2nd year",
+      rating: 4,
+      text: "Close to campus and affordable. Easy to find a table in the afternoon.",
+    },
+  ];
+
+  function reviewsFor(place) {
+    const start = parseInt(place.id.slice(1), 10) % REVIEW_POOL.length;
+    return [0, 1, 2].map(
+      (i) => REVIEW_POOL[(start + i * 3) % REVIEW_POOL.length],
+    );
+  }
+
+  // Short description. Add `description: "..."` to a place in DEMO_PLACES to
+  // replace this generated text with your own.
+  function descriptionFor(place) {
+    if (place.description) return place.description;
+    const extras = [];
+    if (place.vegetarian) extras.push("vegetarian options");
+    if (place.halal) extras.push("halal food");
+    const extra = extras.length ? ` It offers ${extras.join(" and ")}.` : "";
+    return (
+      `${place.type} popular with students, rated ${place.rating.toFixed(1)} ` +
+      `by ${place.reviews.toLocaleString()} people. A typical meal costs around ${place.price} PLN.${extra}`
+    );
+  }
+
+  // Titled block inside the popup.
+  function makeSection(title) {
+    const section = makeEl("section", "px-5 pt-5 space-y-2");
+    section.appendChild(
+      makeEl(
+        "h3",
+        "text-xs font-extrabold uppercase tracking-wider text-[#64748B]",
+        title,
+      ),
+    );
+    return section;
+  }
+
+  // Builds and opens the popup for one restaurant.
+  function openDetails(place) {
+    if (!dialog) return;
+    const content = document.getElementById("restaurant-dialog-content");
+    const cuisineImage = `assets/cuisines/${place.cuisine}.jpg`;
+
+    // 1) Header: type, name and close button.
+    const header = makeEl(
+      "div",
+      "flex items-start justify-between gap-3 p-5 pb-3",
+    );
+    const titles = makeEl("div");
+    titles.appendChild(
+      makeEl(
+        "p",
+        "text-xs font-bold uppercase tracking-wider text-[#AC002B]",
+        place.type,
+      ),
+    );
+    const title = makeEl("h2", "text-xl font-bold text-[#1F2937]", place.name);
+    title.id = "restaurant-dialog-title";
+    titles.appendChild(title);
+    const close = makeEl(
+      "button",
+      "w-9 h-9 shrink-0 rounded-full border border-slate-200 flex items-center justify-center hover:bg-[#FDE8E8]",
+    );
+    close.type = "button";
+    close.setAttribute("aria-label", "Close details");
+    close.appendChild(
+      makeEl("span", "material-symbols-outlined text-[20px]", "close"),
+    );
+    close.addEventListener("click", () => dialog.close());
+    header.append(titles, close);
+
+    // 2) Photos: assets/restaurants/<id>.jpg, <id>-2.jpg, <id>-3.jpg.
+    //    The first falls back to the cuisine photo; missing extra photos are hidden.
+    const gallery = makeEl("div", "grid grid-cols-2 gap-2 px-5");
+    ["", "-2", "-3"].forEach((suffix, i) => {
+      const img = makeEl(
+        "img",
+        i === 0
+          ? "col-span-2 w-full h-52 object-cover rounded-xl bg-slate-100"
+          : "w-full h-28 object-cover rounded-xl bg-slate-100",
+      );
+      img.src =
+        i === 0 && place.image
+          ? place.image
+          : `assets/restaurants/${place.id}${suffix}.jpg`;
+      img.alt = `${place.name} photo ${i + 1}`;
+      img.onerror = () => {
+        img.onerror = null;
+        if (i === 0) img.src = cuisineImage;
+        else img.remove();
+      };
+      gallery.appendChild(img);
+    });
+
+    // 3) Practical info: open/closed, walking time, price, address.
+    const info = makeSection("Info");
+    const open = isOpenNow(place);
+    info.appendChild(
+      makeInfoRow(
+        "schedule",
+        `${open ? "Open now" : "Closed"} · ${hoursLabel(place)}`,
+      ),
+    );
+    info.appendChild(makeInfoRow("directions_walk", walkLabel(place.distance)));
+    info.appendChild(makeInfoRow("payments", priceLabel(place)));
+    info.appendChild(makeInfoRow("location_on", place.address));
+
+    // 4) Description.
+    const about = makeSection("About");
+    about.appendChild(
+      makeEl(
+        "p",
+        "text-sm text-[#475569] leading-relaxed",
+        descriptionFor(place),
+      ),
+    );
+
+    // 5) Google Maps directions: walking, public transport, car.
+    const directions = makeSection("Get directions (Google Maps)");
+    const links = makeEl("div", "grid grid-cols-3 gap-2");
+    [
+      ["walking", "directions_walk", "Walking"],
+      ["transit", "directions_bus", "Public transport"],
+      ["driving", "directions_car", "Car"],
+    ].forEach(([mode, icon, label]) => {
+      const link = makeEl(
+        "a",
+        "flex flex-col items-center gap-1 rounded-xl border border-slate-200 py-3 text-xs font-bold text-[#1F2937] hover:bg-[#FDE8E8] no-underline",
+      );
+      link.href = directionsUrl(place, mode);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.appendChild(
+        makeEl(
+          "span",
+          "material-symbols-outlined text-[22px] text-[#AC002B]",
+          icon,
+        ),
+      );
+      link.appendChild(document.createTextNode(label));
+      links.appendChild(link);
+    });
+    directions.appendChild(links);
+
+    // 6) Student reviews (demo).
+    const reviews = makeSection("Student reviews (demo)");
+    reviewsFor(place).forEach((review) => {
+      const item = makeEl(
+        "article",
+        "rounded-xl border border-slate-200 p-3 space-y-1",
+      );
+      item.appendChild(
+        makeEl(
+          "p",
+          "text-xs font-bold text-[#1F2937]",
+          `${review.author} · ${review.course}`,
+        ),
+      );
+      item.appendChild(
+        makeEl(
+          "p",
+          "text-xs text-[#AC002B]",
+          "★".repeat(review.rating) + "☆".repeat(5 - review.rating),
+        ),
+      );
+      item.appendChild(
+        makeEl("p", "text-xs text-[#475569] leading-relaxed", review.text),
+      );
+      reviews.appendChild(item);
+    });
+
+    content.replaceChildren(header, gallery, info, about, directions, reviews);
+    document.body.style.overflow = "hidden"; // lock page scroll behind the popup
+    dialog.showModal();
   }
 
   // ------------------------------- render ------------------------------------
@@ -1069,6 +1330,18 @@
     resetCuisineBtn.addEventListener("click", () => {
       activeCuisineId = "";
       update();
+    });
+  }
+
+  // Popup: Escape already closes a <dialog>; also close on a click outside it,
+  // and always give the page its scroll back when it closes.
+  if (dialog) {
+    dialog.addEventListener(
+      "click",
+      (e) => e.target === dialog && dialog.close(),
+    );
+    dialog.addEventListener("close", () => {
+      document.body.style.overflow = "";
     });
   }
 
