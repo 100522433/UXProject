@@ -238,50 +238,128 @@
         </div>
       </header>
 
-            <main class="w-full pt-20 min-h-screen comm-redesign-body">
+      <main class="w-full pt-20 min-h-screen comm-redesign-body">
         <div class="comm-container">
           <section class="comm-hero">
             <h1>Find your people.</h1>
             <p>Connect, explore and experience Wrocław together.</p>
             <div class="comm-hero-actions">
-              <button type="button" id="comm-hero-explore" class="comm-hero-btn-white">Explore groups</button>
-              <button type="button" id="comm-hero-create" class="comm-hero-btn-outline">Create a post</button>
-              <a href="messages.html" class="comm-hero-btn-outline no-underline">Messages</a>
+              <button
+                type="button"
+                id="comm-hero-explore"
+                class="comm-hero-btn-white">
+                Explore groups
+              </button>
+              <button
+                type="button"
+                id="comm-hero-create"
+                class="comm-hero-btn-outline">
+                Create a post
+              </button>
+              <a href="messages.html" class="comm-hero-btn-outline no-underline"
+                >Messages</a
+              >
             </div>
           </section>
 
           <nav class="comm-tabs" role="tablist" aria-label="Community sections">
-            <button type="button" class="comm-tab" data-tab="feed" role="tab" aria-selected="true">Community feed</button>
-            <button type="button" class="comm-tab" data-tab="people" role="tab" aria-selected="false">Discover people</button>
-            <button type="button" class="comm-tab" data-tab="groups" role="tab" aria-selected="false">Groups</button>
-            <button type="button" class="comm-tab" data-tab="events" role="tab" aria-selected="false">Events</button>
+            <button
+              type="button"
+              class="comm-tab"
+              data-tab="feed"
+              role="tab"
+              aria-selected="true">
+              Community feed
+            </button>
+            <button
+              type="button"
+              class="comm-tab"
+              data-tab="people"
+              role="tab"
+              aria-selected="false">
+              Discover people
+            </button>
+            <button
+              type="button"
+              class="comm-tab"
+              data-tab="groups"
+              role="tab"
+              aria-selected="false">
+              Groups
+            </button>
+            <button
+              type="button"
+              class="comm-tab"
+              data-tab="events"
+              role="tab"
+              aria-selected="false">
+              Events
+            </button>
           </nav>
 
           <div id="comm-main-content"></div>
         </div>
 
         <div id="comm-create-modal" class="comm-modal-backdrop" hidden>
-          <div class="comm-modal" role="dialog" aria-modal="true" aria-labelledby="comm-modal-title">
+          <div
+            class="comm-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="comm-modal-title">
             <div class="flex items-center justify-between mb-3">
-              <h2 id="comm-modal-title" class="text-base font-extrabold text-[#171717] m-0">Create a post</h2>
-              <button type="button" id="comm-modal-close" class="comm-icon-btn" aria-label="Close modal">
+              <h2
+                id="comm-modal-title"
+                class="text-base font-extrabold text-[#171717] m-0">
+                Create a post
+              </h2>
+              <button
+                type="button"
+                id="comm-modal-close"
+                class="comm-icon-btn"
+                aria-label="Close modal">
                 <i data-lucide="x" class="w-5 h-5"></i>
               </button>
             </div>
             <form id="comm-create-form" class="space-y-3">
-              <textarea id="comm-new-post-text" rows="4" class="w-full rounded-xl border border-gray-200 p-3 text-sm" placeholder="What's happening, student?" required></textarea>
+              <textarea
+                id="comm-new-post-text"
+                rows="4"
+                class="w-full rounded-xl border border-gray-200 p-3 text-sm"
+                placeholder="What's happening, student?"
+                required></textarea>
               <div>
-                <label class="block text-xs font-bold text-[#6B7280] mb-1">Sample photo</label>
-                <select id="comm-new-post-photo" class="w-full rounded-xl border border-gray-200 p-2 text-sm">
+                <label class="block text-xs font-bold text-[#6B7280] mb-1"
+                  >Sample photo</label
+                >
+                <select
+                  id="comm-new-post-photo"
+                  class="w-full rounded-xl border border-gray-200 p-2 text-sm">
                   <option value="">No photo</option>
-                  <option value="https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=900&q=80">Wrocław Old Town</option>
-                  <option value="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80">University Library</option>
-                  <option value="assets/cuisines/cafes.jpg">Student Café</option>
-                  <option value="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80">Sports Pitch</option>
+                  <option
+                    value="https://images.unsplash.com/photo-1519197924294-4ba991a11128?auto=format&fit=crop&w=900&q=80">
+                    Wrocław Old Town
+                  </option>
+                  <option
+                    value="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80">
+                    University Library
+                  </option>
+                  <option value="assets/cuisines/cafes.jpg">
+                    Student Café
+                  </option>
+                  <option
+                    value="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80">
+                    Sports Pitch
+                  </option>
                 </select>
               </div>
-              <input id="comm-new-post-location" type="text" class="w-full rounded-xl border border-gray-200 p-2 text-sm" placeholder="Optional location (e.g., Rynek, PWr Campus)" />
-              <button type="submit" class="comm-post-submit-btn w-full py-2.5">Publish Post</button>
+              <input
+                id="comm-new-post-location"
+                type="text"
+                class="w-full rounded-xl border border-gray-200 p-2 text-sm"
+                placeholder="Optional location (e.g., Rynek, PWr Campus)" />
+              <button type="submit" class="comm-post-submit-btn w-full py-2.5">
+                Publish Post
+              </button>
             </form>
           </div>
         </div>
@@ -289,14 +367,13 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script src="budget-filter.js"></script>
-    <script src="i18n.js"></script>
-    <script src="auth.js"></script>
-    <script src="auth-header.js"></script>
-    <script src="community-mock-data.js?v=1"></script>
-    <script src="community-redesign.js?v=2"></script>
-    <script src="assistant-widget.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/budget-filter.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/auth-header.js"></script>
+    <script src="js/community-mock-data.js?v=1"></script>
+    <script src="js/community-redesign.js?v=2"></script>
+    <script src="js/assistant-widget.js"></script>
   </body>
 </html>
-
